@@ -1,7 +1,4 @@
-# Keep résumés out of the GitHub Pages Jekyll build.
 exclude:
   - resume
-  - deploy.sh
   - README.md
   - tests
-  - .DS_Store

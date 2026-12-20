@@ -9,9 +9,6 @@
 [![Kaggle](https://img.shields.io/badge/Kaggle-20BEFF?style=flat-square&logo=kaggle&logoColor=white)](https://www.kaggle.com/haokwok2002)
 [![Portfolio](https://img.shields.io/badge/Portfolio-C9A96E?style=flat-square&logo=safari&logoColor=white)](https://haokwok2002.github.io)
 
-
-
-
 ### Tech Stack
 
 ![Python](https://img.shields.io/badge/-Python-3776AB?style=flat-square&logo=python&logoColor=white)
@@ -25,18 +22,14 @@
 ![Git](https://img.shields.io/badge/-Git-F05032?style=flat-square&logo=git&logoColor=white)
 ![Docker](https://img.shields.io/badge/-Docker-2496ED?style=flat-square&logo=docker&logoColor=white)
 
+</div>
 
-## 本地预览与维护
+## 维护主页
 
-使用 Python 在仓库根目录运行 `python -m http.server 8000 --bind 127.0.0.1`，然后打开 [本地预览](http://127.0.0.1:8000/)。页面使用浏览器原生 ES 模块，需要通过 HTTP 打开。
+双语资料和项目在 `content.js`，页面布局在 `view.js`，交互在 `app.js`，样式在 `style.css`。
 
-- 在 `content.js` 维护双语经历、项目、研究与兴趣。简历资料截至 2026 年 9 月。
-- 在 `view.js` 修改版块布局和文案，`app.js` 管理交互，`style.css` 管理主题和响应式布局。
-- 简历入口已撤下，`resume/` 中的 PDF 单独保留。
-- 用 Node.js 22.12 或更新版本运行 `node --test tests/site.test.mjs` 检查两种语言的导航、资源和项目详情。
+1. 在仓库根目录运行 `python -m http.server 8000 --bind 127.0.0.1`，打开[本地预览](http://127.0.0.1:8000/)。
+2. 使用 Node.js 22.12 或更高版本运行 `node --test tests/site.test.mjs`。
+3. 在 `main` 分支提交修改，用 `git status` 确认工作区干净后，运行 `git push origin main` 发布。
 
-## 发布
-
-审阅并提交修改后，在 main 分支用 Git Bash 运行 `bash deploy.sh`，或手动运行 `git push origin main`。脚本只推送已提交的内容，不会重建仓库或强制推送。
-
-GitHub Pages 使用 Jekyll 构建时，`_config.yml` 排除整个 `resume/` 目录。直接托管整个目录、本地预览、Git 仓库和历史提交仍可能提供原文件。
+GitHub Pages 使用 Jekyll 构建时，`_config.yml` 会排除 `resume/`。本地预览和 Git 历史中仍可访问已有的简历文件。
