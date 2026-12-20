@@ -1,1 +1,5 @@
 index copy.html
+.DS_Store
+_site/
+.jekyll-cache/
+resume/*.pdf

@@ -1,22 +1,14 @@
 #!/usr/bin/env bash
+# Publish the current committed main branch without rewriting Git history.
+set -euo pipefail
+cd -- "$(dirname -- "$0")"
 
-#       bash "/Users/hao/郭浩/郭浩个人/个人网站/deploy.sh"
-
-
-
-
-
-set -e
-
-cd "/Users/hao/郭浩/郭浩个人/个人网站"
-
-DEPLOY_TIME="$(date '+%Y-%m-%d %H:%M:%S')"
-BACKUP_TIME="$(date '+%Y%m%d-%H%M%S')"
-
-rm -rf .git
-
-git init -b main
-git remote add origin "https://github.com/haokwok2002/haokwok2002.github.io.git"
-git add --all
-git commit -m "deploy: $DEPLOY_TIME"
-git push --set-upstream origin main --force
+if [[ "$(git branch --show-current)" != main ]]; then
+  echo "Publish from the main branch." >&2
+  exit 1
+fi
+if [[ -n "$(git status --porcelain)" ]]; then
+  echo "Review and commit the intended changes before publishing." >&2
+  exit 1
+fi
+git push origin main
