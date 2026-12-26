@@ -2,7 +2,7 @@ index copy.html
 .DS_Store
 _site/
 .jekyll-cache/
-resume/*.pdf
+/resume/
 
 # Local ChatGPT Sites workspace and private configuration
 /Sites-Local/

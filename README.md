@@ -40,7 +40,6 @@
 | `images/`、`fonts/`、`audio/` | 插画、照片、字体及其许可、背景音乐 |
 | `bg/` | 保留的旧版图片 |
 | `tests/` | 双语页面、资源与交互测试 |
-| `resume/` | 简历存档，已从 Jekyll 构建中排除 |
 
 ## 维护主页
 
@@ -49,4 +48,4 @@
 3. 执行 `python src/preview.py` 并打开[本地预览](http://127.0.0.1:8000/)。按 Ctrl+C 结束。
 4. 将源码与生成的页面一起提交到 `main`，用 `git push origin main` 发布。
 
-本地预览和 Jekyll 构建都排除了 `resume/`。已提交的文件仍可从 Git 历史中访问。
+本地简历可放在 `resume/`。Git、预览服务和 Jekyll 构建都会忽略此目录。
