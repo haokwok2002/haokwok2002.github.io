@@ -1,0 +1,114 @@
+<!doctype html>
+<html lang="zh-CN">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>光纤传感器的腔长测量 | 郭浩</title>
+<meta name="description" content="先从干涉条纹中估算腔长，再对照实测光谱进一步缩小误差。">
+<meta name="theme-color" content="#baddf5">
+<link rel="icon" href="/favicon.svg" type="image/svg+xml">
+<link rel="canonical" href="https://haokwok2002.github.io/projects/fiber/">
+<link rel="alternate" hreflang="zh-CN" href="https://haokwok2002.github.io/projects/fiber/">
+<link rel="alternate" hreflang="en" href="https://haokwok2002.github.io/en/projects/fiber/">
+<meta property="og:title" content="光纤传感器的腔长测量 | 郭浩">
+<meta property="og:description" content="先从干涉条纹中估算腔长，再对照实测光谱进一步缩小误差。">
+<meta property="og:url" content="https://haokwok2002.github.io/projects/fiber/">
+<meta property="og:type" content="article">
+<meta property="og:image" content="https://haokwok2002.github.io/images/fiber.webp">
+<meta name="twitter:card" content="summary_large_image">
+<script type="application/ld+json">{"@context":"https://schema.org","@type":"Article","headline":"光纤传感器的腔长测量 | 郭浩","image":"https://haokwok2002.github.io/images/fiber.webp","author":{"@type":"Person","name":"Hao Guo","alternateName":"郭浩","url":"https://haokwok2002.github.io/","affiliation":{"@type":"CollegeOrUniversity","name":"Zhejiang University"},"alumniOf":{"@type":"CollegeOrUniversity","name":"Northeastern University, China"},"sameAs":["https://github.com/haokwok2002","https://www.kaggle.com/haokwok2002"]},"description":"先从干涉条纹中估算腔长，再对照实测光谱进一步缩小误差。","url":"https://haokwok2002.github.io/projects/fiber/","inLanguage":"zh-CN"}</script>
+<script>document.documentElement.classList.add('js');try{if(localStorage.getItem('hg.theme')==='night')document.documentElement.dataset.theme='night'}catch{}</script>
+<script>
+window.lakeScene=function lakeScene(width=innerWidth,height=innerHeight,density=devicePixelRatio||1,
+ night=document.documentElement.dataset.theme==='night',save=navigator.connection?.saveData) {
+ const portrait=width/height<=.8||(width<=760&&width/height<=1.1);
+ const key=portrait?(night?'portrait-night':'portrait-day'):(night?'night':'lake');
+ const panel=Math.max(height,695,410+width*.57);
+ const tall=width<535?Math.min(panel*1.24,Math.max(panel,width*2.55)):panel;
+ const cover=portrait?Math.max(width,tall*910/1727):
+   Math.max(width,Math.max(height,width<=760?500:590)*16/9);
+ const need=cover*Math.min(density,portrait?2.5:2);
+ const size=portrait?(save||need<=720?720:need<=1190?1080:1440):
+   (save||need<=2000?1920:need<=2750?2560:3840);
+ const base='/images/'+key;
+ return {key,size,plate:base+'-'+size+'.avif',fallback:base+'.webp',ink:base+'-ink.svg'};
+};
+
+</script>
+<link rel="preload" as="font" type="font/woff2" href="/fonts/LakeSerif.woff2" crossorigin>
+<link rel="preload" as="font" type="font/woff2" href="/fonts/fraunces.woff2" crossorigin>
+<link rel="preload" href="/fonts/dm.woff2" as="font" type="font/woff2" crossorigin>
+<link rel="stylesheet" href="/assets/style.css">
+<script defer src="/assets/app.js"></script>
+<script type="module" src="/assets/sections.js"></script>
+</head>
+<body class="article-page">
+
+ <a class="skip" href="#content">跳到正文</a>
+ <header class="mast">
+  <div class="bar wrap">
+   <a href="/#home" class="brand" aria-label="郭浩 · 首页"><svg class="mark" viewBox="0 0 133 55" fill="none" stroke="currentColor" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true">
+<g transform="rotate(-6 66 27)" stroke-width="3.15">
+<path d="M8 8Q12 1 15 8C16 13 9 34 5 43M4 29Q17 24 35 19M36 4C31 13 20 49 26 42L32 36"/>
+<path d="M45 27C46 19 34 26 33 36S43 32 46 25Q42 40 53 31M59 22C52 20 46 44 59 36C64 33 64 21 59 24S63 31 70 26"/>
+<path d="M96 19C111 -6 82 10 76 32S95 37 95 26Q86 28 82 33M95 26 88 46M102 24Q94 47 111 26Q104 42 116 32M123 25C118 20 110 42 121 37C128 34 127 24 122 26S126 32 131 29"/>
+</g></svg></a>
+   <nav id="nav" aria-label="主导航">
+     <a href="/#home" data-nav="home" >首页</a><a href="/#about" data-nav="about" >关于</a><a href="/#education" data-nav="education" >经历</a><a href="/#work" data-nav="work" aria-current="location">项目</a><a href="/#life" data-nav="life" >生活</a><a href="/#contact" data-nav="contact" >联系</a>
+   </nav>
+   <div class="tools">
+    <div class="toolset">
+     <button type="button" class="control" data-action="player" aria-label="背景音乐" title="背景音乐" aria-expanded="false" aria-controls="player"><span class="wave" aria-hidden="true"><i></i><i></i><i></i><i></i><i></i></span></button>
+     <button type="button" class="control" data-action="theme" aria-label="切换夜景" title="切换夜景" ><svg viewBox="0 0 24 24" class="icon i-moon" fill="none" stroke="currentColor" stroke-width="1.75" stroke-linejoin="round" stroke-linecap="round" aria-hidden="true"><path d="M20.6 14.4A8.9 8.9 0 0 1 9.7 3.2a9 9 0 1 0 10.9 11.2Z"/></svg><svg viewBox="0 0 24 24" class="icon i-sun" fill="none" stroke="currentColor" stroke-width="1.75" stroke-linejoin="round" stroke-linecap="round" aria-hidden="true"><circle cx="12" cy="12" r="4"/><path d="M12 1v2m0 18v2M1 12h2m18 0h2M4.2 4.2l1.6 1.6m12.4 12.4 1.6 1.6m0-15.6-1.6 1.6M5.8 18.2l-1.6 1.6"/></svg></button>
+     <span class="divider"></span>
+     <a href="/en/projects/fiber/" class="language" title="Switch to English" aria-label="Switch to English" lang="en">EN</a>
+     <button type="button" class="control" data-action="menu" aria-label="导航菜单" title="导航菜单" aria-controls="nav" aria-expanded="false"><svg viewBox="0 0 24 24" class="icon i-menu" fill="none" stroke="currentColor" stroke-width="1.75" stroke-linejoin="round" stroke-linecap="round" aria-hidden="true"><path d="M3 7h18M3 16h18"/></svg><svg viewBox="0 0 24 24" class="icon i-close" fill="none" stroke="currentColor" stroke-width="1.75" stroke-linejoin="round" stroke-linecap="round" aria-hidden="true"><path d="m5 5 14 14m0-14L5 19"/></svg></button>
+    </div>
+    <div id="player" class="player" hidden>
+     <div class="now"><button type="button" class="control" data-action="play" aria-label="播放" title="播放" ><svg viewBox="0 0 24 24" class="icon i-play" fill="none" stroke="currentColor" stroke-width="1.75" stroke-linejoin="round" stroke-linecap="round" aria-hidden="true"><path fill="currentColor" d="M6 4v16l13-8Z"/></svg><svg viewBox="0 0 24 24" class="icon i-pause" fill="none" stroke="currentColor" stroke-width="1.75" stroke-linejoin="round" stroke-linecap="round" aria-hidden="true"><path stroke-width="4" d="M8 5v14M16 5v14"/></svg></button><div><strong>Theme</strong><span><time id="elapsed" aria-live="off">0:00</time> / <time id="duration">1:34</time></span></div></div>
+     <label class="volume"><svg viewBox="0 0 24 24" class="icon i-volume" fill="none" stroke="currentColor" stroke-width="1.75" stroke-linejoin="round" stroke-linecap="round" aria-hidden="true"><path d="M3 9v6h4l5 4V5L7 9H3ZM16 9a5 5 0 0 1 0 6M19 6a9 9 0 0 1 0 12"/></svg><input type="range" min="0" max="100" value="32" aria-label="音量"></label>
+    </div>
+   </div>
+  </div>
+ </header>
+<main id="content"><article class="reading" id="story">
+   <div class="read-bar">
+    <a href="/#item-fiber"><svg viewBox="0 0 24 24" class="icon i-grid" fill="none" stroke="currentColor" stroke-width="1.75" stroke-linejoin="round" stroke-linecap="round" aria-hidden="true"><rect x="3" y="3" width="7" height="7" rx="1.4"/><rect x="14" y="3" width="7" height="7" rx="1.4"/><rect x="3" y="14" width="7" height="7" rx="1.4"/><rect x="14" y="14" width="7" height="7" rx="1.4"/></svg>返回项目列表</a>
+    <button class="copylink" data-action="link"><svg viewBox="0 0 24 24" class="icon i-link" fill="none" stroke="currentColor" stroke-width="1.75" stroke-linejoin="round" stroke-linecap="round" aria-hidden="true"><path d="m9 15 6-6m-4.5-3L13 3.5A5.3 5.3 0 0 1 20.5 11L18 13.5M13.5 18 11 20.5A5.3 5.3 0 0 1 3.5 13L6 10.5"/></svg>复制链接</button>
+   </div>
+   <div class="context">Optical Fiber Technology <span>·</span> 2022.03 — 2023.03</div>
+   <h1><span>光纤传感器的</span><wbr><span>腔长测量</span></h1>
+   <p class="standfirst"><span class="sentence"><span class="clause"><span class="phrase">光纤端面和反射面之间</span><span class="phrase">有一道很小的间隙。</span></span></span><span class="sentence"><span class="phrase">光从两个面反射回来，</span><span class="clause"><span class="phrase">叠加后在光谱上</span><span class="phrase">形成明暗相间的条纹。</span></span></span><span class="sentence"><span class="phrase">间隙稍有变化，</span><span class="phrase">条纹也会跟着移动。</span></span><span class="sentence"><span class="clause"><span class="phrase">测量的难点在于</span><span class="phrase">怎样从噪声中</span><span class="phrase">分辨出这种细微的变化。</span></span></span></p>
+   <picture class="art art-lead"><source type="image/avif" srcset="/images/fiber-720.avif 720w, /images/fiber-1040.avif 1040w, /images/fiber-1440.avif 1440w, /images/fiber-1784.avif 1784w" sizes="(max-width:840px) 88vw, 740px"><img fetchpriority="high" decoding="async" width="1784" height="875" src="/images/fiber.webp" alt=""></picture>
+   <div class="facts"><span>实验分辨率 0.020 nm</span><small>EFPI   ·   SSWT   ·   WCS</small></div>
+   <div class="prose">
+   <h2>从相位估算腔长</h2><p><span class="sentence"><span class="clause"><span class="phrase">这道间隙就是</span><span class="phrase">光纤非本征法布里–珀罗</span><span class="phrase">干涉传感器（EFPI）的腔。</span></span></span><span class="sentence"><span class="phrase">腔长变化时，</span><span class="clause"><span class="phrase">干涉条纹的相位</span><span class="phrase">也随之改变。</span></span></span><span class="sentence"><span class="clause"><span class="phrase">同步压缩小波变换（SSWT）</span><span class="phrase">能让原本分散在时频图上的</span><span class="phrase">信号能量</span><span class="phrase">集中到一条脊线附近。</span></span></span><span class="sentence"><span class="phrase">沿着脊线提取相位，</span><span class="phrase">就有了腔长的初步估计。</span></span></p><h2>对照实测光谱细化估计</h2><p><span class="sentence"><span class="phrase">接下来，</span><span class="clause"><span class="phrase">只需在初值附近</span><span class="phrase">选取一组候选腔长，</span></span><span class="clause"><span class="phrase">算出每个长度对应的</span><span class="phrase">理论光谱。</span></span></span><span class="sentence"><span class="clause"><span class="phrase">算法用加权余弦相似度</span><span class="phrase">逐一比较理论光谱</span><span class="phrase">与实测光谱，</span></span><span class="phrase">减小噪声对匹配的影响。</span></span><span class="sentence"><span class="clause"><span class="phrase">相似度最高的那条光谱</span><span class="phrase">所对应的腔长，</span></span><span class="phrase">就是最后的测量值。</span></span></p><figure class="example process">
+    <figcaption>从干涉光谱到腔长</figcaption>
+    <ol><li>
+      <svg viewBox="0 0 128 64" aria-hidden="true" focusable="false"><path class="faint" d="M10 6V55H120M10 31H118"/><path d="M10 52.10L11 50.14L12 47.33L13 46.23L14 38.98L15 30.14L16 28.06L17 25.57L18 19.48L19 17.90L20 17.62L21 12.55L22 11.50L23 17.54L24 21.37L25 24.94L26 33.50L27 38.57L28 38.33L29 42.56L30 48.29L31 48.49L32 49.70L33 52.50L34 47.62L35 39.63L36 36.64L37 32.16L38 24.99L39 23.40L40 22.60L41 15.99L42 12.30L43 14.29L44 14.15L45 15.94L46 24.67L47 30.71L48 31.88L49 37.02L50 42.56L51 43.12L52 46.64L53 52.92L54 51.84L55 47.31L56 45.77L57 40.43L58 32.03L59 29.82L60 28.63L61 21.90L62 17.61L63 16.89L64 12.50L65 10.57L66 16.84L67 21.92L68 24.00L69 30.51L70 36.20L71 36.43L72 40.42L73 48.14L74 50.03L75 49.94L76 52.14L77 48.37L78 40.11L79 37.27L80 35.12L81 28.35L82 24.76L83 23.45L84 16.58L85 11.17L86 13.38L87 15.02L88 16.00L89 23.12L90 29.30L91 29.65L92 33.51L93 40.81L94 43.47L95 46.53L96 52.91L97 52.72L98 47.04L99 45.07L100 42.10L101 34.81L102 31.85L103 31.11L104 23.99L105 17.19L106 16.02L107 13.11L108 10.75L109 16.36L110 22.09L111 22.85L112 27.05L113 33.47L114 35.15L115 38.99L116 47.80L117 51.16L118 49.73"/><path class="hint" d="M31 9V55M53 9V55M75 9V55"/></svg>
+      <div><strong>记录干涉光谱</strong><span>测量不同波长下的光强</span></div>
+    </li><li>
+      <svg viewBox="0 0 128 64" aria-hidden="true" focusable="false"><path class="faint" d="M10 6V55H120M10 31H118"/><path d="M10 44.00L11 44.06L12 44.12L13 44.18L14 44.23L15 44.28L16 44.33L17 44.37L18 44.41L19 44.44L20 44.46L21 44.47L22 44.48L23 44.47L24 44.46L25 44.43L26 44.40L27 44.35L28 44.29L29 44.21L30 44.13L31 44.03L32 43.91L33 43.79L34 43.65L35 43.49L36 43.32L37 43.14L38 42.94L39 42.72L40 42.50L41 42.25L42 42.00L43 41.73L44 41.45L45 41.15L46 40.85L47 40.53L48 40.20L49 39.85L50 39.50L51 39.14L52 38.77L53 38.39L54 38.00L55 37.61L56 37.21L57 36.80L58 36.39L59 35.98L60 35.56L61 35.15L62 34.73L63 34.31L64 33.89L65 33.47L66 33.05L67 32.64L68 32.23L69 31.83L70 31.43L71 31.04L72 30.65L73 30.28L74 29.91L75 29.55L76 29.20L77 28.86L78 28.53L79 28.22L80 27.91L81 27.62L82 27.34L83 27.08L84 26.83L85 26.59L86 26.37L87 26.16L88 25.96L89 25.78L90 25.62L91 25.46L92 25.33L93 25.20L94 25.09L95 25.00L96 24.91L97 24.84L98 24.79L99 24.74L100 24.71L101 24.69L102 24.68L103 24.67L104 24.68L105 24.70L106 24.72L107 24.75L108 24.79L109 24.83L110 24.88L111 24.93L112 24.99L113 25.05L114 25.11L115 25.17L116 25.23L117 25.29L118 25.34" class="band"/><path d="M10 44.00L11 44.06L12 44.12L13 44.18L14 44.23L15 44.28L16 44.33L17 44.37L18 44.41L19 44.44L20 44.46L21 44.47L22 44.48L23 44.47L24 44.46L25 44.43L26 44.40L27 44.35L28 44.29L29 44.21L30 44.13L31 44.03L32 43.91L33 43.79L34 43.65L35 43.49L36 43.32L37 43.14L38 42.94L39 42.72L40 42.50L41 42.25L42 42.00L43 41.73L44 41.45L45 41.15L46 40.85L47 40.53L48 40.20L49 39.85L50 39.50L51 39.14L52 38.77L53 38.39L54 38.00L55 37.61L56 37.21L57 36.80L58 36.39L59 35.98L60 35.56L61 35.15L62 34.73L63 34.31L64 33.89L65 33.47L66 33.05L67 32.64L68 32.23L69 31.83L70 31.43L71 31.04L72 30.65L73 30.28L74 29.91L75 29.55L76 29.20L77 28.86L78 28.53L79 28.22L80 27.91L81 27.62L82 27.34L83 27.08L84 26.83L85 26.59L86 26.37L87 26.16L88 25.96L89 25.78L90 25.62L91 25.46L92 25.33L93 25.20L94 25.09L95 25.00L96 24.91L97 24.84L98 24.79L99 24.74L100 24.71L101 24.69L102 24.68L103 24.67L104 24.68L105 24.70L106 24.72L107 24.75L108 24.79L109 24.83L110 24.88L111 24.93L112 24.99L113 25.05L114 25.11L115 25.17L116 25.23L117 25.29L118 25.34"/><circle class="accent" cx="26" cy="44.396766273203994" r="2.4"/><circle class="accent" cx="53" cy="38.390139630222485" r="2.4"/><circle class="accent" cx="82" cy="27.34400736510725" r="2.4"/><circle class="accent" cx="107" cy="24.752799790378276" r="2.4"/></svg>
+      <div><strong>提取相位</strong><span>沿时频脊线估计腔长</span></div>
+    </li><li>
+      <svg viewBox="0 0 128 64" aria-hidden="true" focusable="false"><path class="faint" d="M10 6V55H120M10 31H118"/><path d="M10 51.00L11 51.00L12 51.00L13 51.00L14 51.00L15 51.00L16 50.99L17 50.99L18 50.99L19 50.99L20 50.98L21 50.98L22 50.97L23 50.96L24 50.95L25 50.93L26 50.91L27 50.88L28 50.85L29 50.80L30 50.75L31 50.68L32 50.60L33 50.49L34 50.37L35 50.22L36 50.04L37 49.82L38 49.57L39 49.26L40 48.91L41 48.50L42 48.02L43 47.47L44 46.85L45 46.14L46 45.35L47 44.46L48 43.48L49 42.40L50 41.22L51 39.94L52 38.56L53 37.10L54 35.55L55 33.92L56 32.23L57 30.49L58 28.72L59 26.94L60 25.15L61 23.40L62 21.69L63 20.06L64 18.52L65 17.10L66 15.81L67 14.69L68 13.74L69 12.99L70 12.44L71 12.11L72 12.00L73 12.11L74 12.44L75 12.99L76 13.74L77 14.69L78 15.81L79 17.10L80 18.52L81 20.06L82 21.69L83 23.40L84 25.15L85 26.94L86 28.72L87 30.49L88 32.23L89 33.92L90 35.55L91 37.10L92 38.56L93 39.94L94 41.22L95 42.40L96 43.48L97 44.46L98 45.35L99 46.14L100 46.85L101 47.47L102 48.02L103 48.50L104 48.91L105 49.26L106 49.57L107 49.82L108 50.04L109 50.22L110 50.37L111 50.49L112 50.60L113 50.68L114 50.75L115 50.80L116 50.85L117 50.88L118 50.91"/><path class="hint" d="M72 12V55"/><circle class="accent" cx="72" cy="12" r="3.8"/></svg>
+      <div><strong>匹配光谱</strong><span>选取相似度最高的候选值</span></div>
+    </li></ol>
+    <p><span class="sentence"><span class="phrase">相位估计先缩小搜索范围，</span><span class="phrase">光谱匹配再确定腔长。</span></span><span class="sentence"><span class="phrase">图中的曲线仅作示意。</span></span></p>
+  </figure><h2>实验和论文</h2><p><span class="sentence"><span class="clause"><span class="phrase">实验分为静态分辨率测试</span><span class="phrase">和温度测量两部分。</span></span></span><span class="sentence"><span class="phrase">初始腔长为 60 μm 时，</span><span class="phrase">测得的分辨率为 0.020 nm，</span><span class="phrase">最大波动为 0.053 nm。</span></span><span class="sentence"><span class="clause"><span class="phrase">论文于 2023 年 3 月</span><span class="phrase">发表于</span><span class="phrase">《Optical Fiber Technology》，</span></span><span class="phrase">郭浩为第一作者。</span></span></p>
+   <aside class="cite"><h3>引用信息</h3><p id="citation" lang="en">Guo, H., Wang, Q., Tang, J.-R., Jiang, C.-Q., Li, S., Zhang, L., & Zhang, K.-K. (2023). A high-resolution joint demodulation algorithm for the fiber-optic low-finesse extrinsic Fabry-Perot interferometric sensor. Optical Fiber Technology, 76, 103237. https://doi.org/10.1016/j.yofte.2023.103237</p><button type="button" class="control" data-action="cite" aria-label="复制引用" title="复制引用" ><svg viewBox="0 0 24 24" class="icon i-copy" fill="none" stroke="currentColor" stroke-width="1.75" stroke-linejoin="round" stroke-linecap="round" aria-hidden="true"><rect x="8" y="8" width="13" height="13" rx="2"/><path d="M15 5V4a1 1 0 0 0-1-1H5a2 2 0 0 0-2 2v9a1 1 0 0 0 1 1h1"/></svg>复制引用</button></aside>
+   <a class="textlink" href="https://doi.org/10.1016/j.yofte.2023.103237" target="_blank" rel="noopener noreferrer">阅读论文摘要与原文</a>
+   </div>
+   <a class="next" href="/projects/robocon/"><picture class="art art-next"><source type="image/avif" srcset="/images/robocon-400.avif 400w" sizes="185px"><img loading="lazy" fetchpriority="low" decoding="async" width="400" height="196" src="/images/robocon-card.webp" alt=""></picture><div><span>下一个项目</span><h2>投壶机器人的移动与瞄准</h2></div></a>
+  </article></main>
+<footer class="footer" id="contact"><picture class="art art-strip"><source media="(max-width:760px)" type="image/avif" srcset="/images/inlet-760.avif 760w, /images/inlet-1280.avif 1280w, /images/inlet-1710.avif 1710w" sizes="(max-width:432px) 462px, (max-width:612px) 107vw, (max-width:655px) 655px, 100vw"><source type="image/avif" srcset="/images/shore-1440.avif 1440w, /images/shore-2160.avif 2160w, /images/shore-3240.avif 3240w" sizes="max(100vw, 1240px)"><img loading="lazy" fetchpriority="low" decoding="async" width="3240" height="1080" src="/images/shore.webp" alt=""></picture><div class="wrap">
+   <div class="inbox"><div>
+    <h2>联系<svg class="spark" aria-hidden="true" viewBox="0 0 40 40" fill="none" stroke="currentColor" stroke-linecap="round" stroke-width="4.5"><path d="M6 18 8 5m7 17L27 8m-5 23 13-4"/></svg></h2>
+    <p><span class="sentence"><span class="phrase">想聊聊项目里的细节，</span><span class="phrase">或者分享一道有趣的赛题，</span><span class="phrase">欢迎来信。</span></span></p>
+    <div class="address"><a href="mailto:haokwok2002@163.com">haokwok2002@163.com</a><button type="button" class="control" data-action="email" aria-label="复制邮箱" title="复制邮箱" ><svg viewBox="0 0 24 24" class="icon i-copy" fill="none" stroke="currentColor" stroke-width="1.75" stroke-linejoin="round" stroke-linecap="round" aria-hidden="true"><rect x="8" y="8" width="13" height="13" rx="2"/><path d="M15 5V4a1 1 0 0 0-1-1H5a2 2 0 0 0-2 2v9a1 1 0 0 0 1 1h1"/></svg></button></div>
+   </div><div class="social"><a href="https://github.com/haokwok2002" target="_blank" rel="noopener noreferrer"><svg viewBox="0 0 24 24" class="icon i-github" fill="none" stroke="currentColor" stroke-width="1.75" stroke-linejoin="round" stroke-linecap="round" aria-hidden="true"><path stroke="none" fill="currentColor" d="M12 .7a11.6 11.6 0 0 0-3.66 22.6c.59.11.8-.26.8-.56v-2.23c-3.26.7-3.95-1.38-3.95-1.38-.53-1.33-1.3-1.68-1.3-1.68-1.06-.72.08-.71.08-.71 1.17.08 1.79 1.18 1.79 1.18 1.04 1.78 2.73 1.27 3.4.98.1-.75.41-1.27.74-1.56-2.59-.29-5.32-1.3-5.32-5.79 0-1.28.46-2.33 1.2-3.14-.12-.29-.52-1.48.11-3.08 0 0 .99-.31 3.22 1.2a11.1 11.1 0 0 1 5.86 0c2.24-1.51 3.22-1.2 3.22-1.2.65 1.6.24 2.79.12 3.08.75.81 1.2 1.86 1.2 3.14 0 4.51-2.74 5.5-5.34 5.79.42.36.8 1.08.8 2.16v3.23c0 .31.21.68.8.56A11.6 11.6 0 0 0 12 .7Z"/></svg>GitHub</a><a href="https://www.kaggle.com/haokwok2002" target="_blank" rel="noopener noreferrer"><svg viewBox="0 0 24 24" class="icon i-kaggle" fill="none" stroke="currentColor" stroke-width="1.75" stroke-linejoin="round" stroke-linecap="round" aria-hidden="true"><path stroke="none" fill="currentColor" d="M5.4 1h3.8v12.1l6.4-6.5h4.7l-7 7.1 7.4 9.2h-4.9l-5-6.6-1.6 1.6V23H5.4Z"/></svg>Kaggle</a></div></div>
+   <div class="closing"><span>© 2026 Hao Guo</span><a href="/#home">返回首页</a></div>
+  </div></footer>
+<audio id="audio" loop preload="none" src="/audio/Theme.mp3"></audio>
+<div id="notice" role="status"></div>
+</body></html>

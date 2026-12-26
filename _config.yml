@@ -1,4 +1,5 @@
 exclude:
+  - src
   - resume
   - Sites-Local
   - PROJECT_MEMORY.md

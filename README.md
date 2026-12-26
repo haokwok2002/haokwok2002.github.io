@@ -24,22 +24,29 @@
 
 </div>
 
-## 目录说明
+## 西湖版个人主页
+
+[中文首页](https://haokwok2002.github.io/) · [English](https://haokwok2002.github.io/en/) · [项目记录](https://haokwok2002.github.io/#work)
+
+中文和英文各有一份首页与六篇项目详情。页面由 Node.js 生成，GitHub Pages 从 `main` 分支根目录发布。
 
 | 路径 | 用途 |
 | --- | --- |
-| `index.html`、`favicon.svg` | 首页入口与网站图标 |
-| `src/content.js` | 双语经历、项目与兴趣 |
-| `src/view.js`、`src/icons.js` | 页面结构、文案与图标 |
-| `src/app.js`、`src/style.css` | 交互、动画、主题和响应式布局 |
-| `bg/`、`audio/` | 原图、网页插图、樱花、时间轴与背景音乐 |
-| `tests/` | 双语导航、项目详情与资源路径测试 |
+| `index.html`、`en/`、`projects/` | 生成的双语首页和项目详情，请在源码中编辑 |
+| `src/content.mjs`、`src/build.mjs` | 双语内容、页面结构、域名与站点地图 |
+| `src/art.mjs`、`src/desk-light.mjs` | 西湖日夜插画选取与书桌光影 |
+| `src/examples.mjs`、`src/figures.mjs` | 项目示例与图解 |
+| `assets/` | 浏览器脚本、分段滚动与样式 |
+| `images/`、`fonts/`、`audio/` | 插画、照片、字体及其许可、背景音乐 |
+| `bg/` | 保留的旧版图片 |
+| `tests/` | 双语页面、资源与交互测试 |
 | `resume/` | 简历存档，已从 Jekyll 构建中排除 |
 
 ## 维护主页
 
-1. 在仓库根目录运行 `python -m http.server 8000 --bind 127.0.0.1`，打开[本地预览](http://127.0.0.1:8000/)。
-2. 使用 Node.js 22.12 或更高版本运行 `node --test tests/site.test.mjs`。
-3. 在 `main` 分支提交修改，用 `git status` 确认工作区干净后，运行 `git push origin main` 发布。
+1. 在仓库根目录用 Node.js 22.12 或更新版本执行 `node src/build.mjs` 生成静态页面，无需安装依赖。
+2. 执行 `node --test tests/site.test.mjs tests/art.test.mjs tests/experience.test.mjs` 核对页面与资源。
+3. 执行 `python src/preview.py` 并打开[本地预览](http://127.0.0.1:8000/)。按 Ctrl+C 结束。
+4. 将源码与生成的页面一起提交到 `main`，用 `git push origin main` 发布。
 
-GitHub Pages 使用 Jekyll 构建时，`_config.yml` 会排除 `resume/`。本地预览和 Git 历史中仍可访问已有的简历文件。
+本地预览和 Jekyll 构建都排除了 `resume/`。已提交的文件仍可从 Git 历史中访问。
