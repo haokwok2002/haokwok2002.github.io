@@ -4,19 +4,19 @@
 <meta charset="utf-8">
 <meta name="viewport" content="width=device-width, initial-scale=1">
 <title>Analyzing Nemotron’s errors | Hao Guo</title>
-<meta name="description" content="Each type of error calls for different training examples.">
+<meta name="description" content="Help a reasoning model carry a valid solution through to an answer that can be scored.">
 <meta name="theme-color" content="#baddf5">
 <link rel="icon" href="/favicon.svg" type="image/svg+xml">
 <link rel="canonical" href="https://haokwok2002.github.io/en/projects/nemotron/">
 <link rel="alternate" hreflang="zh-CN" href="https://haokwok2002.github.io/projects/nemotron/">
 <link rel="alternate" hreflang="en" href="https://haokwok2002.github.io/en/projects/nemotron/">
 <meta property="og:title" content="Analyzing Nemotron’s errors | Hao Guo">
-<meta property="og:description" content="Each type of error calls for different training examples.">
+<meta property="og:description" content="Help a reasoning model carry a valid solution through to an answer that can be scored.">
 <meta property="og:url" content="https://haokwok2002.github.io/en/projects/nemotron/">
 <meta property="og:type" content="article">
 <meta property="og:image" content="https://haokwok2002.github.io/images/nemotron.webp">
 <meta name="twitter:card" content="summary_large_image">
-<script type="application/ld+json">{"@context":"https://schema.org","@type":"Article","headline":"Analyzing Nemotron’s errors | Hao Guo","image":"https://haokwok2002.github.io/images/nemotron.webp","author":{"@type":"Person","name":"Hao Guo","alternateName":"郭浩","url":"https://haokwok2002.github.io/en/","affiliation":{"@type":"CollegeOrUniversity","name":"Zhejiang University"},"alumniOf":{"@type":"CollegeOrUniversity","name":"Northeastern University, China"},"sameAs":["https://github.com/haokwok2002","https://www.kaggle.com/haokwok2002"]},"description":"Each type of error calls for different training examples.","url":"https://haokwok2002.github.io/en/projects/nemotron/","inLanguage":"en"}</script>
+<script type="application/ld+json">{"@context":"https://schema.org","@type":"Article","headline":"Analyzing Nemotron’s errors | Hao Guo","image":"https://haokwok2002.github.io/images/nemotron.webp","author":{"@type":"Person","name":"Hao Guo","alternateName":"郭浩","url":"https://haokwok2002.github.io/en/","affiliation":{"@type":"CollegeOrUniversity","name":"Zhejiang University"},"alumniOf":{"@type":"CollegeOrUniversity","name":"Northeastern University, China"},"sameAs":["https://github.com/haokwok2002","https://www.kaggle.com/haokwok2002"]},"description":"Help a reasoning model carry a valid solution through to an answer that can be scored.","url":"https://haokwok2002.github.io/en/projects/nemotron/","inLanguage":"en"}</script>
 <script>document.documentElement.classList.add('js');try{if(localStorage.getItem('hg.theme')==='night')document.documentElement.dataset.theme='night'}catch{}</script>
 <script>
 window.lakeScene=function lakeScene(width=innerWidth,height=innerHeight,density=devicePixelRatio||1,
@@ -78,11 +78,12 @@ window.lakeScene=function lakeScene(width=innerWidth,height=innerHeight,density=
    </div>
    <div class="context">NVIDIA · Kaggle <span>·</span> 2026.03 — 2026.06</div>
    <h1>Analyzing Nemotron’s errors</h1>
-   <p class="standfirst"><span class="sentence">In the <span class="phrase">NVIDIA Nemotron</span> reasoning challenge, a model could find the right rule, do the arithmetic correctly and still get no credit. </span><span class="sentence">A look at its response often explained why. </span><span class="sentence">The answer was there, but the evaluator expected it in a different format.</span></p>
+   <p class="standfirst"><span class="sentence">A model could infer the rule, do the arithmetic and still score zero. </span><span class="sentence">In NVIDIA’s Nemotron reasoning challenge, a missing delimiter could keep the evaluator from reading a correct answer. </span><span class="sentence">Each failed solution needed a diagnosis.</span></p>
+   <a class="textlink example-jump" href="#examples">Try three sample puzzles<span aria-hidden="true">↓</span></a>
    <picture class="art art-lead"><source type="image/avif" srcset="/images/nemotron-720.avif 720w, /images/nemotron-1040.avif 1040w, /images/nemotron-1440.avif 1440w, /images/nemotron-1784.avif 1784w" sizes="(max-width:840px) 88vw, 740px"><img fetchpriority="high" decoding="async" width="1784" height="875" src="/images/nemotron.webp" alt=""></picture>
    <div class="facts"><span>Local accuracy · 48.58% to ~82%</span><small>Nemotron 3 Nano   ·   LoRA   ·   SFT</small></div>
    <div class="prose">
-   <h2>Finding the first mistake</h2><p><span class="sentence">Each problem gives a few input–output pairs and asks the model to apply the same rule to a new case. </span><span class="sentence">Reviewing each solution from the start helped separate misread rules from arithmetic slips and formatting errors. </span><span class="sentence">The next round of training focused on two recurring trouble spots, numerical equations and symbolic rewrites.</span></p><aside class="example rule-demo" id="examples" aria-labelledby="rule-title">
+   <h2>Locating the first mistake</h2><p><span class="sentence">Each puzzle gives input–output pairs and asks the model to transform a new input. </span><span class="sentence">Reviewing the first error in each solution separated four failure modes. </span><span class="sentence">Did the model infer the wrong rule, apply it incorrectly, slip in the arithmetic or misformat the answer? </span><span class="sentence">Numerical equations and symbol transformations became priorities for additional examples.</span></p><aside class="example rule-demo" id="examples" aria-labelledby="rule-title">
    <h3 id="rule-title">What goes in the last row?</h3>
    <small><span class="sentence">Try three original practice problems. </span><span class="sentence">Infer a rule from the first two rows, then pick an answer to see the explanation.</span></small>
    <div class="sample-switch" role="group" aria-label="Problem type">
@@ -124,7 +125,15 @@ window.lakeScene=function lakeScene(width=innerWidth,height=innerHeight,density=
       <p class="response" role="status"><span class="sentence">Which shapes trade places in the first two rows? </span><span class="sentence">Which one stays put?</span></p>
      </div>
    </div>
-  </aside><h2>Building a training set from 9,500 problems</h2><p><span class="sentence">Several teacher models independently solved the same problems. </span><span class="sentence">Checking their answers against the reference removed incorrect solutions. </span><span class="sentence">Comparing the remaining solutions made it easier to keep just the essential steps. </span><span class="sentence">The training set also included harder variants of common mistakes, with adjustments to how often each type of problem appeared.</span></p><h2>Giving the answer format more weight</h2><p><span class="sentence">The competition fixed the base model and capped the LoRA adapter rank at 32. </span><span class="sentence">This run used a rank-32 adapter. </span><span class="sentence">During supervised fine-tuning, only the model’s response contributed to the loss. </span><span class="sentence">Tokens in the final answer and its formatting carried twice the weight of ordinary text.</span></p><h2>Local validation</h2><p><span class="sentence">On the same local validation set, the base model answered 48.58% of the questions correctly. </span><span class="sentence">After fine-tuning, accuracy was about 82%. </span><span class="sentence">These figures compare training runs. </span><span class="sentence">The competition used a separate test set.</span></p>
+   <details class="demo-note">
+    <summary>Can the evaluator read a correct answer?</summary>
+    <p><span class="sentence">Suppose a parser reads only integers in square brackets. </span><span class="sentence">Try both versions of the same number. </span><span class="sentence">This rule is for the demo only.</span></p>
+    <div class="choice" role="group" aria-label="Sample submission">
+     <button type="button" data-format="12" aria-pressed="false">12</button><button type="button" data-format="[12]" aria-pressed="false">[12]</button>
+    </div>
+    <p class="response" role="status"></p>
+   </details>
+  </aside><h2>Curating solutions for 9,500 puzzles</h2><p><span class="sentence">Several teacher models proposed solutions for each labeled puzzle. </span><span class="sentence">Candidates with incorrect answers were discarded. </span><span class="sentence">The remaining explanations were condensed to essential steps and filtered to fit the 8,192-token budget. </span><span class="sentence">Harder examples and revised sampling proportions gave frequent error types more coverage.</span></p><h2>Giving the final line more weight</h2><p><span class="sentence">Rank-32 LoRA adapters were added to the attention and expert projections of Nemotron 3 Nano 30B-A3B. </span><span class="sentence">Tokenizer offsets identified the response span so the prompt contributed no loss. </span><span class="sentence">During one epoch of supervised fine-tuning, the final answer and format tokens received twice the weight of ordinary reasoning tokens.</span></p><h2>A like-for-like comparison</h2><p><span class="sentence">On the same local validation set, accuracy rose from 48.58% to about 82%. </span><span class="sentence">The comparison covers the complete training recipe. </span><span class="sentence">It cannot isolate the benefit of weighting format tokens. </span><span class="sentence">The competition used a separate test set.</span></p>
 
    <a class="textlink" href="https://www.kaggle.com/competitions/nvidia-nemotron-model-reasoning-challenge" target="_blank" rel="noopener noreferrer">NVIDIA challenge and submission rules</a>
    </div>

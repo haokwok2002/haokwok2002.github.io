@@ -18,7 +18,7 @@ export function histories(en){
     t('划过一条跑鞋广告，没有点击。','Scrolled past a shoe ad without clicking.')
    ],
    brief:t('单看今天的记录，只知道顾客跳过了这条广告，还看不出是否打算买鞋。','Today’s visit shows a skipped ad. It says little about whether the shopper still plans to buy shoes.'),
-   full:t('从挑款式到查尺码，选择范围在缩小。顾客可能还在挑鞋，可以试试把其他款式排在前面。','The shopper narrowed the search to one pair and checked sizes. They may still be looking, so it’s worth testing whether other styles should rank higher.')
+   full:t('从比较几款鞋到反复查一款的尺码，选择范围在缩小。可以保留这款鞋的推荐，但还不能断定顾客已经下单。','Repeated size checks suggest the shopper narrowed the search to one pair. Keep that pair in consideration. The history gives no clear sign of a purchase.')
   },
   {
    name:t('耳机','Earbuds'),
@@ -43,7 +43,7 @@ export function histories(en){
  ];
  return `<aside class="example intent-demo" id="examples" aria-labelledby="case-title">
   <h3 id="case-title">${t('跳过广告之前，顾客看过什么？','What happened before the skipped ad?')}</h3>
-  <small>${lines(t('下面是三段虚构的购物记录。选一件商品，再切换时间范围，比较两种判断。','Explore three fictional shopping histories. Choose a product and change the time window to compare the evidence.'),en)}</small>
+  <small>${lines(t('选一件商品，切换时间范围，看看哪些线索会改变排序建议。三段记录和对应的判断均为虚构示例。','Choose a product and change the time window to see what might affect the ranking. The histories and recommendations are illustrative.'),en)}</small>
   <div class="case-tools">
    ${switches('history',cases,t('选择商品','Product'))}
    <div role="group" class="days" aria-label="${t('查看范围','Time window')}">
@@ -115,5 +115,13 @@ export function practice(en){
       <p class="response" role="status">${lines(tip,en)}</p>
      </div>`).join('')}
    </div>
+   <details class="demo-note">
+    <summary>${t('结果算对了，程序就能读到吗？','Can the evaluator read a correct answer?')}</summary>
+    <p>${lines(t('假设程序只读方括号里的整数。试着提交同一个数的两种写法。这条规则仅用于演示。','Suppose a parser reads only integers in square brackets. Try both versions of the same number. This rule is for the demo only.'),en)}</p>
+    <div class="choice" role="group" aria-label="${t('提交示例','Sample submission')}">
+     ${['12','[12]'].map(value=>`<button type="button" data-format="${value}" aria-pressed="false">${value}</button>`).join('')}
+    </div>
+    <p class="response" role="status"></p>
+   </details>
   </aside>`;
 }

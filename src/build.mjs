@@ -55,7 +55,7 @@ for(const en of [false,true]){
    <div class="intro wrap">
     <p class="greeting">${t('你好，欢迎来访','Welcome')}${spark}</p>
     <h1 id="name"><span class="cn" lang="zh-CN">郭浩</span> <span class="latin" lang="en">Hao Guo${flourish}</span></h1>
-    <p class="summary">${heroLines(t('<span>在浙江大学读研，方向是工业过程控制。</span><span>平时喜欢打球，也爱读推理小说。</span>','<span>Hao studies industrial process control at Zhejiang University. He enjoys time on the court and a good mystery.</span>'),en)}</p>
+    <p class="summary">${heroLines(t('<span>在浙江大学读研，闲时爱打球、读推理小说。</span><span>天气好的傍晚，喜欢出门走走。</span>','<span>Hao is a graduate student at Zhejiang University. He enjoys a good mystery, time on the court and a walk at sunset.</span>'),en)}</p>
     <div class="actions">
      <a class="btn primary" href="#work">${ico('folder')}${t('查看项目','View projects')}</a>
      <a class="btn secondary" href="#contact">${ico('mail')}${t('联系方式','Contact')}</a>
@@ -78,7 +78,7 @@ for(const en of [false,true]){
     </div><span class="period">${period(p)}</span>
    </a></article>`).join('');
  const work=`<section id="work" class="wrap block">
-   <div class="section-top">${heading('项目记录','Projects')}
+   <div class="section-top">${heading('项目','Projects')}
     <div class="switch" role="group" aria-label="${t('项目排版','Project layout')}">
      ${button('grid',t('图文视图','Grid view'),ico('grid'),'aria-pressed="true"')}
      ${button('list',t('列表视图','List view'),ico('list'),'aria-pressed="false"')}
@@ -93,7 +93,7 @@ for(const en of [false,true]){
    </div>
  </div></section>`;
  const education=`<section id="education" class="education"><div class="history wrap block">
-   ${heading('教育与实习','Education & work','Experience')}
+   ${heading('经历','Experience')}
    <div class="positions">${experience.map(e=>`<article><div class="date">${tr(e.date)}</div><div><h3>${tr(e.name)}</h3><strong>${copy(tr(e.role))}</strong><p>${copy(tr(e.note))}</p><a class="textlink" href="${href(projects.find(p=>p.id===e.link))}">${tr(e.label)}</a></div></article>`).join('')}</div>
  </div></section>`;
  const life=`<section class="life-band" id="life"><div class="wrap block life">
@@ -129,6 +129,7 @@ for(const en of [false,true]){
    <div class="context">${p.context} <span>·</span> ${period(p)}</div>
    <h1>${titleParts(p,en)}</h1>
    <p class="standfirst">${copy(tr(p.intro))}</p>
+   <a class="textlink example-jump" href="#examples">${tr(p.jump)}<span aria-hidden="true">↓</span></a>
    ${picture(p.id,'lead')}
    <div class="facts"><span>${tr(p.result)}</span><small>${p.tags.join('   ·   ')}</small></div>
    <div class="prose">

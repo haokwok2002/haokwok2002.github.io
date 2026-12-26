@@ -44,7 +44,7 @@
 ## 维护主页
 
 1. 在仓库根目录用 Node.js 22.12 或更新版本执行 `node src/build.mjs` 生成静态页面，无需安装依赖。
-2. 执行 `node --test tests/site.test.mjs tests/art.test.mjs tests/experience.test.mjs` 核对页面与资源。
+2. 执行 `node --test tests/site.test.mjs tests/art.test.mjs tests/experience.test.mjs tests/interaction.test.mjs` 核对页面与资源。
 3. 执行 `python src/preview.py` 并打开[本地预览](http://127.0.0.1:8000/)。按 Ctrl+C 结束。
 4. 将源码与生成的页面一起提交到 `main`，用 `git push origin main` 发布。
 

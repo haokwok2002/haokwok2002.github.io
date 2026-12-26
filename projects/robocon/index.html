@@ -4,19 +4,19 @@
 <meta charset="utf-8">
 <meta name="viewport" content="width=device-width, initial-scale=1">
 <title>投壶机器人的移动与瞄准 | 郭浩</title>
-<meta name="description" content="机器人投中后必须换壶。怎样安排折返才能凑成一对？">
+<meta name="description" content="让两台机器人协作投壶，在三分钟内争取更高的得分。">
 <meta name="theme-color" content="#baddf5">
 <link rel="icon" href="/favicon.svg" type="image/svg+xml">
 <link rel="canonical" href="https://haokwok2002.github.io/projects/robocon/">
 <link rel="alternate" hreflang="zh-CN" href="https://haokwok2002.github.io/projects/robocon/">
 <link rel="alternate" hreflang="en" href="https://haokwok2002.github.io/en/projects/robocon/">
 <meta property="og:title" content="投壶机器人的移动与瞄准 | 郭浩">
-<meta property="og:description" content="机器人投中后必须换壶。怎样安排折返才能凑成一对？">
+<meta property="og:description" content="让两台机器人协作投壶，在三分钟内争取更高的得分。">
 <meta property="og:url" content="https://haokwok2002.github.io/projects/robocon/">
 <meta property="og:type" content="article">
 <meta property="og:image" content="https://haokwok2002.github.io/images/robocon.webp">
 <meta name="twitter:card" content="summary_large_image">
-<script type="application/ld+json">{"@context":"https://schema.org","@type":"Article","headline":"投壶机器人的移动与瞄准 | 郭浩","image":"https://haokwok2002.github.io/images/robocon.webp","author":{"@type":"Person","name":"Hao Guo","alternateName":"郭浩","url":"https://haokwok2002.github.io/","affiliation":{"@type":"CollegeOrUniversity","name":"Zhejiang University"},"alumniOf":{"@type":"CollegeOrUniversity","name":"Northeastern University, China"},"sameAs":["https://github.com/haokwok2002","https://www.kaggle.com/haokwok2002"]},"description":"机器人投中后必须换壶。怎样安排折返才能凑成一对？","url":"https://haokwok2002.github.io/projects/robocon/","inLanguage":"zh-CN"}</script>
+<script type="application/ld+json">{"@context":"https://schema.org","@type":"Article","headline":"投壶机器人的移动与瞄准 | 郭浩","image":"https://haokwok2002.github.io/images/robocon.webp","author":{"@type":"Person","name":"Hao Guo","alternateName":"郭浩","url":"https://haokwok2002.github.io/","affiliation":{"@type":"CollegeOrUniversity","name":"Zhejiang University"},"alumniOf":{"@type":"CollegeOrUniversity","name":"Northeastern University, China"},"sameAs":["https://github.com/haokwok2002","https://www.kaggle.com/haokwok2002"]},"description":"让两台机器人协作投壶，在三分钟内争取更高的得分。","url":"https://haokwok2002.github.io/projects/robocon/","inLanguage":"zh-CN"}</script>
 <script>document.documentElement.classList.add('js');try{if(localStorage.getItem('hg.theme')==='night')document.documentElement.dataset.theme='night'}catch{}</script>
 <script>
 window.lakeScene=function lakeScene(width=innerWidth,height=innerHeight,density=devicePixelRatio||1,
@@ -78,11 +78,12 @@ window.lakeScene=function lakeScene(width=innerWidth,height=innerHeight,density=
    </div>
    <div class="context">Robocon <span>·</span> 2020.12 — 2021.12</div>
    <h1><span>投壶机器人的</span><wbr><span>移动与瞄准</span></h1>
-   <p class="standfirst"><span class="sentence"><span class="clause"><span class="phrase">2021 年 Robocon 的赛题</span><span class="phrase">叫“投壶行觞”。</span></span></span><span class="sentence"><span class="phrase">一场比赛最多三分钟，</span><span class="phrase">投掷机器人命中后，</span><span class="phrase">下一箭必须换个壶。</span></span><span class="sentence"><span class="phrase">偏偏两支箭投进同一个壶，</span><span class="phrase">得分又更高。</span></span><span class="sentence"><span class="phrase">怎么安排投掷顺序，</span><span class="phrase">也就成了路线规划的一部分。</span></span></p>
+   <p class="standfirst"><span class="sentence"><span class="clause"><span class="phrase">2021 年 Robocon 的赛题</span><span class="phrase">取意于古代投壶。</span></span></span><span class="sentence"><span class="phrase">两支箭落在同一只壶里，</span><span class="phrase">得分便会翻倍。</span></span><span class="sentence"><span class="phrase">可投掷机器人一旦命中，</span><span class="phrase">就得先向别的壶投出一箭，</span><span class="phrase">才能回到原来的目标。</span></span><span class="sentence"><span class="phrase">短短三分钟里，</span><span class="phrase">何时值得折返？</span></span></p>
+   <a class="textlink example-jump" href="#examples">试排三箭的投掷顺序<span aria-hidden="true">↓</span></a>
    <picture class="art art-lead"><source type="image/avif" srcset="/images/robocon-720.avif 720w, /images/robocon-1040.avif 1040w, /images/robocon-1440.avif 1440w, /images/robocon-1784.avif 1784w" sizes="(max-width:840px) 88vw, 740px"><img fetchpriority="high" decoding="async" width="1784" height="875" src="/images/robocon.webp" alt=""></picture>
    <div class="facts"><span>东北大学队 · 全国一等奖、辽宁省冠军</span><small>Robocon 2021   ·   Motion control</small></div>
    <div class="prose">
-   <h2>从壶口的位置往回推</h2><p><span class="sentence"><span class="clause"><span class="phrase">郭浩参与了</span><span class="phrase">机器人程序的编写，</span></span><span class="clause"><span class="phrase">以及路径规划、底盘控制</span><span class="phrase">和视觉辅助瞄准的联调。</span></span></span><span class="sentence"><span class="phrase">选定目标后，</span><span class="clause"><span class="phrase">先从壶口的位置</span><span class="phrase">反推合适的投掷点。</span></span></span><span class="sentence"><span class="clause"><span class="phrase">底盘停在哪里、</span><span class="phrase">朝哪个方向，</span></span><span class="phrase">决定了机器人离壶口多远，</span><span class="clause"><span class="phrase">也决定了瞄准时</span><span class="phrase">还要转过多大的角度。</span></span></span></p><h2>一对箭值 4 分</h2><p><span class="sentence"><span class="phrase">两个壶里各有一支箭，</span><span class="phrase">合计得 2 分。</span></span><span class="sentence"><span class="phrase">两支箭在同一个壶里，</span><span class="phrase">得 4 分。</span></span><span class="sentence"><span class="phrase">比如先投中甲壶，</span><span class="phrase">下一箭转向乙壶，</span><span class="clause"><span class="phrase">之后才能回到甲壶</span><span class="phrase">凑成一对。</span></span></span><span class="sentence"><span class="phrase">安排路线时，</span><span class="phrase">就得算上这段往返的时间。</span></span></p><figure class="example scoring">
+   <h2>从壶口反推停车点</h2><p><span class="sentence"><span class="phrase">郭浩参与了机器人程序编写和整机联调。</span></span><span class="sentence"><span class="phrase">选定目标后，</span><span class="phrase">先根据壶口的位置安排底盘的停车点和朝向，</span><span class="phrase">让机器人停下时已经大致对准目标。</span></span><span class="sentence"><span class="phrase">底盘停稳后，</span><span class="phrase">再根据视觉反馈微调瞄准方向，</span><span class="phrase">最后完成投射。</span></span><span class="sentence"><span class="phrase">联调时尤其要留意停车与出手之间的时机。</span></span></p><h2>折返一趟，能多得几分</h2><p><span class="sentence"><span class="phrase">若三箭分别投中甲、乙、丙三壶，</span><span class="phrase">每壶各得 1 分，</span><span class="phrase">共 3 分。</span></span><span class="sentence"><span class="phrase">若依次投中甲、乙、甲，</span><span class="phrase">甲壶里的两箭成对计 4 分，</span><span class="phrase">加上乙壶的 1 分，</span><span class="phrase">共 5 分。</span></span><span class="sentence"><span class="phrase">规则只要求命中后向其他壶投过一次，</span><span class="phrase">即使第二箭落空，</span><span class="phrase">第三箭也可以回到甲壶。</span></span></p><figure class="example scoring" id="examples">
    <figcaption>同样两支箭，落在哪个壶里？</figcaption>
    <div><div>
     <div class="pots"><svg viewBox="0 0 60 80" aria-hidden="true" focusable="false">
@@ -109,8 +110,17 @@ window.lakeScene=function lakeScene(width=innerWidth,height=innerHeight,density=
     <span>同一个壶里有两支</span>
     <strong>4 分</strong>
    </div></div>
-   <small><span class="sentence"><span class="clause"><span class="phrase">图中比较的是</span><span class="phrase">两支箭落定后的分数。</span></span></span><span class="sentence"><span class="phrase">投掷机器人命中后，</span><span class="phrase">下一箭仍须换壶。</span></span></small>
-  </figure><h2>两台机器人怎样配合</h2><p><span class="sentence"><span class="clause"><span class="phrase">这届 Robocon</span> <span class="phrase">允许另一台机器人</span><span class="phrase">在防守和投箭之间切换。</span></span></span><span class="sentence"><span class="clause"><span class="phrase">队员先把移动、瞄准</span><span class="phrase">和投射连起来调试，</span></span><span class="clause"><span class="phrase">再看场上哪些壶里</span><span class="phrase">已经有了箭，</span></span><span class="clause"><span class="phrase">安排两台机器人</span><span class="phrase">各自的下一步动作。</span></span></span></p>
+   <small><span class="sentence"><span class="phrase">上图只比较落定后的得分。</span></span><span class="sentence"><span class="phrase">投掷机器人命中后，</span><span class="phrase">下一箭须换壶。</span></span></small>
+   <section class="throw-demo" aria-labelledby="throw-title">
+    <h4 id="throw-title">三箭都投中，怎样凑成一对？</h4>
+    <small><span class="sentence"><span class="phrase">这里选取三个空壶，</span><span class="phrase">假设每箭都能命中。</span></span><span class="sentence"><span class="phrase">按顺序选择三个目标，</span><span class="phrase">看看第三箭回到第一个壶会怎样。</span></span></small>
+    <div class="throw-controls">
+     <button type="button" data-pot="A">A 壶</button><button type="button" data-pot="B">B 壶</button><button type="button" data-pot="C">C 壶</button>
+     <button type="button" data-replay>重来</button>
+    </div>
+    <p role="status">0 分 · 请选择第一箭的目标。</p>
+   </section>
+  </figure><h2>把两台机器人的动作连起来</h2><p><span class="sentence"><span class="phrase">另一台机器人可以在防守与投掷之间切换。</span></span><span class="sentence"><span class="phrase">单机调通后，</span><span class="clause"><span class="phrase">队员再把两台机器人的</span><span class="phrase">移动、瞄准与投射</span><span class="phrase">放在同一轮演练里。</span></span></span><span class="sentence"><span class="phrase">下一步该去哪里，</span><span class="phrase">既要看哪些壶里已有一支箭，</span><span class="phrase">也要算上折返、停车和重新瞄准所需的时间。</span></span><span class="sentence"><span class="phrase">东北大学队最终获得辽宁省冠军和全国一等奖。</span></span></p>
 
    <a class="textlink" href="https://www.cnrobocon.net/h-col-166.html" target="_blank" rel="noopener noreferrer">查看 2021 年“投壶行觞”规则</a>
    </div>

@@ -19,13 +19,25 @@ const graphics={
   bounds:`<path class="area" d="M10 15H40V22H78V10H118V44H78V54H40V48H10Z"/><path class="limits" d="M10 15H40V22H78V10H118M10 48H40V54H78V44H118"/><path d="M10 36H28V28H48V44H70V33H89V23H118"/>${point(89,23)}`
 };
 function flow(en,title,steps,note,feedback=false){
-  return `<figure class="example process${feedback?' cycle':''}">
+  const t=(a,b)=>en?b:a;
+  const [prompt,explanation]=feedback?[
+    t('10 点取样，11 点出报告，10 点半能用上这份结果吗？','A sample is taken at 10 and reported at 11. Can it inform a prediction at 10:30?'),
+    t('10 点半只能使用当时已有的记录。11 点收到报告后，再把化验值与 10 点的预测比较。如果提前使用，离线评估就会引入未来信息。','At 10:30 only earlier readings and reports are available. When the report arrives at 11, compare it with the prediction for 10. Using it any earlier would leak future information into the evaluation.')
+  ]:[
+    t('图中最高的点代表什么？','What does the peak represent?'),
+    t('末图横轴是候选腔长，纵轴是加权余弦相似度。每个候选值都对应一条理论光谱，峰顶表示与实测光谱最接近的那一个。','The last plot shows candidate cavity lengths along the horizontal axis and weighted cosine similarity on the vertical axis. The peak marks the candidate whose theoretical spectrum most closely matches the measured one.')
+  ];
+  return `<figure class="example process${feedback?' cycle':''}" id="examples">
     <figcaption>${title}</figcaption>
     <ol>${steps.map(([graphic,label,detail])=>`<li>
       <svg viewBox="0 0 128 64" aria-hidden="true" focusable="false">${graphics[graphic]}</svg>
       <div><strong>${label}</strong><span>${detail}</span></div>
     </li>`).join('')}</ol>
     <p>${lines(note,en)}</p>
+    <details class="demo-note">
+      <summary>${prompt}</summary>
+      <p>${lines(explanation,en)}</p>
+    </details>
   </figure>`;
 }
 function pot(arrows){
@@ -51,7 +63,7 @@ export function example(id,en,index){
     ['time',t('对齐取样时间','Align observations'),t('匹配化验值与此前的传感器读数','Match lab results to earlier sensor readings')],
     ['forecast',t('预测铁水质量','Predict hot metal quality'),t('估计温度和硅含量','Estimate temperature and silicon content')],
     ['bounds',t('计算调整量','Plan an adjustment'),t('根据当前炉况设定上下限','Use limits for the current furnace state')]
-  ],t('执行第一步调整后，新的传感器读数进入下一轮预测。化验报告送达时，再用实测值校正模型。','After the first adjustment, new sensor readings feed into the next prediction. Each lab result also updates the model.'),true);
+  ],t('在闭环仿真中，每轮只执行计划中的第一步，再根据更新后的读数重新预测。虚线表示预测，阴影表示允许的调节范围。','In the closed-loop simulation, each cycle applies only the first adjustment before updating the forecast. The dashed forecast extends beyond the latest reading. Shading shows the allowable range.'),true);
  }
  if(id==='furnace'&&index===3){
   return `<figure class="example comparison">
@@ -67,14 +79,23 @@ export function example(id,en,index){
   </figure>`;
  }
  if(id==='robocon'&&index===1){
-  return `<figure class="example scoring">
+  return `<figure class="example scoring" id="examples">
    <figcaption>${t('同样两支箭，落在哪个壶里？','Two arrows, two different scores')}</figcaption>
    <div>${[false,true].map(pair=>`<div>
     <div class="pots">${pair?pot(2)+pot(0):pot(1)+pot(1)}</div>
     <span>${pair?t('同一个壶里有两支','Two in one pot'):t('两个壶里各有一支','One in each pot')}</span>
     <strong>${pair?t('4 分','4 points'):t('2 分','2 points')}</strong>
    </div>`).join('')}</div>
-   <small>${lines(t('图中比较的是两支箭落定后的分数。投掷机器人命中后，下一箭仍须换壶。','The scores reflect where the arrows landed. The throwing robot still has to switch targets after a hit.'),en)}</small>
+   <small>${lines(t('上图只比较落定后的得分。投掷机器人命中后，下一箭须换壶。','The diagrams compare final scores. After a hit, the throwing robot must aim at a different pot. '),en)}</small>
+   <section class="throw-demo" aria-labelledby="throw-title">
+    <h4 id="throw-title">${t('三箭都投中，怎样凑成一对？','Can three hits make a pair?')}</h4>
+    <small>${lines(t('这里选取三个空壶，假设每箭都能命中。按顺序选择三个目标，看看第三箭回到第一个壶会怎样。','Start with three empty pots and assume every throw lands. Pick a target for each arrow. Try returning to the first pot on the third throw.'),en)}</small>
+    <div class="throw-controls">
+     ${['A','B','C'].map(name=>`<button type="button" data-pot="${name}">${t(name+' 壶','Pot '+name)}</button>`).join('')}
+     <button type="button" data-replay>${t('重来','Reset')}</button>
+    </div>
+    <p role="status">${t('0 分 · 请选择第一箭的目标。','0 points · Choose the first target.')}</p>
+   </section>
   </figure>`;
  }
  if(id==='biomass'&&index===1){
@@ -101,7 +122,7 @@ export function example(id,en,index){
     <div class="demo-stack crop-note" id="crop-note" aria-live="polite">
       ${[...samples.map(sample=>sample[3]),free].map((note,i)=>`<p data-caption="${i<samples.length?i:'free'}"${i?' aria-hidden="true" inert':''}>${lines(note,en)}</p>`).join('')}
     </div>
-    <small>${lines(t('取景用插画演示，训练用实拍照片。','The demo uses an illustration. The training images were photographs.'),en)}</small>
+    <small>${lines(t('插画用来比较局部纹理与整幅画面的关系。训练使用实拍照片，取景框的位置和大小仅作示意，无法据此估算干重。','This illustration shows how a patch of texture fits into a scene. Training used photographs. The frame illustrates a crop and does not estimate dry weight.'),en)}</small>
    </figure>`;
  }
  if(id==='intent'&&index===0)return histories(en);

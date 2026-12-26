@@ -4,19 +4,19 @@
 <meta charset="utf-8">
 <meta name="viewport" content="width=device-width, initial-scale=1">
 <title>从错题看模型的推理过程 | 郭浩</title>
-<meta name="description" content="区分推理、计算和格式错误，再按错因调整训练样本。">
+<meta name="description" content="找出模型解题时容易出错的环节，提高它解答新题的准确率。">
 <meta name="theme-color" content="#baddf5">
 <link rel="icon" href="/favicon.svg" type="image/svg+xml">
 <link rel="canonical" href="https://haokwok2002.github.io/projects/nemotron/">
 <link rel="alternate" hreflang="zh-CN" href="https://haokwok2002.github.io/projects/nemotron/">
 <link rel="alternate" hreflang="en" href="https://haokwok2002.github.io/en/projects/nemotron/">
 <meta property="og:title" content="从错题看模型的推理过程 | 郭浩">
-<meta property="og:description" content="区分推理、计算和格式错误，再按错因调整训练样本。">
+<meta property="og:description" content="找出模型解题时容易出错的环节，提高它解答新题的准确率。">
 <meta property="og:url" content="https://haokwok2002.github.io/projects/nemotron/">
 <meta property="og:type" content="article">
 <meta property="og:image" content="https://haokwok2002.github.io/images/nemotron.webp">
 <meta name="twitter:card" content="summary_large_image">
-<script type="application/ld+json">{"@context":"https://schema.org","@type":"Article","headline":"从错题看模型的推理过程 | 郭浩","image":"https://haokwok2002.github.io/images/nemotron.webp","author":{"@type":"Person","name":"Hao Guo","alternateName":"郭浩","url":"https://haokwok2002.github.io/","affiliation":{"@type":"CollegeOrUniversity","name":"Zhejiang University"},"alumniOf":{"@type":"CollegeOrUniversity","name":"Northeastern University, China"},"sameAs":["https://github.com/haokwok2002","https://www.kaggle.com/haokwok2002"]},"description":"区分推理、计算和格式错误，再按错因调整训练样本。","url":"https://haokwok2002.github.io/projects/nemotron/","inLanguage":"zh-CN"}</script>
+<script type="application/ld+json">{"@context":"https://schema.org","@type":"Article","headline":"从错题看模型的推理过程 | 郭浩","image":"https://haokwok2002.github.io/images/nemotron.webp","author":{"@type":"Person","name":"Hao Guo","alternateName":"郭浩","url":"https://haokwok2002.github.io/","affiliation":{"@type":"CollegeOrUniversity","name":"Zhejiang University"},"alumniOf":{"@type":"CollegeOrUniversity","name":"Northeastern University, China"},"sameAs":["https://github.com/haokwok2002","https://www.kaggle.com/haokwok2002"]},"description":"找出模型解题时容易出错的环节，提高它解答新题的准确率。","url":"https://haokwok2002.github.io/projects/nemotron/","inLanguage":"zh-CN"}</script>
 <script>document.documentElement.classList.add('js');try{if(localStorage.getItem('hg.theme')==='night')document.documentElement.dataset.theme='night'}catch{}</script>
 <script>
 window.lakeScene=function lakeScene(width=innerWidth,height=innerHeight,density=devicePixelRatio||1,
@@ -78,11 +78,12 @@ window.lakeScene=function lakeScene(width=innerWidth,height=innerHeight,density=
    </div>
    <div class="context">NVIDIA · Kaggle <span>·</span> 2026.03 — 2026.06</div>
    <h1><span>从错题</span><wbr><span>看模型的推理过程</span></h1>
-   <p class="standfirst"><span class="sentence"><span class="clause"><span class="phrase">在 NVIDIA Nemotron</span> <span class="phrase">推理挑战赛中，</span></span><span class="phrase">模型有时找对了规律，</span><span class="phrase">也算出了正确答案，</span><span class="phrase">最后却没得分。</span></span><span class="sentence"><span class="phrase">看过解答才发现，</span><span class="clause"><span class="phrase">答案写在了</span><span class="phrase">规定的格式之外，</span></span><span class="phrase">评测程序没能读到它。</span></span></p>
+   <p class="standfirst"><span class="sentence"><span class="phrase">推导过程没有错，</span><span class="phrase">最后一行也写出了正确的数，</span><span class="phrase">评测程序却判了零分。</span></span><span class="sentence"><span class="clause"><span class="phrase">在 NVIDIA Nemotron</span> <span class="phrase">推理挑战赛中，</span></span><span class="phrase">一次漏写的格式标记，</span><span class="phrase">就足以让正确答案无法被识别。</span></span><span class="sentence"><span class="phrase">要改进模型，</span><span class="phrase">得先弄清错误发生在哪一步。</span></span></p>
+   <a class="textlink example-jump" href="#examples">试做三道例题<span aria-hidden="true">↓</span></a>
    <picture class="art art-lead"><source type="image/avif" srcset="/images/nemotron-720.avif 720w, /images/nemotron-1040.avif 1040w, /images/nemotron-1440.avif 1440w, /images/nemotron-1784.avif 1784w" sizes="(max-width:840px) 88vw, 740px"><img fetchpriority="high" decoding="async" width="1784" height="875" src="/images/nemotron.webp" alt=""></picture>
    <div class="facts"><span>本地验证准确率从 48.58% 升至约 82%</span><small>Nemotron 3 Nano   ·   LoRA   ·   SFT</small></div>
    <div class="prose">
-   <h2>一道题可能错在哪儿</h2><p><span class="sentence"><span class="phrase">题目先给几组输入和输出，</span><span class="clause"><span class="phrase">再让模型按同样的规律</span><span class="phrase">处理一个新输入。</span></span></span><span class="sentence"><span class="phrase">整理错题时，</span><span class="clause"><span class="phrase">先找出解答从哪一步</span><span class="phrase">开始出错。</span></span></span><span class="sentence"><span class="clause"><span class="phrase">模型可能一开始</span><span class="phrase">就误解了规则，</span></span><span class="phrase">也可能在代入数字时算错。</span></span><span class="sentence"><span class="clause"><span class="phrase">把这些情况和格式问题</span><span class="phrase">分开统计后，</span></span><span class="clause"><span class="phrase">数值方程变换和纯符号变换</span><span class="phrase">成了下一轮训练的重点。</span></span></span></p><aside class="example rule-demo" id="examples" aria-labelledby="rule-title">
+   <h2>沿着解答寻找第一处偏差</h2><p><span class="sentence"><span class="phrase">每道题先给几组输入与输出，</span><span class="phrase">再要求模型把规律用在新的输入上。</span></span><span class="sentence"><span class="phrase">逐题核对时，</span><span class="phrase">把第一处偏差分为四类，</span><span class="clause"><span class="phrase">分别是规则识别、规则执行、</span><span class="phrase">数值计算和答案格式。</span></span></span><span class="sentence"><span class="phrase">整理后，</span><span class="clause"><span class="phrase">数值方程变换和纯符号变换</span><span class="phrase">成为补充训练样本的重点。</span></span></span></p><aside class="example rule-demo" id="examples" aria-labelledby="rule-title">
    <h3 id="rule-title">试着补全第三行</h3>
    <small><span class="sentence"><span class="phrase">这里有三道自拟练习。</span></span><span class="sentence"><span class="phrase">先从前两行找规律，</span><span class="phrase">再选择答案查看解释。</span></span></small>
    <div class="sample-switch" role="group" aria-label="选择题型">
@@ -124,7 +125,15 @@ window.lakeScene=function lakeScene(width=innerWidth,height=innerHeight,density=
       <p class="response" role="status"><span class="sentence"><span class="phrase">比较前两行，</span><span class="phrase">哪些图形换了位置，</span><span class="phrase">哪个留在原处？</span></span></p>
      </div>
    </div>
-  </aside><h2>从 9,500 道题中整理训练样本</h2><p><span class="sentence"><span class="clause"><span class="phrase">几种教师模型</span><span class="phrase">各自解答同一批题。</span></span></span><span class="sentence"><span class="clause"><span class="phrase">先对照标准答案</span><span class="phrase">筛掉错误解法，</span></span><span class="clause"><span class="phrase">再比较同一道题的</span><span class="phrase">几份正确解答，</span></span><span class="phrase">留下必要的推导。</span></span><span class="sentence"><span class="phrase">对于经常出错的题型，</span><span class="clause"><span class="phrase">训练集中补充了</span><span class="phrase">更难的例题，</span></span><span class="clause"><span class="phrase">也调整了各类题目的</span><span class="phrase">采样比例。</span></span></span></p><h2>把答案格式计入训练</h2><p><span class="sentence"><span class="phrase">比赛指定了基础模型，</span><span class="clause"><span class="phrase">提交的 LoRA 适配器</span><span class="phrase">秩不能超过 32。</span></span></span><span class="sentence"><span class="clause"><span class="phrase">这次训练采用</span><span class="phrase">秩为 32 的适配器，</span></span><span class="clause"><span class="phrase">监督微调时</span><span class="phrase">只对模型的回答计算损失。</span></span></span><span class="sentence"><span class="clause"><span class="phrase">考虑到评测程序</span><span class="phrase">对格式的要求，</span></span><span class="clause"><span class="phrase">最终答案和格式标记的权重</span><span class="phrase">都设为普通文本的两倍。</span></span></span></p><h2>本地验证</h2><p><span class="sentence"><span class="phrase">在同一份本地验证集上，</span><span class="clause"><span class="phrase">基础模型答对了</span> <span class="phrase">48.58% 的题，</span></span><span class="phrase">微调后约为 82%。</span></span><span class="sentence"><span class="clause"><span class="phrase">这两个数字用于</span><span class="phrase">比较训练方案。</span></span></span><span class="sentence"><span class="phrase">比赛另有独立的测试集。</span></span></p>
+   <details class="demo-note">
+    <summary>结果算对了，程序就能读到吗？</summary>
+    <p><span class="sentence"><span class="phrase">假设程序只读方括号里的整数。</span></span><span class="sentence"><span class="phrase">试着提交同一个数的两种写法。</span></span><span class="sentence"><span class="phrase">这条规则仅用于演示。</span></span></p>
+    <div class="choice" role="group" aria-label="提交示例">
+     <button type="button" data-format="12" aria-pressed="false">12</button><button type="button" data-format="[12]" aria-pressed="false">[12]</button>
+    </div>
+    <p class="response" role="status"></p>
+   </details>
+  </aside><h2>从 9,500 道题中整理示范解答</h2><p><span class="sentence"><span class="phrase">多种教师模型为同一道题生成候选解答，</span><span class="phrase">先对照标准答案剔除错误结果，</span><span class="phrase">再从正确解答中归纳必要的推导。</span></span><span class="sentence"><span class="clause"><span class="phrase">为适应 8,192 个 token</span> <span class="phrase">的长度限制，</span></span><span class="phrase">压缩重复步骤，</span><span class="phrase">过滤不合要求的样本，</span><span class="phrase">并为易错题型补充难例、调整采样比例。</span></span></p><h2>让训练关注答案的最后一行</h2><p><span class="sentence"><span class="clause"><span class="phrase">基础模型为</span> <span class="phrase">Nemotron 3 Nano 30B-A3B，</span></span><span class="clause"><span class="phrase">训练时在注意力层和专家层的</span><span class="phrase">投影矩阵中</span><span class="phrase">加入秩为 32 的 LoRA 适配器。</span></span></span><span class="sentence"><span class="phrase">根据分词器给出的字符偏移定位回答区间，</span><span class="phrase">只在这一区间计算损失。</span></span><span class="sentence"><span class="clause"><span class="phrase">最终答案与格式标记的权重</span><span class="phrase">均设为普通推导文本的两倍，</span></span><span class="phrase">完成一轮监督微调。</span></span></p><h2>同一份验证集上的比较</h2><p><span class="sentence"><span class="phrase">在相同的本地验证集上，</span><span class="phrase">基础模型的准确率为 48.58%，</span><span class="phrase">微调后约为 82%。</span></span><span class="sentence"><span class="phrase">这组数字反映的是整套训练方案的效果，</span><span class="phrase">无法单独说明格式加权的贡献。</span></span><span class="sentence"><span class="phrase">比赛另有独立测试集。</span></span></p>
 
    <a class="textlink" href="https://www.kaggle.com/competitions/nvidia-nemotron-model-reasoning-challenge" target="_blank" rel="noopener noreferrer">查看 NVIDIA 赛题与提交要求</a>
    </div>

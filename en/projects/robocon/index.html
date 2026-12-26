@@ -4,19 +4,19 @@
 <meta charset="utf-8">
 <meta name="viewport" content="width=device-width, initial-scale=1">
 <title>A robot that plays pitch-pot | Hao Guo</title>
-<meta name="description" content="After a hit, when can the robot return to the same pot?">
+<meta name="description" content="Coordinate two robots to score more pairs of arrows in a three-minute match.">
 <meta name="theme-color" content="#baddf5">
 <link rel="icon" href="/favicon.svg" type="image/svg+xml">
 <link rel="canonical" href="https://haokwok2002.github.io/en/projects/robocon/">
 <link rel="alternate" hreflang="zh-CN" href="https://haokwok2002.github.io/projects/robocon/">
 <link rel="alternate" hreflang="en" href="https://haokwok2002.github.io/en/projects/robocon/">
 <meta property="og:title" content="A robot that plays pitch-pot | Hao Guo">
-<meta property="og:description" content="After a hit, when can the robot return to the same pot?">
+<meta property="og:description" content="Coordinate two robots to score more pairs of arrows in a three-minute match.">
 <meta property="og:url" content="https://haokwok2002.github.io/en/projects/robocon/">
 <meta property="og:type" content="article">
 <meta property="og:image" content="https://haokwok2002.github.io/images/robocon.webp">
 <meta name="twitter:card" content="summary_large_image">
-<script type="application/ld+json">{"@context":"https://schema.org","@type":"Article","headline":"A robot that plays pitch-pot | Hao Guo","image":"https://haokwok2002.github.io/images/robocon.webp","author":{"@type":"Person","name":"Hao Guo","alternateName":"郭浩","url":"https://haokwok2002.github.io/en/","affiliation":{"@type":"CollegeOrUniversity","name":"Zhejiang University"},"alumniOf":{"@type":"CollegeOrUniversity","name":"Northeastern University, China"},"sameAs":["https://github.com/haokwok2002","https://www.kaggle.com/haokwok2002"]},"description":"After a hit, when can the robot return to the same pot?","url":"https://haokwok2002.github.io/en/projects/robocon/","inLanguage":"en"}</script>
+<script type="application/ld+json">{"@context":"https://schema.org","@type":"Article","headline":"A robot that plays pitch-pot | Hao Guo","image":"https://haokwok2002.github.io/images/robocon.webp","author":{"@type":"Person","name":"Hao Guo","alternateName":"郭浩","url":"https://haokwok2002.github.io/en/","affiliation":{"@type":"CollegeOrUniversity","name":"Zhejiang University"},"alumniOf":{"@type":"CollegeOrUniversity","name":"Northeastern University, China"},"sameAs":["https://github.com/haokwok2002","https://www.kaggle.com/haokwok2002"]},"description":"Coordinate two robots to score more pairs of arrows in a three-minute match.","url":"https://haokwok2002.github.io/en/projects/robocon/","inLanguage":"en"}</script>
 <script>document.documentElement.classList.add('js');try{if(localStorage.getItem('hg.theme')==='night')document.documentElement.dataset.theme='night'}catch{}</script>
 <script>
 window.lakeScene=function lakeScene(width=innerWidth,height=innerHeight,density=devicePixelRatio||1,
@@ -78,11 +78,12 @@ window.lakeScene=function lakeScene(width=innerWidth,height=innerHeight,density=
    </div>
    <div class="context">Robocon <span>·</span> 2020.12 — 2021.12</div>
    <h1>A robot that plays pitch-pot</h1>
-   <p class="standfirst"><span class="sentence">In the 2021 Robocon <span class="phrase">pitch-pot</span> event, a match lasted up to three minutes. </span><span class="sentence">The throwing robot had to change targets after a successful shot, yet the rules rewarded landing two arrows in the same pot. </span><span class="sentence">The order of the shots mattered as much as the route between them.</span></p>
+   <p class="standfirst"><span class="sentence">The 2021 Robocon challenge drew on the traditional game of <span class="phrase">pitch-pot.</span> </span><span class="sentence">Two arrows in a single pot doubled their combined score. </span><span class="sentence">After a hit, the throwing robot had to try a different pot before returning. </span><span class="sentence">With three minutes on the clock, when was the return trip worth making?</span></p>
+   <a class="textlink example-jump" href="#examples">Plan three throws<span aria-hidden="true">↓</span></a>
    <picture class="art art-lead"><source type="image/avif" srcset="/images/robocon-720.avif 720w, /images/robocon-1040.avif 1040w, /images/robocon-1440.avif 1440w, /images/robocon-1784.avif 1784w" sizes="(max-width:840px) 88vw, 740px"><img fetchpriority="high" decoding="async" width="1784" height="875" src="/images/robocon.webp" alt=""></picture>
    <div class="facts"><span>Team · National first prize, Liaoning title</span><small>Robocon 2021   ·   Motion control</small></div>
    <div class="prose">
-   <h2>Working back from the target</h2><p><span class="sentence"><span class="phrase">Hao Guo</span> helped write the robot software and integrate path planning, chassis control and vision-assisted aiming. </span><span class="sentence">Each route started with a target pot and worked backward to a throwing position. </span><span class="sentence">Where the chassis stopped and which way it faced determined the distance to the pot and the final correction needed to aim.</span></p><h2>A pair earns 4 points</h2><p><span class="sentence">One arrow in each of two pots earned 2 points in total. </span><span class="sentence">Two arrows in the same pot earned 4. </span><span class="sentence">After scoring in pot A, the throwing robot could try pot B, then return to A for a pair. </span><span class="sentence">The route had to leave time for that return trip.</span></p><figure class="example scoring">
+   <h2>Planning a stop from the target</h2><p><span class="sentence">Hao contributed to the robot software and integration tests. </span><span class="sentence">The team worked backward from each pot to choose a stopping point and heading. </span><span class="sentence">Once the chassis settled, visual feedback guided a small correction before release. </span><span class="sentence">Testing the full sequence helped the team check the timing between braking and throwing.</span></p><h2>What is a return trip worth?</h2><p><span class="sentence">Three hits in pots A, B and C earn one point each, for a total of 3. </span><span class="sentence">Hitting A, B and A puts a pair worth 4 points in A and a single worth 1 in B, for a total of 5. </span><span class="sentence">The intervening attempt at B permits a return to A even if that attempt misses.</span></p><figure class="example scoring" id="examples">
    <figcaption>Two arrows, two different scores</figcaption>
    <div><div>
     <div class="pots"><svg viewBox="0 0 60 80" aria-hidden="true" focusable="false">
@@ -109,8 +110,17 @@ window.lakeScene=function lakeScene(width=innerWidth,height=innerHeight,density=
     <span>Two in one pot</span>
     <strong>4 points</strong>
    </div></div>
-   <small><span class="sentence">The scores reflect where the arrows landed. </span><span class="sentence">The throwing robot still has to switch targets after a hit.</span></small>
-  </figure><h2>Coordinating the two robots</h2><p><span class="sentence">That year’s Robocon rules allowed the second robot to switch between defense and throwing. </span><span class="sentence">The team tested movement, aiming and release as one sequence. </span><span class="sentence">The next move for each robot depended on which pots already held arrows.</span></p>
+   <small><span class="sentence">The diagrams compare final scores. </span><span class="sentence">After a hit, the throwing robot must aim at a different pot. </span></small>
+   <section class="throw-demo" aria-labelledby="throw-title">
+    <h4 id="throw-title">Can three hits make a pair?</h4>
+    <small><span class="sentence">Start with three empty pots and assume every throw lands. </span><span class="sentence">Pick a target for each arrow. </span><span class="sentence">Try returning to the first pot on the third throw.</span></small>
+    <div class="throw-controls">
+     <button type="button" data-pot="A">Pot A</button><button type="button" data-pot="B">Pot B</button><button type="button" data-pot="C">Pot C</button>
+     <button type="button" data-replay>Reset</button>
+    </div>
+    <p role="status">0 points · Choose the first target.</p>
+   </section>
+  </figure><h2>Coordinating both robots</h2><p><span class="sentence">The second robot could switch between defense and throwing. </span><span class="sentence">After testing each robot separately, the team rehearsed movement, aiming and release together. </span><span class="sentence">Choosing the next pot meant weighing a possible pair against the time to travel, stop and aim again. </span><span class="sentence"><span class="phrase">Northeastern University</span> won the Liaoning title and a national first prize.</span></p>
 
    <a class="textlink" href="https://www.cnrobocon.net/h-col-166.html" target="_blank" rel="noopener noreferrer">2021 pitch-pot rules (Chinese)</a>
    </div>

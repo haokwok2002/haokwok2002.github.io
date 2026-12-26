@@ -36,6 +36,7 @@ function trackScroll(){
   });
   const language=$('.language');
   if($('#home'))language.hash=active==='home'?'':active;
+  else if($('#examples'))language.hash=exampleAnchor();
 }
 // The raster and ink always change together. A stale decode cannot undo a
 // recent theme switch, route change or device rotation.
@@ -227,7 +228,8 @@ document.addEventListener('click',event=>{
   }
   if(action==='play')play();
   if(action==='email')copy($('.address a').textContent,t('已复制邮箱地址','Email address copied'));
-  if(action==='link')copy(location.origin+location.pathname,t('已复制项目链接','Project link copied'));
+  if(action==='link')copy(location.origin+location.pathname+exampleAnchor(),t('已复制项目链接','Project link copied'));
+  if(el.matches('.language')&&$('#examples'))el.hash=exampleAnchor();
   if(action==='cite')copy($('#citation').textContent,t('引用信息已复制','Citation copied'));
   if(el.tagName!=='A' || el.origin!==location.origin || el.target || event.metaKey || event.ctrlKey || event.shiftKey || event.altKey || event.button!==0)return;
   if(el.pathname===location.pathname){
@@ -377,6 +379,37 @@ function bindViewfinder(){
   moveCrop(demo,Number(field.dataset.x),Number(field.dataset.y));
 }
 
+function exampleAnchor(){
+  return location.hash==='#examples'&&$('#examples')?'#examples':'';
+}
+window.addEventListener('hashchange',()=>{
+  if($('#examples'))$('.language').hash=exampleAnchor();
+});
+
+// Compare routes of three successful throws, never repeating the last target.
+function scoreThrow(button){
+  const demo=button.closest('.throw-demo');
+  let route=demo.dataset.route||'';
+  const target=button.dataset.pot;
+  if(target){
+    if(route.length>=3||route.endsWith(target))return;
+    route+=target;
+  }else route='';
+  demo.dataset.route=route;
+  for(const pot of $$('[data-pot]',demo)){
+    pot.setAttribute('aria-disabled',String(route.length===3||route.endsWith(pot.dataset.pot)));
+  }
+  const pair=route.length===3&&route[0]===route[2];
+  const score=pair?5:route.length;
+  const hint=[
+    t('请选择第一箭的目标。','Choose the first target.'),
+    t('下一箭须换壶。','Switch pots for the next throw.'),
+    t('最后一箭可以回到第一个壶，也可以选空壶。','Return to the first pot or aim for the empty one.'),
+    pair?t('一对得 4 分，另一支得 1 分。','A pair earns 4 points and a single earns 1.'):t('三壶各一支，每支得 1 分。','One arrow in each pot earns 1 point apiece.')
+  ][route.length];
+  $('[role=status]',demo).textContent=(route?[...route].join(' → ')+' · ':'')+score+t(' 分',score===1?' point':' points')+' · '+hint;
+}
+
 // Keep a single active example, retaining each answer when changing problems.
 // The inactive panels occupy the same grid cell, so no content below them jumps.
 function selectButton(button){
@@ -390,7 +423,9 @@ function togglePanel(panel,active){
   else panel.setAttribute('aria-hidden','true');
 }
 document.addEventListener('click',event=>{
-  const button=event.target.closest('button[data-example],button[data-days],button[data-answer]');
+  const shot=event.target.closest('button[data-pot],button[data-replay]');
+  if(shot)return scoreThrow(shot);
+  const button=event.target.closest('button[data-example],button[data-days],button[data-answer],button[data-format]');
   if(!button)return;
   const box=button.closest('.example');
   selectButton(button);
@@ -406,12 +441,20 @@ document.addEventListener('click',event=>{
     }
     return;
   }
+  if(button.hasAttribute('data-format')){
+    const value=/^\[(\d+)\]$/.exec(button.dataset.format);
+    $('.response',button.closest('details')).textContent=value
+      ?t('程序读到了整数 ','The parser read the integer ')+value[1]+t('。','.')
+      :t('数字正确，但缺少方括号，程序没有提取到答案。','The number is correct, but the missing brackets leave the parser without an answer.');
+    return;
+  }
   const problem=button.closest('[data-sample]');
   const output=$('.answer',problem);
-  output.textContent=button.dataset.answer;
+  const correct=button.dataset.correct==='true';
+  output.textContent=correct?button.dataset.answer:'?';
   output.dataset.correct=button.dataset.correct;
   const explanation=document.getElementById(button.dataset.explanation);
-  $('.response',problem).replaceChildren(explanation.content.cloneNode(true));
+  $('.response',problem).replaceChildren(correct?'':t('再试一次。','Try again. '),explanation.content.cloneNode(true));
 });
 
 setInterval(time,1000);

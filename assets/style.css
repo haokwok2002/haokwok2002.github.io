@@ -173,7 +173,7 @@ html[lang=en] .story h3{letter-spacing:-.025em}
 .list .story{display:grid;grid-template-columns:14% minmax(0,1fr) auto;align-items:center;gap:30px;padding:clamp(16px,2.2svh - 3px,26px) 0;border-top:1px solid var(--rule)}
 .list .period{display:block}
 .list .cover{border-radius:8px}
-.list .story p{display:none}
+.list .story p{margin:4px 0 0}
 .list .topic{margin:0 0 6px}
 .list .outcome{color:var(--soft);margin-top:7px;font-weight:450}
 .education,.life-band{background:var(--wash)}
@@ -201,6 +201,8 @@ html[lang=en] .story h3{letter-spacing:-.025em}
 .positions p{margin:4px 0}
 .textlink,.read-bar a,.read-bar button,.cite button{color:var(--sea);font-weight:600;font-size:var(--label);letter-spacing:.015em;display:inline-flex;gap:8px;align-items:center}
 .textlink{border-bottom:1px solid currentColor}
+.example-jump{margin-top:14px;gap:.42em}
+@media print{.example-jump{display:none}}
 .textlink:hover,.read-bar a:hover,.read-bar button:hover,.cite button:hover{color:var(--ink)}
 .life{grid-template-columns:53% minmax(0,1fr);column-gap:6%;align-items:center}
 /* Each pool of light tracks the original 1536 × 1024 illustration. */
@@ -661,4 +663,23 @@ html:not(.js) :is(.field-demo,.intent-demo,.rule-demo){display:none}
  .intent-demo:lang(en) li:not(.masked){display:block}
  .intent-demo li b{display:block;font-size:var(--label);min-width:2.5em}
  .example .response:lang(en){min-height:4lh}
+}
+
+/* Project example controls */
+.example#examples{scroll-margin-top:20px}
+.example .demo-note,.example .throw-demo{border-top:1px solid var(--rule);margin-top:20px;padding-top:12px}
+.example .demo-note summary{cursor:pointer;font-weight:600;line-height:1.55;padding-block:10px;color:var(--sea)}
+.example .demo-note p,.example .throw-demo p{margin-top:6px;font-size:var(--label);line-height:1.7}
+.example .demo-note .response{min-height:2lh;margin-top:12px}
+.example .throw-demo h4{font:inherit;font-weight:600}
+.example .throw-controls{display:flex;gap:8px;flex-wrap:wrap;margin-block:14px}
+.example .throw-controls button{min-height:44px;padding-inline:14px}
+.example .throw-controls [aria-disabled=true]{cursor:not-allowed;opacity:.55}
+.example .throw-controls [data-replay]{background:none}
+.example .throw-demo p{min-height:2lh;color:var(--ink)}
+.example :is(button,summary):focus-visible{outline:2px solid var(--sea);outline-offset:3px}
+html:not(.js) .example .throw-demo{display:none}
+@media(max-width:480px){
+ .example .throw-controls{display:grid;grid-template-columns:repeat(2,minmax(0,1fr))}
+ .example .throw-demo p{min-height:3lh}
 }

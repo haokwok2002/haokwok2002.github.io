@@ -4,19 +4,19 @@
 <meta charset="utf-8">
 <meta name="viewport" content="width=device-width, initial-scale=1">
 <title>Past visits and ad ranking | Hao Guo</title>
-<meta name="description" content="What can past visits reveal about a skipped ad?">
+<meta name="description" content="Recognize changing shopping needs so that the ads shown stay relevant across visits.">
 <meta name="theme-color" content="#baddf5">
 <link rel="icon" href="/favicon.svg" type="image/svg+xml">
 <link rel="canonical" href="https://haokwok2002.github.io/en/projects/intent/">
 <link rel="alternate" hreflang="zh-CN" href="https://haokwok2002.github.io/projects/intent/">
 <link rel="alternate" hreflang="en" href="https://haokwok2002.github.io/en/projects/intent/">
 <meta property="og:title" content="Past visits and ad ranking | Hao Guo">
-<meta property="og:description" content="What can past visits reveal about a skipped ad?">
+<meta property="og:description" content="Recognize changing shopping needs so that the ads shown stay relevant across visits.">
 <meta property="og:url" content="https://haokwok2002.github.io/en/projects/intent/">
 <meta property="og:type" content="article">
 <meta property="og:image" content="https://haokwok2002.github.io/images/intent.webp">
 <meta name="twitter:card" content="summary_large_image">
-<script type="application/ld+json">{"@context":"https://schema.org","@type":"Article","headline":"Past visits and ad ranking | Hao Guo","image":"https://haokwok2002.github.io/images/intent.webp","author":{"@type":"Person","name":"Hao Guo","alternateName":"郭浩","url":"https://haokwok2002.github.io/en/","affiliation":{"@type":"CollegeOrUniversity","name":"Zhejiang University"},"alumniOf":{"@type":"CollegeOrUniversity","name":"Northeastern University, China"},"sameAs":["https://github.com/haokwok2002","https://www.kaggle.com/haokwok2002"]},"description":"What can past visits reveal about a skipped ad?","url":"https://haokwok2002.github.io/en/projects/intent/","inLanguage":"en"}</script>
+<script type="application/ld+json">{"@context":"https://schema.org","@type":"Article","headline":"Past visits and ad ranking | Hao Guo","image":"https://haokwok2002.github.io/images/intent.webp","author":{"@type":"Person","name":"Hao Guo","alternateName":"郭浩","url":"https://haokwok2002.github.io/en/","affiliation":{"@type":"CollegeOrUniversity","name":"Zhejiang University"},"alumniOf":{"@type":"CollegeOrUniversity","name":"Northeastern University, China"},"sameAs":["https://github.com/haokwok2002","https://www.kaggle.com/haokwok2002"]},"description":"Recognize changing shopping needs so that the ads shown stay relevant across visits.","url":"https://haokwok2002.github.io/en/projects/intent/","inLanguage":"en"}</script>
 <script>document.documentElement.classList.add('js');try{if(localStorage.getItem('hg.theme')==='night')document.documentElement.dataset.theme='night'}catch{}</script>
 <script>
 window.lakeScene=function lakeScene(width=innerWidth,height=innerHeight,density=devicePixelRatio||1,
@@ -78,13 +78,14 @@ window.lakeScene=function lakeScene(width=innerWidth,height=innerHeight,density=
    </div>
    <div class="context">Alimama <span>·</span> May – Sep 2026</div>
    <h1>Past visits and ad ranking</h1>
-   <p class="standfirst"><span class="sentence">A shopper checks the size chart for a pair of running shoes several times, then scrolls past a shoe ad the next day. </span><span class="sentence">Did they buy a pair already, or was it the wrong shoe? </span><span class="sentence">An offline study at Alimama explored whether earlier visits could help a ranking model tell the difference.</span></p>
+   <p class="standfirst"><span class="sentence">Yesterday a shopper kept checking shoe sizes. </span><span class="sentence">Today they scrolled past a running shoe ad. </span><span class="sentence">Had they already bought a pair, or was this simply the wrong style? </span><span class="sentence">Hao’s internship at Alimama explored how to handle such ambiguous signals in the final stage of ad ranking.</span></p>
+   <a class="textlink example-jump" href="#examples">Compare one day with three<span aria-hidden="true">↓</span></a>
    <picture class="art art-lead"><source type="image/avif" srcset="/images/intent-720.avif 720w, /images/intent-1040.avif 1040w, /images/intent-1440.avif 1440w, /images/intent-1784.avif 1784w" sizes="(max-width:840px) 88vw, 740px"><img fetchpriority="high" decoding="async" width="1784" height="875" src="/images/intent.webp" alt=""></picture>
    <div class="facts"><span>Display ads internship · Offline study</span><small>LLM   ·   Ad ranking   ·   Ablation study</small></div>
    <div class="prose">
-   <h2>Following a shopper across visits</h2><p><span class="sentence">The first experiment grouped visits by time of day. </span><span class="sentence">Would someone shopping for shoes over lunch return the next day at lunchtime? </span><span class="sentence">Few visits lined up that way. </span><span class="sentence">Following each product over time made it easier to see a shopper move from browsing several styles to checking sizes for one pair.</span></p><aside class="example intent-demo" id="examples" aria-labelledby="case-title">
+   <h2>Following a decision across days</h2><p><span class="sentence">The first approach looked for preferences that recurred at a particular time of day. </span><span class="sentence">Too few visits fell in the same time window on consecutive days. </span><span class="sentence">Grouping events by product instead made it possible to distinguish browsing several options from checking the details of one item.</span></p><aside class="example intent-demo" id="examples" aria-labelledby="case-title">
   <h3 id="case-title">What happened before the skipped ad?</h3>
-  <small><span class="sentence">Explore three fictional shopping histories. </span><span class="sentence">Choose a product and change the time window to compare the evidence.</span></small>
+  <small><span class="sentence">Choose a product and change the time window to see what might affect the ranking. </span><span class="sentence">The histories and recommendations are illustrative.</span></small>
   <div class="case-tools">
    <div class="sample-switch" role="group" aria-label="Product">
   <button type="button" aria-controls="history-0" data-example="0" aria-pressed="true">Shoes</button><button type="button" aria-controls="history-1" data-example="1" aria-pressed="false">Earbuds</button><button type="button" aria-controls="history-2" data-example="2" aria-pressed="false">Luggage</button>
@@ -100,7 +101,7 @@ window.lakeScene=function lakeScene(width=innerWidth,height=innerHeight,density=
      <ol data-duration="3"><li><b>Two days ago</b><span><span class="sentence">Browsed several pairs of running shoes.</span></span></li><li><b>Yesterday</b><span><span class="sentence">Returned to the size chart for one pair.</span></span></li><li><b>Today</b><span><span class="sentence">Scrolled past a shoe ad without clicking.</span></span></li></ol>
      <ol data-duration="1" aria-hidden="true" inert><li class="masked">The previous two days are hidden</li><li><b>Today</b><span><span class="sentence">Scrolled past a shoe ad without clicking.</span></span></li></ol>
     </div>
-    <div class="demo-stack"><p data-duration="1" aria-hidden="true" inert><span class="sentence">Today’s visit shows a skipped ad. </span><span class="sentence">It says little about whether the shopper still plans to buy shoes.</span></p><p data-duration="3"><span class="sentence">The shopper narrowed the search to one pair and checked sizes. </span><span class="sentence">They may still be looking, so it’s worth testing whether other styles should rank higher.</span></p></div>
+    <div class="demo-stack"><p data-duration="1" aria-hidden="true" inert><span class="sentence">Today’s visit shows a skipped ad. </span><span class="sentence">It says little about whether the shopper still plans to buy shoes.</span></p><p data-duration="3"><span class="sentence">Repeated size checks suggest the shopper narrowed the search to one pair. </span><span class="sentence">Keep that pair in consideration. </span><span class="sentence">The history gives no clear sign of a purchase.</span></p></div>
    </div><div id="history-1" data-sample="1" aria-hidden="true" inert>
     <div class="demo-stack">
      <ol data-duration="3"><li><b>Two days ago</b><span><span class="sentence">Compared several pairs of wireless earbuds.</span></span></li><li><b>Yesterday</b><span><span class="sentence">Ordered a pair of earbuds.</span></span></li><li><b>Today</b><span><span class="sentence">Viewed a protective case and skipped an ad for earbuds.</span></span></li></ol>
@@ -115,7 +116,7 @@ window.lakeScene=function lakeScene(width=innerWidth,height=innerHeight,density=
     <div class="demo-stack"><p data-duration="1" aria-hidden="true" inert><span class="sentence">A click followed by a skipped ad could mean curiosity or a genuine purchase plan. </span><span class="sentence">Keep the existing order for now.</span></p><p data-duration="3"><span class="sentence">The lamp and book reviews offer no further clues about luggage. </span><span class="sentence">Even three days of history give little reason to change the ranking.</span></p></div>
    </div>
   </div>
- </aside><h2>When to leave the ranking alone</h2><p><span class="sentence">Each browsing history became a short account of events in chronological order. </span><span class="sentence">A language model estimated how far the shopper had progressed toward a purchase. </span><span class="sentence">It suggested moving ads only when several events supported the same conclusion. </span><span class="sentence">Sparse or conflicting histories left the original ranking in place.</span></p><h2>An offline comparison</h2><p><span class="sentence">Later visits offered a way to check the model’s earlier interpretation. </span><span class="sentence">An offline simulation then compared two versions of the ranking system. </span><span class="sentence">Both used the same browsing statistics. </span><span class="sentence">One also included the model’s estimate of the shopper’s stage in the buying process.</span></p>
+ </aside><h2>When to adjust the ranking</h2><p><span class="sentence">The experiment began with ads already ranked by the existing system. </span><span class="sentence">A language model received only a chronological text history. </span><span class="sentence">When several events supported the same interpretation, it returned a structured suggestion for reordering the ads. </span><span class="sentence">An isolated skip, a missing suggestion or an invalid response left the original order intact.</span></p><h2>Checking estimates against clicks</h2><p><span class="sentence">For ads marked for promotion, the ratio of predicted to observed click-through rates (PCOC) showed the direction of any bias. </span><span class="sentence">Grouped AUC (GAUC) then tested whether clicked ads ranked above unclicked ones for the same user. </span><span class="sentence">Calibration and ordering answer different questions.</span></p><h2>Separating the sources of a change</h2><p><span class="sentence">A simple count can tell whether a shopper has seen a particular subcategory before. </span><span class="sentence">Ablation runs isolated such signals from the language model’s judgment, and a permutation test assessed the observed differences. </span><span class="sentence">The study was limited to offline comparisons on historical data.</span></p>
 
 
    </div>
