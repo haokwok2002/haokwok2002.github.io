@@ -3,3 +3,10 @@ index copy.html
 _site/
 .jekyll-cache/
 resume/*.pdf
+
+# Local ChatGPT Sites workspace and private configuration
+/Sites-Local/
+/PROJECT_MEMORY.md
+.env
+.env.*
+!.env.example

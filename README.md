@@ -24,9 +24,19 @@
 
 </div>
 
-## 维护主页
+## 目录说明
 
-双语资料和项目在 `content.js`，页面布局在 `view.js`，交互在 `app.js`，样式在 `style.css`。
+| 路径 | 用途 |
+| --- | --- |
+| `index.html`、`favicon.svg` | 首页入口与网站图标 |
+| `src/content.js` | 双语经历、项目与兴趣 |
+| `src/view.js`、`src/icons.js` | 页面结构、文案与图标 |
+| `src/app.js`、`src/style.css` | 交互、动画、主题和响应式布局 |
+| `bg/`、`audio/` | 原图、网页插图、樱花、时间轴与背景音乐 |
+| `tests/` | 双语导航、项目详情与资源路径测试 |
+| `resume/` | 简历存档，已从 Jekyll 构建中排除 |
+
+## 维护主页
 
 1. 在仓库根目录运行 `python -m http.server 8000 --bind 127.0.0.1`，打开[本地预览](http://127.0.0.1:8000/)。
 2. 使用 Node.js 22.12 或更高版本运行 `node --test tests/site.test.mjs`。

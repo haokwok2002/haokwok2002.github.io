@@ -1,11 +1,19 @@
 import test from 'node:test';
 import assert from 'node:assert/strict';
 import { readFileSync, existsSync } from 'node:fs';
-import { projects, sections, education, internship } from '../content.js';
-import { renderSite, detailHTML } from '../view.js';
+import { projects, sections, education, internship } from '../src/content.js';
+import { renderSite, detailHTML } from '../src/view.js';
 
 const root = new URL('../', import.meta.url);
 const index = readFileSync(new URL('index.html', root),'utf8');
+
+test('stylesheet images resolve relative to the stylesheet', () => {
+  const sheet = new URL(index.match(/rel="stylesheet" href="([^"]+)"/)[1],root);
+  const css = readFileSync(sheet,'utf8');
+  for (const [,url] of css.matchAll(/url\(\s*["']?([^"')\s]+)["']?\s*\)/g)) {
+    if (!url.includes(':')) assert.ok(existsSync(new URL(url,sheet)),url);
+  }
+});
 
 for (const en of [false,true]) {
   const language = en ? 'EN' : 'ZH';

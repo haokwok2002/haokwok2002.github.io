@@ -1,4 +1,6 @@
 exclude:
   - resume
+  - Sites-Local
+  - PROJECT_MEMORY.md
   - README.md
   - tests
