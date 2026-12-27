@@ -28,24 +28,35 @@
 
 [中文首页](https://haokwok2002.github.io/) · [English](https://haokwok2002.github.io/en/) · [项目记录](https://haokwok2002.github.io/#work)
 
-中文和英文各有一份首页与六篇项目详情。页面由 Node.js 生成，GitHub Pages 从 `main` 分支根目录发布。
+中英文各有一份首页和六篇项目详情。GitHub Pages 从 `main` 分支根目录发布。修改文字和页面结构时，从 [src/](src/) 开始。
 
-| 路径 | 用途 |
+| 要改的内容 | 文件位置 |
 | --- | --- |
-| `index.html`、`en/`、`projects/` | 生成的双语首页和项目详情，请在源码中编辑 |
-| `src/content.mjs`、`src/build.mjs` | 双语内容、页面结构、域名与站点地图 |
-| `src/art.mjs`、`src/desk-light.mjs` | 西湖日夜插画选取与书桌光影 |
-| `src/examples.mjs`、`src/figures.mjs` | 项目示例与图解 |
-| `assets/` | 浏览器脚本、分段滚动与样式 |
-| `images/`、`fonts/`、`audio/` | 插画、照片、字体及其许可、背景音乐 |
-| `bg/` | 保留的旧版图片 |
-| `tests/` | 双语页面、资源与交互测试 |
+| 双语文案、经历和项目数据 | [src/content.mjs](src/content.mjs) |
+| 页面结构、首页简介、域名和站点地图 | [src/build.mjs](src/build.mjs) |
+| 项目示例与图解 | [src/projects/](src/projects/) |
+| 中英文排版和中文断行提示 | [src/typography/](src/typography/) |
+| 响应式选图、首屏占位、图标和书桌光影 | [src/art/](src/art/) |
+| 样式、交互和分段滚动 | [style.css](assets/style.css)、[app.js](assets/app.js)、[sections.js](assets/sections.js) |
+| 网站图标、首页分享图 | [assets/images/site/](assets/images/site/) |
+| 西湖日夜封面 | [横版](assets/images/hero/landscape/) 和 [竖版](assets/images/hero/portrait/)，各自保留不同尺寸和 SVG 动画图层 |
+| 个人照片、日常插画、页脚 | [profile/](assets/images/profile/)、[life/](assets/images/life/)、[footer/](assets/images/footer/) |
+| 项目封面和详情图 | [assets/images/projects/](assets/images/projects/) 下按六个项目分组 |
+| 旧版背景图和装饰图 | [assets/images/bg/](assets/images/bg/) 保留全部 14 个原文件 |
+| 字体和许可、背景音乐 | [assets/fonts/](assets/fonts/)、[assets/audio/](assets/audio/) |
+
+构建会重新生成双语首页（`index.html` 和 `en/index.html`）、项目详情（`projects/` 和 `en/projects/`）、`sitemap.xml` 和 `robots.txt`。直接编辑这些产物的改动会在下次构建时被覆盖。
 
 ## 维护主页
 
-1. 在仓库根目录用 Node.js 22.12 或更新版本执行 `node src/build.mjs` 生成静态页面，无需安装依赖。
-2. 执行 `node --test tests/site.test.mjs tests/art.test.mjs tests/experience.test.mjs tests/interaction.test.mjs` 核对页面与资源。
-3. 执行 `python src/preview.py` 并打开[本地预览](http://127.0.0.1:8000/)。按 Ctrl+C 结束。
-4. 将源码与生成的页面一起提交到 `main`，用 `git push origin main` 发布。
+在仓库根目录运行以下命令。构建和[测试](tests/)使用 Node.js 22.12 或更新版本，预览使用 Python 3.9 或更新版本，均无需安装依赖。
 
-本地简历可放在 `resume/`。Git、预览服务和 Jekyll 构建都会忽略此目录。
+```powershell
+node src/build.mjs
+node --test tests/*.test.mjs
+python src/preview.py
+```
+
+打开[本地预览](http://127.0.0.1:8000/)，按 Ctrl+C 结束。发布时将源码、静态资源和生成页面一起提交到 `main`，再执行 `git push origin main`。
+
+`resume/` 和 `Sites-Local/` 仅供本地使用。Git、预览服务和 Jekyll 构建均排除这两个目录。

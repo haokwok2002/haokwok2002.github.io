@@ -1,4 +1,4 @@
-import {lines} from './typeset.mjs';
+import {lines} from '../typography/typeset.mjs';
 // All examples here are fictional. They contain no browsing logs or contest questions.
 const label=(en,zh,eng)=>en?eng:zh;
 const state=i=>i?' aria-hidden="true" inert':'';

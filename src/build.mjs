@@ -1,10 +1,10 @@
 import {writeFileSync, mkdirSync, readFileSync} from 'node:fs';
 import {person, nav, projects, objects, bio, experience, citation} from './content.mjs';
-import {ico, mark, flourish, spark} from './icons.mjs';
-import {example, titleParts} from './figures.mjs';
-import {lines,heroLines} from './typeset.mjs';
-import {deskLight} from './desk-light.mjs';
-import {headArt,picture} from './art.mjs';
+import {ico, mark, flourish, spark} from './art/icons.mjs';
+import {deskLight} from './art/desk-light.mjs';
+import {headArt,picture,shareImage} from './art/images.mjs';
+import {example, titleParts} from './projects/figures.mjs';
+import {lines,heroLines} from './typography/typeset.mjs';
 const origin='https://haokwok2002.github.io';
 const ext='target="_blank" rel="noopener noreferrer"';
 const socials=`<div class="social"><a href="${person.github}" ${ext}>${ico('github')}GitHub</a><a href="${person.kaggle}" ${ext}>${ico('kaggle')}Kaggle</a></div>`;
@@ -16,7 +16,7 @@ function write(file,content){
  writeFileSync(target,content.replace(/^[ \t]+$/gm,''));
 }
 const output=[];
-const firstPaint=`<style id="first-paint">${readFileSync(new URL('./placeholder.css',import.meta.url),'utf8')}</style>`;
+const firstPaint=`<style id="first-paint">${readFileSync(new URL('./art/placeholder.css',import.meta.url),'utf8')}</style>`;
 for(const en of [false,true]){
  const t=(zh,english)=>en?english:zh, tr=pair=>pair[+en];
  const copy=value=>lines(value,en);
@@ -143,7 +143,7 @@ for(const en of [false,true]){
  for(const p of [null,...projects]){
   const route=href(p),url=origin+route;
   const title=p?tr(p.title)+t(' | 郭浩',' | Hao Guo'):siteTitle,description=p?tr(p.short):intro;
-  const photo=origin+'/images/'+(p?p.id+'.webp':'west-lake.jpg');
+  const photo=origin+shareImage(p?.id);
   const profile={'@type':'Person',name:'Hao Guo',alternateName:'郭浩',url:origin+home,affiliation:{'@type':'CollegeOrUniversity',name:'Zhejiang University'},alumniOf:{'@type':'CollegeOrUniversity',name:'Northeastern University, China'},sameAs:[person.github,person.kaggle]};
   const data={'@context':'https://schema.org','@type':p?'Article':'ProfilePage',...(p?{headline:title,image:photo,author:profile}:{mainEntity:profile}),description,url,inLanguage:t('zh-CN','en')};
   const html=`<!doctype html>
@@ -154,7 +154,7 @@ for(const en of [false,true]){
 <title>${title}</title>
 <meta name="description" content="${description}">
 <meta name="theme-color" content="#baddf5">
-<link rel="icon" href="/favicon.svg" type="image/svg+xml">
+<link rel="icon" href="/assets/images/site/favicon.svg" type="image/svg+xml">
 <link rel="canonical" href="${url}">
 <link rel="alternate" hreflang="zh-CN" href="${origin+path(false,p)}">
 <link rel="alternate" hreflang="en" href="${origin+path(true,p)}">
@@ -167,9 +167,9 @@ for(const en of [false,true]){
 <script type="application/ld+json">${JSON.stringify(data)}</script>
 <script>document.documentElement.classList.add('js');try{if(localStorage.getItem('hg.theme')==='night')document.documentElement.dataset.theme='night'}catch{}</script>
 ${p?'':firstPaint}${headArt(!p)}
-<link rel="preload" as="font" type="font/woff2" href="/fonts/LakeSerif.woff2" crossorigin>
-<link rel="preload" as="font" type="font/woff2" href="/fonts/fraunces.woff2" crossorigin>
-<link rel="preload" href="/fonts/dm.woff2" as="font" type="font/woff2" crossorigin>
+<link rel="preload" as="font" type="font/woff2" href="/assets/fonts/LakeSerif.woff2" crossorigin>
+<link rel="preload" as="font" type="font/woff2" href="/assets/fonts/fraunces.woff2" crossorigin>
+<link rel="preload" href="/assets/fonts/dm.woff2" as="font" type="font/woff2" crossorigin>
 <link rel="stylesheet" href="/assets/style.css">
 <script defer src="/assets/app.js"></script>
 <script type="module" src="/assets/sections.js"></script>
@@ -178,7 +178,7 @@ ${p?'':firstPaint}${headArt(!p)}
 ${header(p)}
 <main id="content">${p?detail(p):hero+about+education+work+life}</main>
 ${foot(p)}
-<audio id="audio" loop preload="none" src="/audio/Theme.mp3"></audio>
+<audio id="audio" loop preload="none" src="/assets/audio/Theme.mp3"></audio>
 <div id="notice" role="status"></div>
 </body></html>`;
   write(route+'index.html',html);output.push(url)

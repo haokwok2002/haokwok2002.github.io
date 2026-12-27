@@ -6,7 +6,7 @@
 <title>Past visits and ad ranking | Hao Guo</title>
 <meta name="description" content="Recognize changing shopping needs so that the ads shown stay relevant across visits.">
 <meta name="theme-color" content="#baddf5">
-<link rel="icon" href="/favicon.svg" type="image/svg+xml">
+<link rel="icon" href="/assets/images/site/favicon.svg" type="image/svg+xml">
 <link rel="canonical" href="https://haokwok2002.github.io/en/projects/intent/">
 <link rel="alternate" hreflang="zh-CN" href="https://haokwok2002.github.io/projects/intent/">
 <link rel="alternate" hreflang="en" href="https://haokwok2002.github.io/en/projects/intent/">
@@ -14,9 +14,9 @@
 <meta property="og:description" content="Recognize changing shopping needs so that the ads shown stay relevant across visits.">
 <meta property="og:url" content="https://haokwok2002.github.io/en/projects/intent/">
 <meta property="og:type" content="article">
-<meta property="og:image" content="https://haokwok2002.github.io/images/intent.webp">
+<meta property="og:image" content="https://haokwok2002.github.io/assets/images/projects/intent/intent.webp">
 <meta name="twitter:card" content="summary_large_image">
-<script type="application/ld+json">{"@context":"https://schema.org","@type":"Article","headline":"Past visits and ad ranking | Hao Guo","image":"https://haokwok2002.github.io/images/intent.webp","author":{"@type":"Person","name":"Hao Guo","alternateName":"郭浩","url":"https://haokwok2002.github.io/en/","affiliation":{"@type":"CollegeOrUniversity","name":"Zhejiang University"},"alumniOf":{"@type":"CollegeOrUniversity","name":"Northeastern University, China"},"sameAs":["https://github.com/haokwok2002","https://www.kaggle.com/haokwok2002"]},"description":"Recognize changing shopping needs so that the ads shown stay relevant across visits.","url":"https://haokwok2002.github.io/en/projects/intent/","inLanguage":"en"}</script>
+<script type="application/ld+json">{"@context":"https://schema.org","@type":"Article","headline":"Past visits and ad ranking | Hao Guo","image":"https://haokwok2002.github.io/assets/images/projects/intent/intent.webp","author":{"@type":"Person","name":"Hao Guo","alternateName":"郭浩","url":"https://haokwok2002.github.io/en/","affiliation":{"@type":"CollegeOrUniversity","name":"Zhejiang University"},"alumniOf":{"@type":"CollegeOrUniversity","name":"Northeastern University, China"},"sameAs":["https://github.com/haokwok2002","https://www.kaggle.com/haokwok2002"]},"description":"Recognize changing shopping needs so that the ads shown stay relevant across visits.","url":"https://haokwok2002.github.io/en/projects/intent/","inLanguage":"en"}</script>
 <script>document.documentElement.classList.add('js');try{if(localStorage.getItem('hg.theme')==='night')document.documentElement.dataset.theme='night'}catch{}</script>
 <script>
 window.lakeScene=function lakeScene(width=innerWidth,height=innerHeight,density=devicePixelRatio||1,
@@ -30,14 +30,14 @@ window.lakeScene=function lakeScene(width=innerWidth,height=innerHeight,density=
  const need=cover*Math.min(density,portrait?2.5:2);
  const size=portrait?(save||need<=720?720:need<=1190?1080:1440):
    (save||need<=2000?1920:need<=2750?2560:3840);
- const base='/images/'+key;
+ const base='/assets/images/hero/'+(portrait?'portrait/':'landscape/')+key;
  return {key,size,plate:base+'-'+size+'.avif',fallback:base+'.webp',ink:base+'-ink.svg'};
 };
 
 </script>
-<link rel="preload" as="font" type="font/woff2" href="/fonts/LakeSerif.woff2" crossorigin>
-<link rel="preload" as="font" type="font/woff2" href="/fonts/fraunces.woff2" crossorigin>
-<link rel="preload" href="/fonts/dm.woff2" as="font" type="font/woff2" crossorigin>
+<link rel="preload" as="font" type="font/woff2" href="/assets/fonts/LakeSerif.woff2" crossorigin>
+<link rel="preload" as="font" type="font/woff2" href="/assets/fonts/fraunces.woff2" crossorigin>
+<link rel="preload" href="/assets/fonts/dm.woff2" as="font" type="font/woff2" crossorigin>
 <link rel="stylesheet" href="/assets/style.css">
 <script defer src="/assets/app.js"></script>
 <script type="module" src="/assets/sections.js"></script>
@@ -80,7 +80,7 @@ window.lakeScene=function lakeScene(width=innerWidth,height=innerHeight,density=
    <h1>Past visits and ad ranking</h1>
    <p class="standfirst"><span class="sentence">Yesterday a shopper kept checking shoe sizes. </span><span class="sentence">Today they scrolled past a running shoe ad. </span><span class="sentence">Had they already bought a pair, or was this simply the wrong style? </span><span class="sentence">Hao’s internship at Alimama explored how to handle such ambiguous signals in the final stage of ad ranking.</span></p>
    <a class="textlink example-jump" href="#examples">Compare one day with three<span aria-hidden="true">↓</span></a>
-   <picture class="art art-lead"><source type="image/avif" srcset="/images/intent-720.avif 720w, /images/intent-1040.avif 1040w, /images/intent-1440.avif 1440w, /images/intent-1784.avif 1784w" sizes="(max-width:840px) 88vw, 740px"><img fetchpriority="high" decoding="async" width="1784" height="875" src="/images/intent.webp" alt=""></picture>
+   <picture class="art art-lead"><source type="image/avif" srcset="/assets/images/projects/intent/intent-720.avif 720w, /assets/images/projects/intent/intent-1040.avif 1040w, /assets/images/projects/intent/intent-1440.avif 1440w, /assets/images/projects/intent/intent-1784.avif 1784w" sizes="(max-width:840px) 88vw, 740px"><img fetchpriority="high" decoding="async" width="1784" height="875" src="/assets/images/projects/intent/intent.webp" alt=""></picture>
    <div class="facts"><span>Display ads internship · Offline study</span><small>LLM   ·   Ad ranking   ·   Ablation study</small></div>
    <div class="prose">
    <h2>Following a decision across days</h2><p><span class="sentence">The first approach looked for preferences that recurred at a particular time of day. </span><span class="sentence">Too few visits fell in the same time window on consecutive days. </span><span class="sentence">Grouping events by product instead made it possible to distinguish browsing several options from checking the details of one item.</span></p><aside class="example intent-demo" id="examples" aria-labelledby="case-title">
@@ -120,9 +120,9 @@ window.lakeScene=function lakeScene(width=innerWidth,height=innerHeight,density=
 
 
    </div>
-   <a class="next" href="/en/projects/nemotron/"><picture class="art art-next"><source type="image/avif" srcset="/images/nemotron-400.avif 400w" sizes="185px"><img loading="lazy" fetchpriority="low" decoding="async" width="400" height="196" src="/images/nemotron-card.webp" alt=""></picture><div><span>Next project</span><h2>Analyzing Nemotron’s errors</h2></div></a>
+   <a class="next" href="/en/projects/nemotron/"><picture class="art art-next"><source type="image/avif" srcset="/assets/images/projects/nemotron/nemotron-400.avif 400w" sizes="185px"><img loading="lazy" fetchpriority="low" decoding="async" width="400" height="196" src="/assets/images/projects/nemotron/nemotron-card.webp" alt=""></picture><div><span>Next project</span><h2>Analyzing Nemotron’s errors</h2></div></a>
   </article></main>
-<footer class="footer" id="contact"><picture class="art art-strip"><source media="(max-width:760px)" type="image/avif" srcset="/images/inlet-760.avif 760w, /images/inlet-1280.avif 1280w, /images/inlet-1710.avif 1710w" sizes="(max-width:432px) 462px, (max-width:612px) 107vw, (max-width:655px) 655px, 100vw"><source type="image/avif" srcset="/images/shore-1440.avif 1440w, /images/shore-2160.avif 2160w, /images/shore-3240.avif 3240w" sizes="max(100vw, 1240px)"><img loading="lazy" fetchpriority="low" decoding="async" width="3240" height="1080" src="/images/shore.webp" alt=""></picture><div class="wrap">
+<footer class="footer" id="contact"><picture class="art art-strip"><source media="(max-width:760px)" type="image/avif" srcset="/assets/images/footer/inlet-760.avif 760w, /assets/images/footer/inlet-1280.avif 1280w, /assets/images/footer/inlet-1710.avif 1710w" sizes="(max-width:432px) 462px, (max-width:612px) 107vw, (max-width:655px) 655px, 100vw"><source type="image/avif" srcset="/assets/images/footer/shore-1440.avif 1440w, /assets/images/footer/shore-2160.avif 2160w, /assets/images/footer/shore-3240.avif 3240w" sizes="max(100vw, 1240px)"><img loading="lazy" fetchpriority="low" decoding="async" width="3240" height="1080" src="/assets/images/footer/shore.webp" alt=""></picture><div class="wrap">
    <div class="inbox"><div>
     <h2>Get in touch<svg class="spark" aria-hidden="true" viewBox="0 0 40 40" fill="none" stroke="currentColor" stroke-linecap="round" stroke-width="4.5"><path d="M6 18 8 5m7 17L27 8m-5 23 13-4"/></svg></h2>
     <p><span class="sentence">Questions about a project or a competition problem worth sharing? </span><span class="sentence">Feel free to get in touch by email.</span></p>
@@ -130,6 +130,6 @@ window.lakeScene=function lakeScene(width=innerWidth,height=innerHeight,density=
    </div><div class="social"><a href="https://github.com/haokwok2002" target="_blank" rel="noopener noreferrer"><svg viewBox="0 0 24 24" class="icon i-github" fill="none" stroke="currentColor" stroke-width="1.75" stroke-linejoin="round" stroke-linecap="round" aria-hidden="true"><path stroke="none" fill="currentColor" d="M12 .7a11.6 11.6 0 0 0-3.66 22.6c.59.11.8-.26.8-.56v-2.23c-3.26.7-3.95-1.38-3.95-1.38-.53-1.33-1.3-1.68-1.3-1.68-1.06-.72.08-.71.08-.71 1.17.08 1.79 1.18 1.79 1.18 1.04 1.78 2.73 1.27 3.4.98.1-.75.41-1.27.74-1.56-2.59-.29-5.32-1.3-5.32-5.79 0-1.28.46-2.33 1.2-3.14-.12-.29-.52-1.48.11-3.08 0 0 .99-.31 3.22 1.2a11.1 11.1 0 0 1 5.86 0c2.24-1.51 3.22-1.2 3.22-1.2.65 1.6.24 2.79.12 3.08.75.81 1.2 1.86 1.2 3.14 0 4.51-2.74 5.5-5.34 5.79.42.36.8 1.08.8 2.16v3.23c0 .31.21.68.8.56A11.6 11.6 0 0 0 12 .7Z"/></svg>GitHub</a><a href="https://www.kaggle.com/haokwok2002" target="_blank" rel="noopener noreferrer"><svg viewBox="0 0 24 24" class="icon i-kaggle" fill="none" stroke="currentColor" stroke-width="1.75" stroke-linejoin="round" stroke-linecap="round" aria-hidden="true"><path stroke="none" fill="currentColor" d="M5.4 1h3.8v12.1l6.4-6.5h4.7l-7 7.1 7.4 9.2h-4.9l-5-6.6-1.6 1.6V23H5.4Z"/></svg>Kaggle</a></div></div>
    <div class="closing"><span>© 2026 Hao Guo</span><a href="/en/#home">Back to home</a></div>
   </div></footer>
-<audio id="audio" loop preload="none" src="/audio/Theme.mp3"></audio>
+<audio id="audio" loop preload="none" src="/assets/audio/Theme.mp3"></audio>
 <div id="notice" role="status"></div>
 </body></html>

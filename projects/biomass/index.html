@@ -6,7 +6,7 @@
 <title>从牧场照片估算牧草干重 | 郭浩</title>
 <meta name="description" content="估算草场能提供多少饲草，帮助牧场决定放牧的时间和地点。">
 <meta name="theme-color" content="#baddf5">
-<link rel="icon" href="/favicon.svg" type="image/svg+xml">
+<link rel="icon" href="/assets/images/site/favicon.svg" type="image/svg+xml">
 <link rel="canonical" href="https://haokwok2002.github.io/projects/biomass/">
 <link rel="alternate" hreflang="zh-CN" href="https://haokwok2002.github.io/projects/biomass/">
 <link rel="alternate" hreflang="en" href="https://haokwok2002.github.io/en/projects/biomass/">
@@ -14,9 +14,9 @@
 <meta property="og:description" content="估算草场能提供多少饲草，帮助牧场决定放牧的时间和地点。">
 <meta property="og:url" content="https://haokwok2002.github.io/projects/biomass/">
 <meta property="og:type" content="article">
-<meta property="og:image" content="https://haokwok2002.github.io/images/biomass.webp">
+<meta property="og:image" content="https://haokwok2002.github.io/assets/images/projects/biomass/biomass.webp">
 <meta name="twitter:card" content="summary_large_image">
-<script type="application/ld+json">{"@context":"https://schema.org","@type":"Article","headline":"从牧场照片估算牧草干重 | 郭浩","image":"https://haokwok2002.github.io/images/biomass.webp","author":{"@type":"Person","name":"Hao Guo","alternateName":"郭浩","url":"https://haokwok2002.github.io/","affiliation":{"@type":"CollegeOrUniversity","name":"Zhejiang University"},"alumniOf":{"@type":"CollegeOrUniversity","name":"Northeastern University, China"},"sameAs":["https://github.com/haokwok2002","https://www.kaggle.com/haokwok2002"]},"description":"估算草场能提供多少饲草，帮助牧场决定放牧的时间和地点。","url":"https://haokwok2002.github.io/projects/biomass/","inLanguage":"zh-CN"}</script>
+<script type="application/ld+json">{"@context":"https://schema.org","@type":"Article","headline":"从牧场照片估算牧草干重 | 郭浩","image":"https://haokwok2002.github.io/assets/images/projects/biomass/biomass.webp","author":{"@type":"Person","name":"Hao Guo","alternateName":"郭浩","url":"https://haokwok2002.github.io/","affiliation":{"@type":"CollegeOrUniversity","name":"Zhejiang University"},"alumniOf":{"@type":"CollegeOrUniversity","name":"Northeastern University, China"},"sameAs":["https://github.com/haokwok2002","https://www.kaggle.com/haokwok2002"]},"description":"估算草场能提供多少饲草，帮助牧场决定放牧的时间和地点。","url":"https://haokwok2002.github.io/projects/biomass/","inLanguage":"zh-CN"}</script>
 <script>document.documentElement.classList.add('js');try{if(localStorage.getItem('hg.theme')==='night')document.documentElement.dataset.theme='night'}catch{}</script>
 <script>
 window.lakeScene=function lakeScene(width=innerWidth,height=innerHeight,density=devicePixelRatio||1,
@@ -30,14 +30,14 @@ window.lakeScene=function lakeScene(width=innerWidth,height=innerHeight,density=
  const need=cover*Math.min(density,portrait?2.5:2);
  const size=portrait?(save||need<=720?720:need<=1190?1080:1440):
    (save||need<=2000?1920:need<=2750?2560:3840);
- const base='/images/'+key;
+ const base='/assets/images/hero/'+(portrait?'portrait/':'landscape/')+key;
  return {key,size,plate:base+'-'+size+'.avif',fallback:base+'.webp',ink:base+'-ink.svg'};
 };
 
 </script>
-<link rel="preload" as="font" type="font/woff2" href="/fonts/LakeSerif.woff2" crossorigin>
-<link rel="preload" as="font" type="font/woff2" href="/fonts/fraunces.woff2" crossorigin>
-<link rel="preload" href="/fonts/dm.woff2" as="font" type="font/woff2" crossorigin>
+<link rel="preload" as="font" type="font/woff2" href="/assets/fonts/LakeSerif.woff2" crossorigin>
+<link rel="preload" as="font" type="font/woff2" href="/assets/fonts/fraunces.woff2" crossorigin>
+<link rel="preload" href="/assets/fonts/dm.woff2" as="font" type="font/woff2" crossorigin>
 <link rel="stylesheet" href="/assets/style.css">
 <script defer src="/assets/app.js"></script>
 <script type="module" src="/assets/sections.js"></script>
@@ -80,7 +80,7 @@ window.lakeScene=function lakeScene(width=innerWidth,height=innerHeight,density=
    <h1><span>从牧场照片</span><wbr><span>估算牧草干重</span></h1>
    <p class="standfirst"><span class="sentence"><span class="phrase">同样翠绿的两块草地，</span><span class="phrase">割下的牧草烘干后，</span><span class="phrase">重量可能相差很远。</span></span><span class="sentence"><span class="phrase">要估算一块样地能提供多少饲草，</span><span class="phrase">能否少做几次收割和称量？</span></span><span class="sentence"><span class="clause"><span class="phrase">CSIRO 的 Image2Biomass 赛题</span><span class="phrase">给出的线索，</span></span><span class="phrase">是一张从上方拍摄的牧场照片。</span></span></p>
    <a class="textlink example-jump" href="#examples">对照全景与局部<span aria-hidden="true">↓</span></a>
-   <picture class="art art-lead"><source type="image/avif" srcset="/images/biomass-720.avif 720w, /images/biomass-1040.avif 1040w, /images/biomass-1440.avif 1440w, /images/biomass-1784.avif 1784w" sizes="(max-width:840px) 88vw, 740px"><img fetchpriority="high" decoding="async" width="1784" height="875" src="/images/biomass.webp" alt=""></picture>
+   <picture class="art art-lead"><source type="image/avif" srcset="/assets/images/projects/biomass/biomass-720.avif 720w, /assets/images/projects/biomass/biomass-1040.avif 1040w, /assets/images/projects/biomass/biomass-1440.avif 1440w, /assets/images/projects/biomass/biomass-1784.avif 1784w" sizes="(max-width:840px) 88vw, 740px"><img fetchpriority="high" decoding="async" width="1784" height="875" src="/assets/images/projects/biomass/biomass.webp" alt=""></picture>
    <div class="facts"><span>Kaggle 金牌 · 3,805 支队伍中第 7 名</span><small>Image2Biomass   ·   DINOv3-Large   ·   ViT</small></div>
    <div class="prose">
    <h2>一张照片，五项干重</h2><p><span class="sentence"><span class="phrase">357 张标注照片各有五项称重数据。</span></span><span class="sentence"><span class="phrase">以一组假设值为例，</span><span class="clause"><span class="phrase">三叶草 12 克、</span><span class="phrase">其他绿色植被 38 克、</span><span class="phrase">枯草 15 克，</span></span><span class="phrase">绿色植被合计就是 50 克，</span><span class="phrase">总干重为 65 克。</span></span><span class="sentence"><span class="phrase">五项指标中，</span><span class="phrase">总干重占评分权重的一半。</span></span><span class="sentence"><span class="phrase">训练采用与评分相应的加权 R² 损失，</span><span class="phrase">并用 Softplus 保证各项预测非负。</span></span></p><h2>草地的疏密与叶片的纹理</h2><p><span class="sentence"><span class="phrase">缩小整幅照片，</span><span class="phrase">草地的疏密依然分明，</span><span class="phrase">叶片间的枯茎却很难看清。</span></span><span class="sentence"><span class="phrase">实验保留了 1,024 × 2,048 像素的输入，</span><span class="clause"><span class="phrase">先用 DINOv3-Large</span> <span class="phrase">提取整幅图像的特征，</span></span><span class="phrase">再与双路方案比较。</span></span><span class="sentence"><span class="phrase">双路模型另取局部图块，</span><span class="clause"><span class="phrase">将叶片纹理和全景中的覆盖情况</span><span class="phrase">合在一起估算干重。</span></span></span></p><figure class="field-demo example" id="examples">
@@ -88,10 +88,10 @@ window.lakeScene=function lakeScene(width=innerWidth,height=innerHeight,density=
     <small id="crop-help"><span class="sentence"><span class="phrase">拖动白框，</span><span class="phrase">或点按图片上的任意位置。</span></span> <span class="key-help"><span class="sentence"><span class="phrase">用方向键微调，</span><span class="phrase">按回车键居中。</span></span></span></small>
     <div class="field-pair">
       <button type="button" class="pasture" data-x="18" data-y="96" aria-label="移动取景框" aria-describedby="crop-help" aria-keyshortcuts="ArrowLeft ArrowRight ArrowUp ArrowDown Enter">
-        <picture class="art art-lead"><source type="image/avif" srcset="/images/biomass-720.avif 720w, /images/biomass-1040.avif 1040w, /images/biomass-1440.avif 1440w, /images/biomass-1784.avif 1784w" sizes="(max-width:840px) 88vw, 740px"><img loading="lazy" fetchpriority="low" decoding="async" width="1784" height="875" src="/images/biomass.webp" alt="远处有两只羊，近处是草叶和木栅栏" draggable="false"></picture>
+        <picture class="art art-lead"><source type="image/avif" srcset="/assets/images/projects/biomass/biomass-720.avif 720w, /assets/images/projects/biomass/biomass-1040.avif 1040w, /assets/images/projects/biomass/biomass-1440.avif 1440w, /assets/images/projects/biomass/biomass-1784.avif 1784w" sizes="(max-width:840px) 88vw, 740px"><img loading="lazy" fetchpriority="low" decoding="async" width="1784" height="875" src="/assets/images/projects/biomass/biomass.webp" alt="远处有两只羊，近处是草叶和木栅栏" draggable="false"></picture>
         <span class="finder" aria-hidden="true"></span>
       </button>
-      <div class="zoom" role="img" aria-label="白框内的局部放大图"><picture class="art art-lead"><source type="image/avif" srcset="/images/biomass-720.avif 720w, /images/biomass-1040.avif 1040w, /images/biomass-1440.avif 1440w, /images/biomass-1784.avif 1784w" sizes="(max-width:840px) 88vw, 740px"><img loading="lazy" fetchpriority="low" decoding="async" width="1784" height="875" src="/images/biomass.webp" alt="" draggable="false"></picture></div>
+      <div class="zoom" role="img" aria-label="白框内的局部放大图"><picture class="art art-lead"><source type="image/avif" srcset="/assets/images/projects/biomass/biomass-720.avif 720w, /assets/images/projects/biomass/biomass-1040.avif 1040w, /assets/images/projects/biomass/biomass-1440.avif 1440w, /assets/images/projects/biomass/biomass-1784.avif 1784w" sizes="(max-width:840px) 88vw, 740px"><img loading="lazy" fetchpriority="low" decoding="async" width="1784" height="875" src="/assets/images/projects/biomass/biomass.webp" alt="" draggable="false"></picture></div>
     </div>
     <div class="scale-labels" aria-hidden="true"><span>牧场全景</span><span>局部放大</span></div>
     <div class="sample-switch" role="group" aria-label="取景示例">
@@ -105,9 +105,9 @@ window.lakeScene=function lakeScene(width=innerWidth,height=innerHeight,density=
 
    <a class="textlink" href="https://www.kaggle.com/competitions/csiro-biomass/overview/evaluation" target="_blank" rel="noopener noreferrer">查看赛题与评分方法</a>
    </div>
-   <a class="next" href="/projects/intent/"><picture class="art art-next"><source type="image/avif" srcset="/images/intent-400.avif 400w" sizes="185px"><img loading="lazy" fetchpriority="low" decoding="async" width="400" height="196" src="/images/intent-card.webp" alt=""></picture><div><span>下一个项目</span><h2>跨天浏览记录与广告排序</h2></div></a>
+   <a class="next" href="/projects/intent/"><picture class="art art-next"><source type="image/avif" srcset="/assets/images/projects/intent/intent-400.avif 400w" sizes="185px"><img loading="lazy" fetchpriority="low" decoding="async" width="400" height="196" src="/assets/images/projects/intent/intent-card.webp" alt=""></picture><div><span>下一个项目</span><h2>跨天浏览记录与广告排序</h2></div></a>
   </article></main>
-<footer class="footer" id="contact"><picture class="art art-strip"><source media="(max-width:760px)" type="image/avif" srcset="/images/inlet-760.avif 760w, /images/inlet-1280.avif 1280w, /images/inlet-1710.avif 1710w" sizes="(max-width:432px) 462px, (max-width:612px) 107vw, (max-width:655px) 655px, 100vw"><source type="image/avif" srcset="/images/shore-1440.avif 1440w, /images/shore-2160.avif 2160w, /images/shore-3240.avif 3240w" sizes="max(100vw, 1240px)"><img loading="lazy" fetchpriority="low" decoding="async" width="3240" height="1080" src="/images/shore.webp" alt=""></picture><div class="wrap">
+<footer class="footer" id="contact"><picture class="art art-strip"><source media="(max-width:760px)" type="image/avif" srcset="/assets/images/footer/inlet-760.avif 760w, /assets/images/footer/inlet-1280.avif 1280w, /assets/images/footer/inlet-1710.avif 1710w" sizes="(max-width:432px) 462px, (max-width:612px) 107vw, (max-width:655px) 655px, 100vw"><source type="image/avif" srcset="/assets/images/footer/shore-1440.avif 1440w, /assets/images/footer/shore-2160.avif 2160w, /assets/images/footer/shore-3240.avif 3240w" sizes="max(100vw, 1240px)"><img loading="lazy" fetchpriority="low" decoding="async" width="3240" height="1080" src="/assets/images/footer/shore.webp" alt=""></picture><div class="wrap">
    <div class="inbox"><div>
     <h2>联系<svg class="spark" aria-hidden="true" viewBox="0 0 40 40" fill="none" stroke="currentColor" stroke-linecap="round" stroke-width="4.5"><path d="M6 18 8 5m7 17L27 8m-5 23 13-4"/></svg></h2>
     <p><span class="sentence"><span class="phrase">想聊聊项目里的细节，</span><span class="phrase">或者分享一道有趣的赛题，</span><span class="phrase">欢迎来信。</span></span></p>
@@ -115,6 +115,6 @@ window.lakeScene=function lakeScene(width=innerWidth,height=innerHeight,density=
    </div><div class="social"><a href="https://github.com/haokwok2002" target="_blank" rel="noopener noreferrer"><svg viewBox="0 0 24 24" class="icon i-github" fill="none" stroke="currentColor" stroke-width="1.75" stroke-linejoin="round" stroke-linecap="round" aria-hidden="true"><path stroke="none" fill="currentColor" d="M12 .7a11.6 11.6 0 0 0-3.66 22.6c.59.11.8-.26.8-.56v-2.23c-3.26.7-3.95-1.38-3.95-1.38-.53-1.33-1.3-1.68-1.3-1.68-1.06-.72.08-.71.08-.71 1.17.08 1.79 1.18 1.79 1.18 1.04 1.78 2.73 1.27 3.4.98.1-.75.41-1.27.74-1.56-2.59-.29-5.32-1.3-5.32-5.79 0-1.28.46-2.33 1.2-3.14-.12-.29-.52-1.48.11-3.08 0 0 .99-.31 3.22 1.2a11.1 11.1 0 0 1 5.86 0c2.24-1.51 3.22-1.2 3.22-1.2.65 1.6.24 2.79.12 3.08.75.81 1.2 1.86 1.2 3.14 0 4.51-2.74 5.5-5.34 5.79.42.36.8 1.08.8 2.16v3.23c0 .31.21.68.8.56A11.6 11.6 0 0 0 12 .7Z"/></svg>GitHub</a><a href="https://www.kaggle.com/haokwok2002" target="_blank" rel="noopener noreferrer"><svg viewBox="0 0 24 24" class="icon i-kaggle" fill="none" stroke="currentColor" stroke-width="1.75" stroke-linejoin="round" stroke-linecap="round" aria-hidden="true"><path stroke="none" fill="currentColor" d="M5.4 1h3.8v12.1l6.4-6.5h4.7l-7 7.1 7.4 9.2h-4.9l-5-6.6-1.6 1.6V23H5.4Z"/></svg>Kaggle</a></div></div>
    <div class="closing"><span>© 2026 Hao Guo</span><a href="/#home">返回首页</a></div>
   </div></footer>
-<audio id="audio" loop preload="none" src="/audio/Theme.mp3"></audio>
+<audio id="audio" loop preload="none" src="/assets/audio/Theme.mp3"></audio>
 <div id="notice" role="status"></div>
 </body></html>

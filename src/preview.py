@@ -3,8 +3,8 @@ from http.server import SimpleHTTPRequestHandler, ThreadingHTTPServer
 from pathlib import Path
 
 ROOT = Path(__file__).resolve().parents[1]
-FILES = {"index.html", "favicon.svg", "robots.txt", "sitemap.xml"}
-FOLDERS = {"assets", "images", "fonts", "audio", "en", "projects", "bg"}
+FILES = {"index.html", "robots.txt", "sitemap.xml"}
+FOLDERS = {"assets", "en", "projects"}
 
 
 class Preview(SimpleHTTPRequestHandler):

@@ -1,7 +1,7 @@
-@font-face{font-family:DM;src:url(/fonts/dm.woff2) format("woff2");font-weight:100 1000;font-display:swap}
-@font-face{font-family:Fraunces;src:url(/fonts/fraunces.woff2) format("woff2");font-weight:100 900;font-display:swap}
-@font-face{font-family:Lake;src:url(/fonts/LakeSerif.woff2) format("woff2");font-weight:800;font-display:swap}
-@font-face{font-family:Pen;src:url(/fonts/caveat.woff2) format("woff2");font-weight:600;font-display:swap}
+@font-face{font-family:DM;src:url(/assets/fonts/dm.woff2) format("woff2");font-weight:100 1000;font-display:swap}
+@font-face{font-family:Fraunces;src:url(/assets/fonts/fraunces.woff2) format("woff2");font-weight:100 900;font-display:swap}
+@font-face{font-family:Lake;src:url(/assets/fonts/LakeSerif.woff2) format("woff2");font-weight:800;font-display:swap}
+@font-face{font-family:Pen;src:url(/assets/fonts/caveat.woff2) format("woff2");font-weight:600;font-display:swap}
 :root{
  --paper:#fffefa;--wash:#eef6f9;--ink:#102844;--soft:#45596f;--sea:#14617b;--rule:#d9e1e5;
  --flare:#ff9139;--lakeside:#102844;--action:#102844;--on-action:#fff;
@@ -82,8 +82,8 @@ nav a[aria-current]:after,nav a:hover:after{transform:scaleX(1) rotate(-4deg)}
 .painting,.painting img,.panorama{position:absolute;inset:0;width:100%;height:100%;display:block}
 .painting img{object-fit:cover;object-position:var(--align)}
 .resting .ink,[data-theme=night] .painting[data-moment=day],[data-theme=day] .painting[data-moment=night]{display:none}
-html:not(.js) .scenery{background-image:url(/images/lake-ink.svg),url(/images/lake.webp)}
-html:not(.js)[data-theme=night] .scenery{background-image:url(/images/night-ink.svg),url(/images/night.webp)}
+html:not(.js) .scenery{background-image:url(/assets/images/hero/landscape/lake-ink.svg),url(/assets/images/hero/landscape/lake.webp)}
+html:not(.js)[data-theme=night] .scenery{background-image:url(/assets/images/hero/landscape/night-ink.svg),url(/assets/images/hero/landscape/night.webp)}
 .hero:after{content:"";top:70%;background:linear-gradient(transparent,rgba(2,28,51,.06) 38%,rgba(2,25,54,.66));z-index:-1}
 .intro{padding-block:98px 174px;position:relative}
 .greeting{font-size:var(--copy);color:inherit;display:flex;align-items:center;gap:7px;letter-spacing:.09em;font-weight:600;line-height:1.4}
@@ -450,8 +450,8 @@ html.js .notes article[aria-hidden=true],html.js .notes article:not(:first-child
 @media(max-width:760px) and (max-aspect-ratio:11/10),(max-aspect-ratio:4/5){
  .scenery{--still:var(--tiny-portrait-day,none);--align:55% bottom}
  [data-theme=night] .scenery{--still:var(--tiny-portrait-night,none)}
- html:not(.js) .scenery{background-image:url(/images/portrait-day-ink.svg),url(/images/portrait-day.webp)}
- html:not(.js)[data-theme=night] .scenery{background-image:url(/images/portrait-night-ink.svg),url(/images/portrait-night.webp)}
+ html:not(.js) .scenery{background-image:url(/assets/images/hero/portrait/portrait-day-ink.svg),url(/assets/images/hero/portrait/portrait-day.webp)}
+ html:not(.js)[data-theme=night] .scenery{background-image:url(/assets/images/hero/portrait/portrait-night-ink.svg),url(/assets/images/hero/portrait/portrait-night.webp)}
 }
 @media(min-width:761px) and (max-aspect-ratio:4/5){
  .hero{align-items:flex-start}

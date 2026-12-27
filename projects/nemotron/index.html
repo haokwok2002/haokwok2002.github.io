@@ -6,7 +6,7 @@
 <title>从错题看模型的推理过程 | 郭浩</title>
 <meta name="description" content="找出模型解题时容易出错的环节，提高它解答新题的准确率。">
 <meta name="theme-color" content="#baddf5">
-<link rel="icon" href="/favicon.svg" type="image/svg+xml">
+<link rel="icon" href="/assets/images/site/favicon.svg" type="image/svg+xml">
 <link rel="canonical" href="https://haokwok2002.github.io/projects/nemotron/">
 <link rel="alternate" hreflang="zh-CN" href="https://haokwok2002.github.io/projects/nemotron/">
 <link rel="alternate" hreflang="en" href="https://haokwok2002.github.io/en/projects/nemotron/">
@@ -14,9 +14,9 @@
 <meta property="og:description" content="找出模型解题时容易出错的环节，提高它解答新题的准确率。">
 <meta property="og:url" content="https://haokwok2002.github.io/projects/nemotron/">
 <meta property="og:type" content="article">
-<meta property="og:image" content="https://haokwok2002.github.io/images/nemotron.webp">
+<meta property="og:image" content="https://haokwok2002.github.io/assets/images/projects/nemotron/nemotron.webp">
 <meta name="twitter:card" content="summary_large_image">
-<script type="application/ld+json">{"@context":"https://schema.org","@type":"Article","headline":"从错题看模型的推理过程 | 郭浩","image":"https://haokwok2002.github.io/images/nemotron.webp","author":{"@type":"Person","name":"Hao Guo","alternateName":"郭浩","url":"https://haokwok2002.github.io/","affiliation":{"@type":"CollegeOrUniversity","name":"Zhejiang University"},"alumniOf":{"@type":"CollegeOrUniversity","name":"Northeastern University, China"},"sameAs":["https://github.com/haokwok2002","https://www.kaggle.com/haokwok2002"]},"description":"找出模型解题时容易出错的环节，提高它解答新题的准确率。","url":"https://haokwok2002.github.io/projects/nemotron/","inLanguage":"zh-CN"}</script>
+<script type="application/ld+json">{"@context":"https://schema.org","@type":"Article","headline":"从错题看模型的推理过程 | 郭浩","image":"https://haokwok2002.github.io/assets/images/projects/nemotron/nemotron.webp","author":{"@type":"Person","name":"Hao Guo","alternateName":"郭浩","url":"https://haokwok2002.github.io/","affiliation":{"@type":"CollegeOrUniversity","name":"Zhejiang University"},"alumniOf":{"@type":"CollegeOrUniversity","name":"Northeastern University, China"},"sameAs":["https://github.com/haokwok2002","https://www.kaggle.com/haokwok2002"]},"description":"找出模型解题时容易出错的环节，提高它解答新题的准确率。","url":"https://haokwok2002.github.io/projects/nemotron/","inLanguage":"zh-CN"}</script>
 <script>document.documentElement.classList.add('js');try{if(localStorage.getItem('hg.theme')==='night')document.documentElement.dataset.theme='night'}catch{}</script>
 <script>
 window.lakeScene=function lakeScene(width=innerWidth,height=innerHeight,density=devicePixelRatio||1,
@@ -30,14 +30,14 @@ window.lakeScene=function lakeScene(width=innerWidth,height=innerHeight,density=
  const need=cover*Math.min(density,portrait?2.5:2);
  const size=portrait?(save||need<=720?720:need<=1190?1080:1440):
    (save||need<=2000?1920:need<=2750?2560:3840);
- const base='/images/'+key;
+ const base='/assets/images/hero/'+(portrait?'portrait/':'landscape/')+key;
  return {key,size,plate:base+'-'+size+'.avif',fallback:base+'.webp',ink:base+'-ink.svg'};
 };
 
 </script>
-<link rel="preload" as="font" type="font/woff2" href="/fonts/LakeSerif.woff2" crossorigin>
-<link rel="preload" as="font" type="font/woff2" href="/fonts/fraunces.woff2" crossorigin>
-<link rel="preload" href="/fonts/dm.woff2" as="font" type="font/woff2" crossorigin>
+<link rel="preload" as="font" type="font/woff2" href="/assets/fonts/LakeSerif.woff2" crossorigin>
+<link rel="preload" as="font" type="font/woff2" href="/assets/fonts/fraunces.woff2" crossorigin>
+<link rel="preload" href="/assets/fonts/dm.woff2" as="font" type="font/woff2" crossorigin>
 <link rel="stylesheet" href="/assets/style.css">
 <script defer src="/assets/app.js"></script>
 <script type="module" src="/assets/sections.js"></script>
@@ -80,7 +80,7 @@ window.lakeScene=function lakeScene(width=innerWidth,height=innerHeight,density=
    <h1><span>从错题</span><wbr><span>看模型的推理过程</span></h1>
    <p class="standfirst"><span class="sentence"><span class="phrase">推导过程没有错，</span><span class="phrase">最后一行也写出了正确的数，</span><span class="phrase">评测程序却判了零分。</span></span><span class="sentence"><span class="clause"><span class="phrase">在 NVIDIA Nemotron</span> <span class="phrase">推理挑战赛中，</span></span><span class="phrase">一次漏写的格式标记，</span><span class="phrase">就足以让正确答案无法被识别。</span></span><span class="sentence"><span class="phrase">要改进模型，</span><span class="phrase">得先弄清错误发生在哪一步。</span></span></p>
    <a class="textlink example-jump" href="#examples">试做三道例题<span aria-hidden="true">↓</span></a>
-   <picture class="art art-lead"><source type="image/avif" srcset="/images/nemotron-720.avif 720w, /images/nemotron-1040.avif 1040w, /images/nemotron-1440.avif 1440w, /images/nemotron-1784.avif 1784w" sizes="(max-width:840px) 88vw, 740px"><img fetchpriority="high" decoding="async" width="1784" height="875" src="/images/nemotron.webp" alt=""></picture>
+   <picture class="art art-lead"><source type="image/avif" srcset="/assets/images/projects/nemotron/nemotron-720.avif 720w, /assets/images/projects/nemotron/nemotron-1040.avif 1040w, /assets/images/projects/nemotron/nemotron-1440.avif 1440w, /assets/images/projects/nemotron/nemotron-1784.avif 1784w" sizes="(max-width:840px) 88vw, 740px"><img fetchpriority="high" decoding="async" width="1784" height="875" src="/assets/images/projects/nemotron/nemotron.webp" alt=""></picture>
    <div class="facts"><span>本地验证准确率从 48.58% 升至约 82%</span><small>Nemotron 3 Nano   ·   LoRA   ·   SFT</small></div>
    <div class="prose">
    <h2>沿着解答寻找第一处偏差</h2><p><span class="sentence"><span class="phrase">每道题先给几组输入与输出，</span><span class="phrase">再要求模型把规律用在新的输入上。</span></span><span class="sentence"><span class="phrase">逐题核对时，</span><span class="phrase">把第一处偏差分为四类，</span><span class="clause"><span class="phrase">分别是规则识别、规则执行、</span><span class="phrase">数值计算和答案格式。</span></span></span><span class="sentence"><span class="phrase">整理后，</span><span class="clause"><span class="phrase">数值方程变换和纯符号变换</span><span class="phrase">成为补充训练样本的重点。</span></span></span></p><aside class="example rule-demo" id="examples" aria-labelledby="rule-title">
@@ -137,9 +137,9 @@ window.lakeScene=function lakeScene(width=innerWidth,height=innerHeight,density=
 
    <a class="textlink" href="https://www.kaggle.com/competitions/nvidia-nemotron-model-reasoning-challenge" target="_blank" rel="noopener noreferrer">查看 NVIDIA 赛题与提交要求</a>
    </div>
-   <a class="next" href="/projects/furnace/"><picture class="art art-next"><source type="image/avif" srcset="/images/furnace-400.avif 400w" sizes="185px"><img loading="lazy" fetchpriority="low" decoding="async" width="400" height="196" src="/images/furnace-card.webp" alt=""></picture><div><span>下一个项目</span><h2>高炉铁水质量预测与控制</h2></div></a>
+   <a class="next" href="/projects/furnace/"><picture class="art art-next"><source type="image/avif" srcset="/assets/images/projects/furnace/furnace-400.avif 400w" sizes="185px"><img loading="lazy" fetchpriority="low" decoding="async" width="400" height="196" src="/assets/images/projects/furnace/furnace-card.webp" alt=""></picture><div><span>下一个项目</span><h2>高炉铁水质量预测与控制</h2></div></a>
   </article></main>
-<footer class="footer" id="contact"><picture class="art art-strip"><source media="(max-width:760px)" type="image/avif" srcset="/images/inlet-760.avif 760w, /images/inlet-1280.avif 1280w, /images/inlet-1710.avif 1710w" sizes="(max-width:432px) 462px, (max-width:612px) 107vw, (max-width:655px) 655px, 100vw"><source type="image/avif" srcset="/images/shore-1440.avif 1440w, /images/shore-2160.avif 2160w, /images/shore-3240.avif 3240w" sizes="max(100vw, 1240px)"><img loading="lazy" fetchpriority="low" decoding="async" width="3240" height="1080" src="/images/shore.webp" alt=""></picture><div class="wrap">
+<footer class="footer" id="contact"><picture class="art art-strip"><source media="(max-width:760px)" type="image/avif" srcset="/assets/images/footer/inlet-760.avif 760w, /assets/images/footer/inlet-1280.avif 1280w, /assets/images/footer/inlet-1710.avif 1710w" sizes="(max-width:432px) 462px, (max-width:612px) 107vw, (max-width:655px) 655px, 100vw"><source type="image/avif" srcset="/assets/images/footer/shore-1440.avif 1440w, /assets/images/footer/shore-2160.avif 2160w, /assets/images/footer/shore-3240.avif 3240w" sizes="max(100vw, 1240px)"><img loading="lazy" fetchpriority="low" decoding="async" width="3240" height="1080" src="/assets/images/footer/shore.webp" alt=""></picture><div class="wrap">
    <div class="inbox"><div>
     <h2>联系<svg class="spark" aria-hidden="true" viewBox="0 0 40 40" fill="none" stroke="currentColor" stroke-linecap="round" stroke-width="4.5"><path d="M6 18 8 5m7 17L27 8m-5 23 13-4"/></svg></h2>
     <p><span class="sentence"><span class="phrase">想聊聊项目里的细节，</span><span class="phrase">或者分享一道有趣的赛题，</span><span class="phrase">欢迎来信。</span></span></p>
@@ -147,6 +147,6 @@ window.lakeScene=function lakeScene(width=innerWidth,height=innerHeight,density=
    </div><div class="social"><a href="https://github.com/haokwok2002" target="_blank" rel="noopener noreferrer"><svg viewBox="0 0 24 24" class="icon i-github" fill="none" stroke="currentColor" stroke-width="1.75" stroke-linejoin="round" stroke-linecap="round" aria-hidden="true"><path stroke="none" fill="currentColor" d="M12 .7a11.6 11.6 0 0 0-3.66 22.6c.59.11.8-.26.8-.56v-2.23c-3.26.7-3.95-1.38-3.95-1.38-.53-1.33-1.3-1.68-1.3-1.68-1.06-.72.08-.71.08-.71 1.17.08 1.79 1.18 1.79 1.18 1.04 1.78 2.73 1.27 3.4.98.1-.75.41-1.27.74-1.56-2.59-.29-5.32-1.3-5.32-5.79 0-1.28.46-2.33 1.2-3.14-.12-.29-.52-1.48.11-3.08 0 0 .99-.31 3.22 1.2a11.1 11.1 0 0 1 5.86 0c2.24-1.51 3.22-1.2 3.22-1.2.65 1.6.24 2.79.12 3.08.75.81 1.2 1.86 1.2 3.14 0 4.51-2.74 5.5-5.34 5.79.42.36.8 1.08.8 2.16v3.23c0 .31.21.68.8.56A11.6 11.6 0 0 0 12 .7Z"/></svg>GitHub</a><a href="https://www.kaggle.com/haokwok2002" target="_blank" rel="noopener noreferrer"><svg viewBox="0 0 24 24" class="icon i-kaggle" fill="none" stroke="currentColor" stroke-width="1.75" stroke-linejoin="round" stroke-linecap="round" aria-hidden="true"><path stroke="none" fill="currentColor" d="M5.4 1h3.8v12.1l6.4-6.5h4.7l-7 7.1 7.4 9.2h-4.9l-5-6.6-1.6 1.6V23H5.4Z"/></svg>Kaggle</a></div></div>
    <div class="closing"><span>© 2026 Hao Guo</span><a href="/#home">返回首页</a></div>
   </div></footer>
-<audio id="audio" loop preload="none" src="/audio/Theme.mp3"></audio>
+<audio id="audio" loop preload="none" src="/assets/audio/Theme.mp3"></audio>
 <div id="notice" role="status"></div>
 </body></html>

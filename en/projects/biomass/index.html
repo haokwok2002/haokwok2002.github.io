@@ -6,7 +6,7 @@
 <title>Pasture biomass from photos | Hao Guo</title>
 <meta name="description" content="Estimate available forage so farmers can plan when and where to graze livestock.">
 <meta name="theme-color" content="#baddf5">
-<link rel="icon" href="/favicon.svg" type="image/svg+xml">
+<link rel="icon" href="/assets/images/site/favicon.svg" type="image/svg+xml">
 <link rel="canonical" href="https://haokwok2002.github.io/en/projects/biomass/">
 <link rel="alternate" hreflang="zh-CN" href="https://haokwok2002.github.io/projects/biomass/">
 <link rel="alternate" hreflang="en" href="https://haokwok2002.github.io/en/projects/biomass/">
@@ -14,9 +14,9 @@
 <meta property="og:description" content="Estimate available forage so farmers can plan when and where to graze livestock.">
 <meta property="og:url" content="https://haokwok2002.github.io/en/projects/biomass/">
 <meta property="og:type" content="article">
-<meta property="og:image" content="https://haokwok2002.github.io/images/biomass.webp">
+<meta property="og:image" content="https://haokwok2002.github.io/assets/images/projects/biomass/biomass.webp">
 <meta name="twitter:card" content="summary_large_image">
-<script type="application/ld+json">{"@context":"https://schema.org","@type":"Article","headline":"Pasture biomass from photos | Hao Guo","image":"https://haokwok2002.github.io/images/biomass.webp","author":{"@type":"Person","name":"Hao Guo","alternateName":"郭浩","url":"https://haokwok2002.github.io/en/","affiliation":{"@type":"CollegeOrUniversity","name":"Zhejiang University"},"alumniOf":{"@type":"CollegeOrUniversity","name":"Northeastern University, China"},"sameAs":["https://github.com/haokwok2002","https://www.kaggle.com/haokwok2002"]},"description":"Estimate available forage so farmers can plan when and where to graze livestock.","url":"https://haokwok2002.github.io/en/projects/biomass/","inLanguage":"en"}</script>
+<script type="application/ld+json">{"@context":"https://schema.org","@type":"Article","headline":"Pasture biomass from photos | Hao Guo","image":"https://haokwok2002.github.io/assets/images/projects/biomass/biomass.webp","author":{"@type":"Person","name":"Hao Guo","alternateName":"郭浩","url":"https://haokwok2002.github.io/en/","affiliation":{"@type":"CollegeOrUniversity","name":"Zhejiang University"},"alumniOf":{"@type":"CollegeOrUniversity","name":"Northeastern University, China"},"sameAs":["https://github.com/haokwok2002","https://www.kaggle.com/haokwok2002"]},"description":"Estimate available forage so farmers can plan when and where to graze livestock.","url":"https://haokwok2002.github.io/en/projects/biomass/","inLanguage":"en"}</script>
 <script>document.documentElement.classList.add('js');try{if(localStorage.getItem('hg.theme')==='night')document.documentElement.dataset.theme='night'}catch{}</script>
 <script>
 window.lakeScene=function lakeScene(width=innerWidth,height=innerHeight,density=devicePixelRatio||1,
@@ -30,14 +30,14 @@ window.lakeScene=function lakeScene(width=innerWidth,height=innerHeight,density=
  const need=cover*Math.min(density,portrait?2.5:2);
  const size=portrait?(save||need<=720?720:need<=1190?1080:1440):
    (save||need<=2000?1920:need<=2750?2560:3840);
- const base='/images/'+key;
+ const base='/assets/images/hero/'+(portrait?'portrait/':'landscape/')+key;
  return {key,size,plate:base+'-'+size+'.avif',fallback:base+'.webp',ink:base+'-ink.svg'};
 };
 
 </script>
-<link rel="preload" as="font" type="font/woff2" href="/fonts/LakeSerif.woff2" crossorigin>
-<link rel="preload" as="font" type="font/woff2" href="/fonts/fraunces.woff2" crossorigin>
-<link rel="preload" href="/fonts/dm.woff2" as="font" type="font/woff2" crossorigin>
+<link rel="preload" as="font" type="font/woff2" href="/assets/fonts/LakeSerif.woff2" crossorigin>
+<link rel="preload" as="font" type="font/woff2" href="/assets/fonts/fraunces.woff2" crossorigin>
+<link rel="preload" href="/assets/fonts/dm.woff2" as="font" type="font/woff2" crossorigin>
 <link rel="stylesheet" href="/assets/style.css">
 <script defer src="/assets/app.js"></script>
 <script type="module" src="/assets/sections.js"></script>
@@ -80,7 +80,7 @@ window.lakeScene=function lakeScene(width=innerWidth,height=innerHeight,density=
    <h1>Pasture biomass from photos</h1>
    <p class="standfirst"><span class="sentence">Two equally green plots can yield very different amounts of dry grass. </span><span class="sentence">Could a photograph spare a farmer some of the work of cutting, drying and weighing samples? </span><span class="sentence">In CSIRO’s Image2Biomass competition, the task was to estimate dry weight from an overhead photo.</span></p>
    <a class="textlink example-jump" href="#examples">Compare field and close-up views<span aria-hidden="true">↓</span></a>
-   <picture class="art art-lead"><source type="image/avif" srcset="/images/biomass-720.avif 720w, /images/biomass-1040.avif 1040w, /images/biomass-1440.avif 1440w, /images/biomass-1784.avif 1784w" sizes="(max-width:840px) 88vw, 740px"><img fetchpriority="high" decoding="async" width="1784" height="875" src="/images/biomass.webp" alt=""></picture>
+   <picture class="art art-lead"><source type="image/avif" srcset="/assets/images/projects/biomass/biomass-720.avif 720w, /assets/images/projects/biomass/biomass-1040.avif 1040w, /assets/images/projects/biomass/biomass-1440.avif 1440w, /assets/images/projects/biomass/biomass-1784.avif 1784w" sizes="(max-width:840px) 88vw, 740px"><img fetchpriority="high" decoding="async" width="1784" height="875" src="/assets/images/projects/biomass/biomass.webp" alt=""></picture>
    <div class="facts"><span>Kaggle gold · 7th of 3,805 teams</span><small>Image2Biomass   ·   DINOv3-Large   ·   ViT</small></div>
    <div class="prose">
    <h2>Five weights from one photograph</h2><p><span class="sentence">Each of the 357 labeled photographs has five targets. </span><span class="sentence">In a hypothetical sample, <span class="phrase">12 g</span> of clover, <span class="phrase">38 g</span> of other green plants and <span class="phrase">15 g</span> of dead matter give <span class="phrase">50 g</span> of green material and <span class="phrase">65 g</span> in total. </span><span class="sentence">Total dry weight accounts for half the score. </span><span class="sentence">Training used a weighted R² loss and a Softplus output to keep predicted weights nonnegative.</span></p><h2>Ground cover and leaf texture</h2><p><span class="sentence">The full image shows bare patches, while a close crop reveals dry stems among green leaves. </span><span class="sentence">With input at <span class="phrase">1,024 × 2,048 pixels,</span> the first <span class="phrase">DINOv3-Large</span> model encoded the whole plot. </span><span class="sentence">A second design added a branch for local crops and combined its features with the full view before estimating dry weights.</span></p><figure class="field-demo example" id="examples">
@@ -88,10 +88,10 @@ window.lakeScene=function lakeScene(width=innerWidth,height=innerHeight,density=
     <small id="crop-help"><span class="sentence">Drag the white frame in any direction or tap the picture.</span> <span class="key-help"><span class="sentence">Use the arrow keys to fine-tune the position and Enter to center it.</span></span></small>
     <div class="field-pair">
       <button type="button" class="pasture" data-x="18" data-y="96" aria-label="Move the frame" aria-describedby="crop-help" aria-keyshortcuts="ArrowLeft ArrowRight ArrowUp ArrowDown Enter">
-        <picture class="art art-lead"><source type="image/avif" srcset="/images/biomass-720.avif 720w, /images/biomass-1040.avif 1040w, /images/biomass-1440.avif 1440w, /images/biomass-1784.avif 1784w" sizes="(max-width:840px) 88vw, 740px"><img loading="lazy" fetchpriority="low" decoding="async" width="1784" height="875" src="/images/biomass.webp" alt="Two sheep beyond a wooden fence, with grass in the foreground" draggable="false"></picture>
+        <picture class="art art-lead"><source type="image/avif" srcset="/assets/images/projects/biomass/biomass-720.avif 720w, /assets/images/projects/biomass/biomass-1040.avif 1040w, /assets/images/projects/biomass/biomass-1440.avif 1440w, /assets/images/projects/biomass/biomass-1784.avif 1784w" sizes="(max-width:840px) 88vw, 740px"><img loading="lazy" fetchpriority="low" decoding="async" width="1784" height="875" src="/assets/images/projects/biomass/biomass.webp" alt="Two sheep beyond a wooden fence, with grass in the foreground" draggable="false"></picture>
         <span class="finder" aria-hidden="true"></span>
       </button>
-      <div class="zoom" role="img" aria-label="Enlarged view of the selected patch"><picture class="art art-lead"><source type="image/avif" srcset="/images/biomass-720.avif 720w, /images/biomass-1040.avif 1040w, /images/biomass-1440.avif 1440w, /images/biomass-1784.avif 1784w" sizes="(max-width:840px) 88vw, 740px"><img loading="lazy" fetchpriority="low" decoding="async" width="1784" height="875" src="/images/biomass.webp" alt="" draggable="false"></picture></div>
+      <div class="zoom" role="img" aria-label="Enlarged view of the selected patch"><picture class="art art-lead"><source type="image/avif" srcset="/assets/images/projects/biomass/biomass-720.avif 720w, /assets/images/projects/biomass/biomass-1040.avif 1040w, /assets/images/projects/biomass/biomass-1440.avif 1440w, /assets/images/projects/biomass/biomass-1784.avif 1784w" sizes="(max-width:840px) 88vw, 740px"><img loading="lazy" fetchpriority="low" decoding="async" width="1784" height="875" src="/assets/images/projects/biomass/biomass.webp" alt="" draggable="false"></picture></div>
     </div>
     <div class="scale-labels" aria-hidden="true"><span>Full view</span><span>Detail</span></div>
     <div class="sample-switch" role="group" aria-label="Example views">
@@ -105,9 +105,9 @@ window.lakeScene=function lakeScene(width=innerWidth,height=innerHeight,density=
 
    <a class="textlink" href="https://www.kaggle.com/competitions/csiro-biomass/overview/evaluation" target="_blank" rel="noopener noreferrer">Competition and scoring rules</a>
    </div>
-   <a class="next" href="/en/projects/intent/"><picture class="art art-next"><source type="image/avif" srcset="/images/intent-400.avif 400w" sizes="185px"><img loading="lazy" fetchpriority="low" decoding="async" width="400" height="196" src="/images/intent-card.webp" alt=""></picture><div><span>Next project</span><h2>Past visits and ad ranking</h2></div></a>
+   <a class="next" href="/en/projects/intent/"><picture class="art art-next"><source type="image/avif" srcset="/assets/images/projects/intent/intent-400.avif 400w" sizes="185px"><img loading="lazy" fetchpriority="low" decoding="async" width="400" height="196" src="/assets/images/projects/intent/intent-card.webp" alt=""></picture><div><span>Next project</span><h2>Past visits and ad ranking</h2></div></a>
   </article></main>
-<footer class="footer" id="contact"><picture class="art art-strip"><source media="(max-width:760px)" type="image/avif" srcset="/images/inlet-760.avif 760w, /images/inlet-1280.avif 1280w, /images/inlet-1710.avif 1710w" sizes="(max-width:432px) 462px, (max-width:612px) 107vw, (max-width:655px) 655px, 100vw"><source type="image/avif" srcset="/images/shore-1440.avif 1440w, /images/shore-2160.avif 2160w, /images/shore-3240.avif 3240w" sizes="max(100vw, 1240px)"><img loading="lazy" fetchpriority="low" decoding="async" width="3240" height="1080" src="/images/shore.webp" alt=""></picture><div class="wrap">
+<footer class="footer" id="contact"><picture class="art art-strip"><source media="(max-width:760px)" type="image/avif" srcset="/assets/images/footer/inlet-760.avif 760w, /assets/images/footer/inlet-1280.avif 1280w, /assets/images/footer/inlet-1710.avif 1710w" sizes="(max-width:432px) 462px, (max-width:612px) 107vw, (max-width:655px) 655px, 100vw"><source type="image/avif" srcset="/assets/images/footer/shore-1440.avif 1440w, /assets/images/footer/shore-2160.avif 2160w, /assets/images/footer/shore-3240.avif 3240w" sizes="max(100vw, 1240px)"><img loading="lazy" fetchpriority="low" decoding="async" width="3240" height="1080" src="/assets/images/footer/shore.webp" alt=""></picture><div class="wrap">
    <div class="inbox"><div>
     <h2>Get in touch<svg class="spark" aria-hidden="true" viewBox="0 0 40 40" fill="none" stroke="currentColor" stroke-linecap="round" stroke-width="4.5"><path d="M6 18 8 5m7 17L27 8m-5 23 13-4"/></svg></h2>
     <p><span class="sentence">Questions about a project or a competition problem worth sharing? </span><span class="sentence">Feel free to get in touch by email.</span></p>
@@ -115,6 +115,6 @@ window.lakeScene=function lakeScene(width=innerWidth,height=innerHeight,density=
    </div><div class="social"><a href="https://github.com/haokwok2002" target="_blank" rel="noopener noreferrer"><svg viewBox="0 0 24 24" class="icon i-github" fill="none" stroke="currentColor" stroke-width="1.75" stroke-linejoin="round" stroke-linecap="round" aria-hidden="true"><path stroke="none" fill="currentColor" d="M12 .7a11.6 11.6 0 0 0-3.66 22.6c.59.11.8-.26.8-.56v-2.23c-3.26.7-3.95-1.38-3.95-1.38-.53-1.33-1.3-1.68-1.3-1.68-1.06-.72.08-.71.08-.71 1.17.08 1.79 1.18 1.79 1.18 1.04 1.78 2.73 1.27 3.4.98.1-.75.41-1.27.74-1.56-2.59-.29-5.32-1.3-5.32-5.79 0-1.28.46-2.33 1.2-3.14-.12-.29-.52-1.48.11-3.08 0 0 .99-.31 3.22 1.2a11.1 11.1 0 0 1 5.86 0c2.24-1.51 3.22-1.2 3.22-1.2.65 1.6.24 2.79.12 3.08.75.81 1.2 1.86 1.2 3.14 0 4.51-2.74 5.5-5.34 5.79.42.36.8 1.08.8 2.16v3.23c0 .31.21.68.8.56A11.6 11.6 0 0 0 12 .7Z"/></svg>GitHub</a><a href="https://www.kaggle.com/haokwok2002" target="_blank" rel="noopener noreferrer"><svg viewBox="0 0 24 24" class="icon i-kaggle" fill="none" stroke="currentColor" stroke-width="1.75" stroke-linejoin="round" stroke-linecap="round" aria-hidden="true"><path stroke="none" fill="currentColor" d="M5.4 1h3.8v12.1l6.4-6.5h4.7l-7 7.1 7.4 9.2h-4.9l-5-6.6-1.6 1.6V23H5.4Z"/></svg>Kaggle</a></div></div>
    <div class="closing"><span>© 2026 Hao Guo</span><a href="/en/#home">Back to home</a></div>
   </div></footer>
-<audio id="audio" loop preload="none" src="/audio/Theme.mp3"></audio>
+<audio id="audio" loop preload="none" src="/assets/audio/Theme.mp3"></audio>
 <div id="notice" role="status"></div>
 </body></html>

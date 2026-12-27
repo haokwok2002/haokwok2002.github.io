@@ -1,5 +1,5 @@
-import {picture} from './art.mjs';
-import {lines} from './typeset.mjs';
+import {picture} from '../art/images.mjs';
+import {lines} from '../typography/typeset.mjs';
 import {histories, practice} from './examples.mjs';
 // The drawings are schematic. The table uses the reported closed-loop simulation results.
 function trace(fn){

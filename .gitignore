@@ -1,12 +1,21 @@
-index copy.html
-.DS_Store
-_site/
-.jekyll-cache/
-/resume/
-
-# Local ChatGPT Sites workspace and private configuration
+# 本地工作区和私有配置
 /Sites-Local/
+/resume/
 /PROJECT_MEMORY.md
 .env
 .env.*
 !.env.example
+
+# 构建产物和依赖缓存
+_site/
+.jekyll-cache/
+.jekyll-metadata
+node_modules/
+__pycache__/
+*.pyc
+
+# 本地副本和系统文件
+index copy.html
+.DS_Store
+Thumbs.db
+Desktop.ini

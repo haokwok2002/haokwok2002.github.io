@@ -6,7 +6,7 @@
 <title>Hao Guo · 郭浩 | Zhejiang University</title>
 <meta name="description" content="Hao Guo’s personal site covers blast furnace control at Zhejiang University, undergraduate research in fiber optics and robotics, an internship at Alimama and projects from Kaggle competitions.">
 <meta name="theme-color" content="#baddf5">
-<link rel="icon" href="/favicon.svg" type="image/svg+xml">
+<link rel="icon" href="/assets/images/site/favicon.svg" type="image/svg+xml">
 <link rel="canonical" href="https://haokwok2002.github.io/en/">
 <link rel="alternate" hreflang="zh-CN" href="https://haokwok2002.github.io/">
 <link rel="alternate" hreflang="en" href="https://haokwok2002.github.io/en/">
@@ -14,7 +14,7 @@
 <meta property="og:description" content="Hao Guo’s personal site covers blast furnace control at Zhejiang University, undergraduate research in fiber optics and robotics, an internship at Alimama and projects from Kaggle competitions.">
 <meta property="og:url" content="https://haokwok2002.github.io/en/">
 <meta property="og:type" content="profile">
-<meta property="og:image" content="https://haokwok2002.github.io/images/west-lake.jpg">
+<meta property="og:image" content="https://haokwok2002.github.io/assets/images/site/west-lake.jpg">
 <meta name="twitter:card" content="summary_large_image">
 <script type="application/ld+json">{"@context":"https://schema.org","@type":"ProfilePage","mainEntity":{"@type":"Person","name":"Hao Guo","alternateName":"郭浩","url":"https://haokwok2002.github.io/en/","affiliation":{"@type":"CollegeOrUniversity","name":"Zhejiang University"},"alumniOf":{"@type":"CollegeOrUniversity","name":"Northeastern University, China"},"sameAs":["https://github.com/haokwok2002","https://www.kaggle.com/haokwok2002"]},"description":"Hao Guo’s personal site covers blast furnace control at Zhejiang University, undergraduate research in fiber optics and robotics, an internship at Alimama and projects from Kaggle competitions.","url":"https://haokwok2002.github.io/en/","inLanguage":"en"}</script>
 <script>document.documentElement.classList.add('js');try{if(localStorage.getItem('hg.theme')==='night')document.documentElement.dataset.theme='night'}catch{}</script>
@@ -31,7 +31,7 @@ window.lakeScene=function lakeScene(width=innerWidth,height=innerHeight,density=
  const need=cover*Math.min(density,portrait?2.5:2);
  const size=portrait?(save||need<=720?720:need<=1190?1080:1440):
    (save||need<=2000?1920:need<=2750?2560:3840);
- const base='/images/'+key;
+ const base='/assets/images/hero/'+(portrait?'portrait/':'landscape/')+key;
  return {key,size,plate:base+'-'+size+'.avif',fallback:base+'.webp',ink:base+'-ink.svg'};
 };
 (function(){
@@ -44,9 +44,9 @@ window.lakeScene=function lakeScene(width=innerWidth,height=innerHeight,density=
  }
 })();
 </script>
-<link rel="preload" as="font" type="font/woff2" href="/fonts/LakeSerif.woff2" crossorigin>
-<link rel="preload" as="font" type="font/woff2" href="/fonts/fraunces.woff2" crossorigin>
-<link rel="preload" href="/fonts/dm.woff2" as="font" type="font/woff2" crossorigin>
+<link rel="preload" as="font" type="font/woff2" href="/assets/fonts/LakeSerif.woff2" crossorigin>
+<link rel="preload" as="font" type="font/woff2" href="/assets/fonts/fraunces.woff2" crossorigin>
+<link rel="preload" href="/assets/fonts/dm.woff2" as="font" type="font/woff2" crossorigin>
 <link rel="stylesheet" href="/assets/style.css">
 <script defer src="/assets/app.js"></script>
 <script type="module" src="/assets/sections.js"></script>
@@ -98,7 +98,7 @@ window.lakeScene=function lakeScene(width=innerWidth,height=innerHeight,density=
    </div>
   </section><section id="about" class="about"><div class="wrap block">
    <div class="profile">
-    <figure class="photo"><picture class="art art-photo"><source type="image/avif" srcset="/images/hao-480.avif 480w, /images/hao-880.avif 880w, /images/hao-1240.avif 1240w" sizes="(max-width:760px) min(72vw, 310px), (max-width:1050px) 38vw, 392px"><img loading="lazy" fetchpriority="low" decoding="async" width="1240" height="905" src="/images/hao.webp" alt="Hao Guo at sunset"></picture><figcaption><svg class="mark" viewBox="0 0 133 55" fill="none" stroke="currentColor" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true">
+    <figure class="photo"><picture class="art art-photo"><source type="image/avif" srcset="/assets/images/profile/hao-480.avif 480w, /assets/images/profile/hao-880.avif 880w, /assets/images/profile/hao-1240.avif 1240w" sizes="(max-width:760px) min(72vw, 310px), (max-width:1050px) 38vw, 392px"><img loading="lazy" fetchpriority="low" decoding="async" width="1240" height="905" src="/assets/images/profile/hao.webp" alt="Hao Guo at sunset"></picture><figcaption><svg class="mark" viewBox="0 0 133 55" fill="none" stroke="currentColor" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true">
 <g transform="rotate(-6 66 27)" stroke-width="3.15">
 <path d="M8 8Q12 1 15 8C16 13 9 34 5 43M4 29Q17 24 35 19M36 4C31 13 20 49 26 42L32 36"/>
 <path d="M45 27C46 19 34 26 33 36S43 32 46 25Q42 40 53 31M59 22C52 20 46 44 59 36C64 33 64 21 59 24S63 31 70 26"/>
@@ -118,7 +118,7 @@ window.lakeScene=function lakeScene(width=innerWidth,height=innerHeight,density=
    </div>
    <div class="collection"><article class="work-item" id="item-biomass">
    <a class="story" href="/en/projects/biomass/" aria-labelledby="label-biomass">
-    <div class="cover"><picture class="art art-card"><source type="image/avif" srcset="/images/biomass-400.avif 400w, /images/biomass-720.avif 720w" sizes="(max-width:669px) 88vw, (max-width:760px) and (max-height:829px) 88vw, (max-width:900px) 42vw, (max-width:1150px) 29vw, 324px"><img loading="lazy" fetchpriority="low" decoding="async" width="720" height="353" src="/images/biomass-card.webp" alt=""></picture></div>
+    <div class="cover"><picture class="art art-card"><source type="image/avif" srcset="/assets/images/projects/biomass/biomass-400.avif 400w, /assets/images/projects/biomass/biomass-720.avif 720w" sizes="(max-width:669px) 88vw, (max-width:760px) and (max-height:829px) 88vw, (max-width:900px) 42vw, (max-width:1150px) 29vw, 324px"><img loading="lazy" fetchpriority="low" decoding="async" width="720" height="353" src="/assets/images/projects/biomass/biomass-card.webp" alt=""></picture></div>
     <div class="description">
      <div class="topic">Computer vision<span></span>CSIRO · Kaggle</div>
      <h3 id="label-biomass">Pasture biomass from photos</h3>
@@ -127,7 +127,7 @@ window.lakeScene=function lakeScene(width=innerWidth,height=innerHeight,density=
     </div><span class="period">2025.10 — 2026.02</span>
    </a></article><article class="work-item" id="item-intent">
    <a class="story" href="/en/projects/intent/" aria-labelledby="label-intent">
-    <div class="cover"><picture class="art art-card"><source type="image/avif" srcset="/images/intent-400.avif 400w, /images/intent-720.avif 720w" sizes="(max-width:669px) 88vw, (max-width:760px) and (max-height:829px) 88vw, (max-width:900px) 42vw, (max-width:1150px) 29vw, 324px"><img loading="lazy" fetchpriority="low" decoding="async" width="720" height="353" src="/images/intent-card.webp" alt=""></picture></div>
+    <div class="cover"><picture class="art art-card"><source type="image/avif" srcset="/assets/images/projects/intent/intent-400.avif 400w, /assets/images/projects/intent/intent-720.avif 720w" sizes="(max-width:669px) 88vw, (max-width:760px) and (max-height:829px) 88vw, (max-width:900px) 42vw, (max-width:1150px) 29vw, 324px"><img loading="lazy" fetchpriority="low" decoding="async" width="720" height="353" src="/assets/images/projects/intent/intent-card.webp" alt=""></picture></div>
     <div class="description">
      <div class="topic">Ad ranking<span></span>Alimama</div>
      <h3 id="label-intent">Past visits and ad ranking</h3>
@@ -136,7 +136,7 @@ window.lakeScene=function lakeScene(width=innerWidth,height=innerHeight,density=
     </div><span class="period">May – Sep 2026</span>
    </a></article><article class="work-item" id="item-nemotron">
    <a class="story" href="/en/projects/nemotron/" aria-labelledby="label-nemotron">
-    <div class="cover"><picture class="art art-card"><source type="image/avif" srcset="/images/nemotron-400.avif 400w, /images/nemotron-720.avif 720w" sizes="(max-width:669px) 88vw, (max-width:760px) and (max-height:829px) 88vw, (max-width:900px) 42vw, (max-width:1150px) 29vw, 324px"><img loading="lazy" fetchpriority="low" decoding="async" width="720" height="353" src="/images/nemotron-card.webp" alt=""></picture></div>
+    <div class="cover"><picture class="art art-card"><source type="image/avif" srcset="/assets/images/projects/nemotron/nemotron-400.avif 400w, /assets/images/projects/nemotron/nemotron-720.avif 720w" sizes="(max-width:669px) 88vw, (max-width:760px) and (max-height:829px) 88vw, (max-width:900px) 42vw, (max-width:1150px) 29vw, 324px"><img loading="lazy" fetchpriority="low" decoding="async" width="720" height="353" src="/assets/images/projects/nemotron/nemotron-card.webp" alt=""></picture></div>
     <div class="description">
      <div class="topic">LLM reasoning<span></span>NVIDIA · Kaggle</div>
      <h3 id="label-nemotron">Analyzing Nemotron’s errors</h3>
@@ -145,7 +145,7 @@ window.lakeScene=function lakeScene(width=innerWidth,height=innerHeight,density=
     </div><span class="period">2026.03 — 2026.06</span>
    </a></article><article class="work-item" id="item-furnace">
    <a class="story" href="/en/projects/furnace/" aria-labelledby="label-furnace">
-    <div class="cover"><picture class="art art-card"><source type="image/avif" srcset="/images/furnace-400.avif 400w, /images/furnace-720.avif 720w" sizes="(max-width:669px) 88vw, (max-width:760px) and (max-height:829px) 88vw, (max-width:900px) 42vw, (max-width:1150px) 29vw, 324px"><img loading="lazy" fetchpriority="low" decoding="async" width="720" height="353" src="/images/furnace-card.webp" alt=""></picture></div>
+    <div class="cover"><picture class="art art-card"><source type="image/avif" srcset="/assets/images/projects/furnace/furnace-400.avif 400w, /assets/images/projects/furnace/furnace-720.avif 720w" sizes="(max-width:669px) 88vw, (max-width:760px) and (max-height:829px) 88vw, (max-width:900px) 42vw, (max-width:1150px) 29vw, 324px"><img loading="lazy" fetchpriority="low" decoding="async" width="720" height="353" src="/assets/images/projects/furnace/furnace-card.webp" alt=""></picture></div>
     <div class="description">
      <div class="topic">Process control<span></span>SC-MLP · MPC</div>
      <h3 id="label-furnace">Blast furnace control</h3>
@@ -154,7 +154,7 @@ window.lakeScene=function lakeScene(width=innerWidth,height=innerHeight,density=
     </div><span class="period">2023.12 — 2026.03</span>
    </a></article><article class="work-item" id="item-fiber">
    <a class="story" href="/en/projects/fiber/" aria-labelledby="label-fiber">
-    <div class="cover"><picture class="art art-card"><source type="image/avif" srcset="/images/fiber-400.avif 400w, /images/fiber-720.avif 720w" sizes="(max-width:669px) 88vw, (max-width:760px) and (max-height:829px) 88vw, (max-width:900px) 42vw, (max-width:1150px) 29vw, 324px"><img loading="lazy" fetchpriority="low" decoding="async" width="720" height="353" src="/images/fiber-card.webp" alt=""></picture></div>
+    <div class="cover"><picture class="art art-card"><source type="image/avif" srcset="/assets/images/projects/fiber/fiber-400.avif 400w, /assets/images/projects/fiber/fiber-720.avif 720w" sizes="(max-width:669px) 88vw, (max-width:760px) and (max-height:829px) 88vw, (max-width:900px) 42vw, (max-width:1150px) 29vw, 324px"><img loading="lazy" fetchpriority="low" decoding="async" width="720" height="353" src="/assets/images/projects/fiber/fiber-card.webp" alt=""></picture></div>
     <div class="description">
      <div class="topic">Fiber optics<span></span>Optical Fiber Technology</div>
      <h3 id="label-fiber">Measuring an optical cavity</h3>
@@ -163,7 +163,7 @@ window.lakeScene=function lakeScene(width=innerWidth,height=innerHeight,density=
     </div><span class="period">2022.03 — 2023.03</span>
    </a></article><article class="work-item" id="item-robocon">
    <a class="story" href="/en/projects/robocon/" aria-labelledby="label-robocon">
-    <div class="cover"><picture class="art art-card"><source media="(min-width:901px) and (max-height:843px), (min-width:670px) and (max-width:900px) and (min-height:830px) and (max-height:940px)" type="image/avif" srcset="/images/arena-400.avif 400w, /images/arena-720.avif 720w" sizes="(max-width:900px) 43vw, 324px"><source type="image/avif" srcset="/images/robocon-400.avif 400w, /images/robocon-720.avif 720w" sizes="(max-width:669px) 88vw, (max-width:760px) and (max-height:829px) 88vw, (max-width:900px) 42vw, (max-width:1150px) 29vw, 324px"><img loading="lazy" fetchpriority="low" decoding="async" width="720" height="353" src="/images/robocon-card.webp" alt=""></picture></div>
+    <div class="cover"><picture class="art art-card"><source media="(min-width:901px) and (max-height:843px), (min-width:670px) and (max-width:900px) and (min-height:830px) and (max-height:940px)" type="image/avif" srcset="/assets/images/projects/robocon/arena-400.avif 400w, /assets/images/projects/robocon/arena-720.avif 720w" sizes="(max-width:900px) 43vw, 324px"><source type="image/avif" srcset="/assets/images/projects/robocon/robocon-400.avif 400w, /assets/images/projects/robocon/robocon-720.avif 720w" sizes="(max-width:669px) 88vw, (max-width:760px) and (max-height:829px) 88vw, (max-width:900px) 42vw, (max-width:1150px) 29vw, 324px"><img loading="lazy" fetchpriority="low" decoding="async" width="720" height="353" src="/assets/images/projects/robocon/robocon-card.webp" alt=""></picture></div>
     <div class="description">
      <div class="topic">Robotics<span></span>Robocon</div>
      <h3 id="label-robocon">A robot that plays pitch-pot</h3>
@@ -173,7 +173,7 @@ window.lakeScene=function lakeScene(width=innerWidth,height=innerHeight,density=
    </a></article></div>
  </section><section class="life-band" id="life"><div class="wrap block life">
    <div class="desk" data-focus="music">
-    <picture class="art art-desk"><source type="image/avif" srcset="/images/desk-720.avif 720w, /images/desk-1200.avif 1200w, /images/desk-1920.avif 1920w, /images/desk-2562.avif 2562w" sizes="(max-width:900px) 88vw, (max-width:1150px) 45vw, 541px"><img loading="lazy" fetchpriority="low" decoding="async" width="2562" height="1708" src="/images/desk.webp" alt="Headphones, books, movie tickets and iced coffee on a lakeside desk at dusk"></picture>
+    <picture class="art art-desk"><source type="image/avif" srcset="/assets/images/life/desk-720.avif 720w, /assets/images/life/desk-1200.avif 1200w, /assets/images/life/desk-1920.avif 1920w, /assets/images/life/desk-2562.avif 2562w" sizes="(max-width:900px) 88vw, (max-width:1150px) 45vw, 541px"><img loading="lazy" fetchpriority="low" decoding="async" width="2562" height="1708" src="/assets/images/life/desk.webp" alt="Headphones, books, movie tickets and iced coffee on a lakeside desk at dusk"></picture>
     <svg class="desk-light" viewBox="0 0 1536 1024" aria-hidden="true" focusable="false">
   <defs><radialGradient id="halo-music">
     <stop stop-color="#fff6db" stop-opacity=".48"/>
@@ -209,7 +209,7 @@ window.lakeScene=function lakeScene(width=innerWidth,height=innerHeight,density=
     </div>
    </div>
   </div></section></main>
-<footer class="footer" id="contact"><picture class="art art-shore"><source media="(max-width:760px)" type="image/avif" srcset="/images/inlet-760.avif 760w, /images/inlet-1280.avif 1280w, /images/inlet-1710.avif 1710w" sizes="(max-width:432px) 462px, (max-width:612px) 107vw, (max-width:655px) 655px, 100vw"><source type="image/avif" srcset="/images/shore-1440.avif 1440w, /images/shore-2160.avif 2160w, /images/shore-3240.avif 3240w, /images/shore-4320.avif 4320w" sizes="max(100vw, 278svh)"><img loading="lazy" fetchpriority="low" decoding="async" width="4320" height="1440" src="/images/shore.webp" alt=""></picture><div class="wrap">
+<footer class="footer" id="contact"><picture class="art art-shore"><source media="(max-width:760px)" type="image/avif" srcset="/assets/images/footer/inlet-760.avif 760w, /assets/images/footer/inlet-1280.avif 1280w, /assets/images/footer/inlet-1710.avif 1710w" sizes="(max-width:432px) 462px, (max-width:612px) 107vw, (max-width:655px) 655px, 100vw"><source type="image/avif" srcset="/assets/images/footer/shore-1440.avif 1440w, /assets/images/footer/shore-2160.avif 2160w, /assets/images/footer/shore-3240.avif 3240w, /assets/images/footer/shore-4320.avif 4320w" sizes="max(100vw, 278svh)"><img loading="lazy" fetchpriority="low" decoding="async" width="4320" height="1440" src="/assets/images/footer/shore.webp" alt=""></picture><div class="wrap">
    <div class="inbox"><div>
     <h2>Get in touch<svg class="spark" aria-hidden="true" viewBox="0 0 40 40" fill="none" stroke="currentColor" stroke-linecap="round" stroke-width="4.5"><path d="M6 18 8 5m7 17L27 8m-5 23 13-4"/></svg></h2>
     <p><span class="sentence">Questions about a project or a competition problem worth sharing? </span><span class="sentence">Feel free to get in touch by email.</span></p>
@@ -217,6 +217,6 @@ window.lakeScene=function lakeScene(width=innerWidth,height=innerHeight,density=
    </div><div class="social"><a href="https://github.com/haokwok2002" target="_blank" rel="noopener noreferrer"><svg viewBox="0 0 24 24" class="icon i-github" fill="none" stroke="currentColor" stroke-width="1.75" stroke-linejoin="round" stroke-linecap="round" aria-hidden="true"><path stroke="none" fill="currentColor" d="M12 .7a11.6 11.6 0 0 0-3.66 22.6c.59.11.8-.26.8-.56v-2.23c-3.26.7-3.95-1.38-3.95-1.38-.53-1.33-1.3-1.68-1.3-1.68-1.06-.72.08-.71.08-.71 1.17.08 1.79 1.18 1.79 1.18 1.04 1.78 2.73 1.27 3.4.98.1-.75.41-1.27.74-1.56-2.59-.29-5.32-1.3-5.32-5.79 0-1.28.46-2.33 1.2-3.14-.12-.29-.52-1.48.11-3.08 0 0 .99-.31 3.22 1.2a11.1 11.1 0 0 1 5.86 0c2.24-1.51 3.22-1.2 3.22-1.2.65 1.6.24 2.79.12 3.08.75.81 1.2 1.86 1.2 3.14 0 4.51-2.74 5.5-5.34 5.79.42.36.8 1.08.8 2.16v3.23c0 .31.21.68.8.56A11.6 11.6 0 0 0 12 .7Z"/></svg>GitHub</a><a href="https://www.kaggle.com/haokwok2002" target="_blank" rel="noopener noreferrer"><svg viewBox="0 0 24 24" class="icon i-kaggle" fill="none" stroke="currentColor" stroke-width="1.75" stroke-linejoin="round" stroke-linecap="round" aria-hidden="true"><path stroke="none" fill="currentColor" d="M5.4 1h3.8v12.1l6.4-6.5h4.7l-7 7.1 7.4 9.2h-4.9l-5-6.6-1.6 1.6V23H5.4Z"/></svg>Kaggle</a></div></div>
    <div class="closing"><span>© 2026 Hao Guo</span><a href="/en/#home">Back to home</a></div>
   </div></footer>
-<audio id="audio" loop preload="none" src="/audio/Theme.mp3"></audio>
+<audio id="audio" loop preload="none" src="/assets/audio/Theme.mp3"></audio>
 <div id="notice" role="status"></div>
 </body></html>

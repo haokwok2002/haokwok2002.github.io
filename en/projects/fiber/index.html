@@ -6,7 +6,7 @@
 <title>Measuring an optical cavity | Hao Guo</title>
 <meta name="description" content="Resolve minute changes in an optical gap so the sensor can detect small shifts in temperature.">
 <meta name="theme-color" content="#baddf5">
-<link rel="icon" href="/favicon.svg" type="image/svg+xml">
+<link rel="icon" href="/assets/images/site/favicon.svg" type="image/svg+xml">
 <link rel="canonical" href="https://haokwok2002.github.io/en/projects/fiber/">
 <link rel="alternate" hreflang="zh-CN" href="https://haokwok2002.github.io/projects/fiber/">
 <link rel="alternate" hreflang="en" href="https://haokwok2002.github.io/en/projects/fiber/">
@@ -14,9 +14,9 @@
 <meta property="og:description" content="Resolve minute changes in an optical gap so the sensor can detect small shifts in temperature.">
 <meta property="og:url" content="https://haokwok2002.github.io/en/projects/fiber/">
 <meta property="og:type" content="article">
-<meta property="og:image" content="https://haokwok2002.github.io/images/fiber.webp">
+<meta property="og:image" content="https://haokwok2002.github.io/assets/images/projects/fiber/fiber.webp">
 <meta name="twitter:card" content="summary_large_image">
-<script type="application/ld+json">{"@context":"https://schema.org","@type":"Article","headline":"Measuring an optical cavity | Hao Guo","image":"https://haokwok2002.github.io/images/fiber.webp","author":{"@type":"Person","name":"Hao Guo","alternateName":"郭浩","url":"https://haokwok2002.github.io/en/","affiliation":{"@type":"CollegeOrUniversity","name":"Zhejiang University"},"alumniOf":{"@type":"CollegeOrUniversity","name":"Northeastern University, China"},"sameAs":["https://github.com/haokwok2002","https://www.kaggle.com/haokwok2002"]},"description":"Resolve minute changes in an optical gap so the sensor can detect small shifts in temperature.","url":"https://haokwok2002.github.io/en/projects/fiber/","inLanguage":"en"}</script>
+<script type="application/ld+json">{"@context":"https://schema.org","@type":"Article","headline":"Measuring an optical cavity | Hao Guo","image":"https://haokwok2002.github.io/assets/images/projects/fiber/fiber.webp","author":{"@type":"Person","name":"Hao Guo","alternateName":"郭浩","url":"https://haokwok2002.github.io/en/","affiliation":{"@type":"CollegeOrUniversity","name":"Zhejiang University"},"alumniOf":{"@type":"CollegeOrUniversity","name":"Northeastern University, China"},"sameAs":["https://github.com/haokwok2002","https://www.kaggle.com/haokwok2002"]},"description":"Resolve minute changes in an optical gap so the sensor can detect small shifts in temperature.","url":"https://haokwok2002.github.io/en/projects/fiber/","inLanguage":"en"}</script>
 <script>document.documentElement.classList.add('js');try{if(localStorage.getItem('hg.theme')==='night')document.documentElement.dataset.theme='night'}catch{}</script>
 <script>
 window.lakeScene=function lakeScene(width=innerWidth,height=innerHeight,density=devicePixelRatio||1,
@@ -30,14 +30,14 @@ window.lakeScene=function lakeScene(width=innerWidth,height=innerHeight,density=
  const need=cover*Math.min(density,portrait?2.5:2);
  const size=portrait?(save||need<=720?720:need<=1190?1080:1440):
    (save||need<=2000?1920:need<=2750?2560:3840);
- const base='/images/'+key;
+ const base='/assets/images/hero/'+(portrait?'portrait/':'landscape/')+key;
  return {key,size,plate:base+'-'+size+'.avif',fallback:base+'.webp',ink:base+'-ink.svg'};
 };
 
 </script>
-<link rel="preload" as="font" type="font/woff2" href="/fonts/LakeSerif.woff2" crossorigin>
-<link rel="preload" as="font" type="font/woff2" href="/fonts/fraunces.woff2" crossorigin>
-<link rel="preload" href="/fonts/dm.woff2" as="font" type="font/woff2" crossorigin>
+<link rel="preload" as="font" type="font/woff2" href="/assets/fonts/LakeSerif.woff2" crossorigin>
+<link rel="preload" as="font" type="font/woff2" href="/assets/fonts/fraunces.woff2" crossorigin>
+<link rel="preload" href="/assets/fonts/dm.woff2" as="font" type="font/woff2" crossorigin>
 <link rel="stylesheet" href="/assets/style.css">
 <script defer src="/assets/app.js"></script>
 <script type="module" src="/assets/sections.js"></script>
@@ -80,7 +80,7 @@ window.lakeScene=function lakeScene(width=innerWidth,height=innerHeight,density=
    <h1>Measuring an optical cavity</h1>
    <p class="standfirst"><span class="sentence">Light reflects from the end of an optical fiber and from a second surface a tiny distance away. </span><span class="sentence">The two reflections form alternating fringes in the spectrum. </span><span class="sentence">As temperature changes the gap, how small a shift can be recovered from a noisy signal?</span></p>
    <a class="textlink example-jump" href="#examples">See how the gap is measured<span aria-hidden="true">↓</span></a>
-   <picture class="art art-lead"><source type="image/avif" srcset="/images/fiber-720.avif 720w, /images/fiber-1040.avif 1040w, /images/fiber-1440.avif 1440w, /images/fiber-1784.avif 1784w" sizes="(max-width:840px) 88vw, 740px"><img fetchpriority="high" decoding="async" width="1784" height="875" src="/images/fiber.webp" alt=""></picture>
+   <picture class="art art-lead"><source type="image/avif" srcset="/assets/images/projects/fiber/fiber-720.avif 720w, /assets/images/projects/fiber/fiber-1040.avif 1040w, /assets/images/projects/fiber/fiber-1440.avif 1440w, /assets/images/projects/fiber/fiber-1784.avif 1784w" sizes="(max-width:840px) 88vw, 740px"><img fetchpriority="high" decoding="async" width="1784" height="875" src="/assets/images/projects/fiber/fiber.webp" alt=""></picture>
    <div class="facts"><span>Measured resolution of 0.020 nm</span><small>EFPI   ·   SSWT   ·   WCS</small></div>
    <div class="prose">
    <h2>A first estimate from phase</h2><p><span class="sentence">The gap forms the cavity of an extrinsic <span class="phrase">Fabry–Perot</span> interferometer. </span><span class="sentence">A change in cavity length shifts the phase of the fringes. </span><span class="sentence">A synchrosqueezed wavelet transform (SSWT) concentrates energy around a ridge in the time–frequency plane. </span><span class="sentence">The phase along that ridge gives an initial length estimate.</span></p><h2>Refining the estimate with a local search</h2><p><span class="sentence">The initial estimate narrows the search to nearby cavity lengths. </span><span class="sentence">Each candidate produces a theoretical interference spectrum. </span><span class="sentence">Weighted cosine similarity measures its agreement with the recorded spectrum. </span><span class="sentence">The peak of the resulting similarity curve identifies the final estimate.</span></p><figure class="example process" id="examples">
@@ -104,9 +104,9 @@ window.lakeScene=function lakeScene(width=innerWidth,height=innerHeight,density=
    <aside class="cite"><h3>Citation</h3><p id="citation" lang="en">Guo, H., Wang, Q., Tang, J.-R., Jiang, C.-Q., Li, S., Zhang, L., & Zhang, K.-K. (2023). A high-resolution joint demodulation algorithm for the fiber-optic low-finesse extrinsic Fabry-Perot interferometric sensor. Optical Fiber Technology, 76, 103237. https://doi.org/10.1016/j.yofte.2023.103237</p><button type="button" class="control" data-action="cite" aria-label="Copy citation" title="Copy citation" ><svg viewBox="0 0 24 24" class="icon i-copy" fill="none" stroke="currentColor" stroke-width="1.75" stroke-linejoin="round" stroke-linecap="round" aria-hidden="true"><rect x="8" y="8" width="13" height="13" rx="2"/><path d="M15 5V4a1 1 0 0 0-1-1H5a2 2 0 0 0-2 2v9a1 1 0 0 0 1 1h1"/></svg>Copy citation</button></aside>
    <a class="textlink" href="https://doi.org/10.1016/j.yofte.2023.103237" target="_blank" rel="noopener noreferrer">Paper and abstract</a>
    </div>
-   <a class="next" href="/en/projects/robocon/"><picture class="art art-next"><source type="image/avif" srcset="/images/robocon-400.avif 400w" sizes="185px"><img loading="lazy" fetchpriority="low" decoding="async" width="400" height="196" src="/images/robocon-card.webp" alt=""></picture><div><span>Next project</span><h2>A robot that plays pitch-pot</h2></div></a>
+   <a class="next" href="/en/projects/robocon/"><picture class="art art-next"><source type="image/avif" srcset="/assets/images/projects/robocon/robocon-400.avif 400w" sizes="185px"><img loading="lazy" fetchpriority="low" decoding="async" width="400" height="196" src="/assets/images/projects/robocon/robocon-card.webp" alt=""></picture><div><span>Next project</span><h2>A robot that plays pitch-pot</h2></div></a>
   </article></main>
-<footer class="footer" id="contact"><picture class="art art-strip"><source media="(max-width:760px)" type="image/avif" srcset="/images/inlet-760.avif 760w, /images/inlet-1280.avif 1280w, /images/inlet-1710.avif 1710w" sizes="(max-width:432px) 462px, (max-width:612px) 107vw, (max-width:655px) 655px, 100vw"><source type="image/avif" srcset="/images/shore-1440.avif 1440w, /images/shore-2160.avif 2160w, /images/shore-3240.avif 3240w" sizes="max(100vw, 1240px)"><img loading="lazy" fetchpriority="low" decoding="async" width="3240" height="1080" src="/images/shore.webp" alt=""></picture><div class="wrap">
+<footer class="footer" id="contact"><picture class="art art-strip"><source media="(max-width:760px)" type="image/avif" srcset="/assets/images/footer/inlet-760.avif 760w, /assets/images/footer/inlet-1280.avif 1280w, /assets/images/footer/inlet-1710.avif 1710w" sizes="(max-width:432px) 462px, (max-width:612px) 107vw, (max-width:655px) 655px, 100vw"><source type="image/avif" srcset="/assets/images/footer/shore-1440.avif 1440w, /assets/images/footer/shore-2160.avif 2160w, /assets/images/footer/shore-3240.avif 3240w" sizes="max(100vw, 1240px)"><img loading="lazy" fetchpriority="low" decoding="async" width="3240" height="1080" src="/assets/images/footer/shore.webp" alt=""></picture><div class="wrap">
    <div class="inbox"><div>
     <h2>Get in touch<svg class="spark" aria-hidden="true" viewBox="0 0 40 40" fill="none" stroke="currentColor" stroke-linecap="round" stroke-width="4.5"><path d="M6 18 8 5m7 17L27 8m-5 23 13-4"/></svg></h2>
     <p><span class="sentence">Questions about a project or a competition problem worth sharing? </span><span class="sentence">Feel free to get in touch by email.</span></p>
@@ -114,6 +114,6 @@ window.lakeScene=function lakeScene(width=innerWidth,height=innerHeight,density=
    </div><div class="social"><a href="https://github.com/haokwok2002" target="_blank" rel="noopener noreferrer"><svg viewBox="0 0 24 24" class="icon i-github" fill="none" stroke="currentColor" stroke-width="1.75" stroke-linejoin="round" stroke-linecap="round" aria-hidden="true"><path stroke="none" fill="currentColor" d="M12 .7a11.6 11.6 0 0 0-3.66 22.6c.59.11.8-.26.8-.56v-2.23c-3.26.7-3.95-1.38-3.95-1.38-.53-1.33-1.3-1.68-1.3-1.68-1.06-.72.08-.71.08-.71 1.17.08 1.79 1.18 1.79 1.18 1.04 1.78 2.73 1.27 3.4.98.1-.75.41-1.27.74-1.56-2.59-.29-5.32-1.3-5.32-5.79 0-1.28.46-2.33 1.2-3.14-.12-.29-.52-1.48.11-3.08 0 0 .99-.31 3.22 1.2a11.1 11.1 0 0 1 5.86 0c2.24-1.51 3.22-1.2 3.22-1.2.65 1.6.24 2.79.12 3.08.75.81 1.2 1.86 1.2 3.14 0 4.51-2.74 5.5-5.34 5.79.42.36.8 1.08.8 2.16v3.23c0 .31.21.68.8.56A11.6 11.6 0 0 0 12 .7Z"/></svg>GitHub</a><a href="https://www.kaggle.com/haokwok2002" target="_blank" rel="noopener noreferrer"><svg viewBox="0 0 24 24" class="icon i-kaggle" fill="none" stroke="currentColor" stroke-width="1.75" stroke-linejoin="round" stroke-linecap="round" aria-hidden="true"><path stroke="none" fill="currentColor" d="M5.4 1h3.8v12.1l6.4-6.5h4.7l-7 7.1 7.4 9.2h-4.9l-5-6.6-1.6 1.6V23H5.4Z"/></svg>Kaggle</a></div></div>
    <div class="closing"><span>© 2026 Hao Guo</span><a href="/en/#home">Back to home</a></div>
   </div></footer>
-<audio id="audio" loop preload="none" src="/audio/Theme.mp3"></audio>
+<audio id="audio" loop preload="none" src="/assets/audio/Theme.mp3"></audio>
 <div id="notice" role="status"></div>
 </body></html>

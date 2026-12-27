@@ -3,7 +3,7 @@ import assert from 'node:assert/strict';
 import {readFileSync} from 'node:fs';
 import {runInNewContext} from 'node:vm';
 import {projects,bio,experience,objects} from '../src/content.mjs';
-import {lines} from '../src/typeset.mjs';
+import {lines} from '../src/typography/typeset.mjs';
 import {stopsFor,positionAt,destination,wheelTarget,glideFor,installPaging} from '../assets/sections.js';
 
 const read=path=>readFileSync(path,'utf8');
@@ -296,9 +296,11 @@ test('Reduced motion skips the spring and explicit page keys keep their stops',(
   assert.deepEqual(moves,[736,1472,736]);
 });
 test('Music respects saved pauses and plays on the first allowed action after autoplay is blocked',async()=>{
-  assert.match(site,/<audio id="audio" loop preload="none" src="\/audio\/Theme\.mp3"/);
+  for(const home of [site,english]){
+    assert.match(home,/<audio id="audio" loop preload="none" src="\/assets\/audio\/Theme\.mp3"/);
+  }
   assert.doesNotMatch(site+english+app,/lakeside\.mp3|湖畔，下午四点|Lakeside, 4 PM/);
-  assert.ok(readFileSync('audio/Theme.mp3').length>2000000);
+  assert.ok(readFileSync('assets/audio/Theme.mp3').length>2000000);
   assert.match(app,/init\(\);\s*startMusic\(\);/);
   const saved={},events={};let attempts=0;
   const fake={volume:.32,paused:true,currentTime:0,duration:93.96,

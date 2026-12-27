@@ -6,7 +6,7 @@
 <title>光纤传感器的腔长测量 | 郭浩</title>
 <meta name="description" content="测量光纤探头内的微小间隙，让传感器能察觉细微的温度变化。">
 <meta name="theme-color" content="#baddf5">
-<link rel="icon" href="/favicon.svg" type="image/svg+xml">
+<link rel="icon" href="/assets/images/site/favicon.svg" type="image/svg+xml">
 <link rel="canonical" href="https://haokwok2002.github.io/projects/fiber/">
 <link rel="alternate" hreflang="zh-CN" href="https://haokwok2002.github.io/projects/fiber/">
 <link rel="alternate" hreflang="en" href="https://haokwok2002.github.io/en/projects/fiber/">
@@ -14,9 +14,9 @@
 <meta property="og:description" content="测量光纤探头内的微小间隙，让传感器能察觉细微的温度变化。">
 <meta property="og:url" content="https://haokwok2002.github.io/projects/fiber/">
 <meta property="og:type" content="article">
-<meta property="og:image" content="https://haokwok2002.github.io/images/fiber.webp">
+<meta property="og:image" content="https://haokwok2002.github.io/assets/images/projects/fiber/fiber.webp">
 <meta name="twitter:card" content="summary_large_image">
-<script type="application/ld+json">{"@context":"https://schema.org","@type":"Article","headline":"光纤传感器的腔长测量 | 郭浩","image":"https://haokwok2002.github.io/images/fiber.webp","author":{"@type":"Person","name":"Hao Guo","alternateName":"郭浩","url":"https://haokwok2002.github.io/","affiliation":{"@type":"CollegeOrUniversity","name":"Zhejiang University"},"alumniOf":{"@type":"CollegeOrUniversity","name":"Northeastern University, China"},"sameAs":["https://github.com/haokwok2002","https://www.kaggle.com/haokwok2002"]},"description":"测量光纤探头内的微小间隙，让传感器能察觉细微的温度变化。","url":"https://haokwok2002.github.io/projects/fiber/","inLanguage":"zh-CN"}</script>
+<script type="application/ld+json">{"@context":"https://schema.org","@type":"Article","headline":"光纤传感器的腔长测量 | 郭浩","image":"https://haokwok2002.github.io/assets/images/projects/fiber/fiber.webp","author":{"@type":"Person","name":"Hao Guo","alternateName":"郭浩","url":"https://haokwok2002.github.io/","affiliation":{"@type":"CollegeOrUniversity","name":"Zhejiang University"},"alumniOf":{"@type":"CollegeOrUniversity","name":"Northeastern University, China"},"sameAs":["https://github.com/haokwok2002","https://www.kaggle.com/haokwok2002"]},"description":"测量光纤探头内的微小间隙，让传感器能察觉细微的温度变化。","url":"https://haokwok2002.github.io/projects/fiber/","inLanguage":"zh-CN"}</script>
 <script>document.documentElement.classList.add('js');try{if(localStorage.getItem('hg.theme')==='night')document.documentElement.dataset.theme='night'}catch{}</script>
 <script>
 window.lakeScene=function lakeScene(width=innerWidth,height=innerHeight,density=devicePixelRatio||1,
@@ -30,14 +30,14 @@ window.lakeScene=function lakeScene(width=innerWidth,height=innerHeight,density=
  const need=cover*Math.min(density,portrait?2.5:2);
  const size=portrait?(save||need<=720?720:need<=1190?1080:1440):
    (save||need<=2000?1920:need<=2750?2560:3840);
- const base='/images/'+key;
+ const base='/assets/images/hero/'+(portrait?'portrait/':'landscape/')+key;
  return {key,size,plate:base+'-'+size+'.avif',fallback:base+'.webp',ink:base+'-ink.svg'};
 };
 
 </script>
-<link rel="preload" as="font" type="font/woff2" href="/fonts/LakeSerif.woff2" crossorigin>
-<link rel="preload" as="font" type="font/woff2" href="/fonts/fraunces.woff2" crossorigin>
-<link rel="preload" href="/fonts/dm.woff2" as="font" type="font/woff2" crossorigin>
+<link rel="preload" as="font" type="font/woff2" href="/assets/fonts/LakeSerif.woff2" crossorigin>
+<link rel="preload" as="font" type="font/woff2" href="/assets/fonts/fraunces.woff2" crossorigin>
+<link rel="preload" href="/assets/fonts/dm.woff2" as="font" type="font/woff2" crossorigin>
 <link rel="stylesheet" href="/assets/style.css">
 <script defer src="/assets/app.js"></script>
 <script type="module" src="/assets/sections.js"></script>
@@ -80,7 +80,7 @@ window.lakeScene=function lakeScene(width=innerWidth,height=innerHeight,density=
    <h1><span>光纤传感器的</span><wbr><span>腔长测量</span></h1>
    <p class="standfirst"><span class="sentence"><span class="phrase">在光纤端面与反射面之间，</span><span class="phrase">有一道微小的间隙。</span></span><span class="sentence"><span class="phrase">两束反射光相遇，</span><span class="phrase">在光谱里留下明暗相间的条纹。</span></span><span class="sentence"><span class="phrase">当间隙随温度发生细微变化，</span><span class="phrase">怎样从带有噪声的条纹中读出这段距离？</span></span></p>
    <a class="textlink example-jump" href="#examples">查看腔长测量过程<span aria-hidden="true">↓</span></a>
-   <picture class="art art-lead"><source type="image/avif" srcset="/images/fiber-720.avif 720w, /images/fiber-1040.avif 1040w, /images/fiber-1440.avif 1440w, /images/fiber-1784.avif 1784w" sizes="(max-width:840px) 88vw, 740px"><img fetchpriority="high" decoding="async" width="1784" height="875" src="/images/fiber.webp" alt=""></picture>
+   <picture class="art art-lead"><source type="image/avif" srcset="/assets/images/projects/fiber/fiber-720.avif 720w, /assets/images/projects/fiber/fiber-1040.avif 1040w, /assets/images/projects/fiber/fiber-1440.avif 1440w, /assets/images/projects/fiber/fiber-1784.avif 1784w" sizes="(max-width:840px) 88vw, 740px"><img fetchpriority="high" decoding="async" width="1784" height="875" src="/assets/images/projects/fiber/fiber.webp" alt=""></picture>
    <div class="facts"><span>实验分辨率 0.020 nm</span><small>EFPI   ·   SSWT   ·   WCS</small></div>
    <div class="prose">
    <h2>沿着光谱的脊线寻找初值</h2><p><span class="sentence"><span class="clause"><span class="phrase">这道间隙是光纤非本征</span><span class="phrase">法布里–珀罗干涉传感器（EFPI）</span><span class="phrase">的光学腔。</span></span></span><span class="sentence"><span class="phrase">腔长变化会引起条纹相位变化。</span></span><span class="sentence"><span class="phrase">对实测光谱做同步压缩小波变换（SSWT），</span><span class="phrase">使分散的能量集中到时频图上的脊线附近。</span></span><span class="sentence"><span class="phrase">沿脊线提取相位，</span><span class="phrase">便可求得腔长初值。</span></span></p><h2>在初值附近逐一比对</h2><p><span class="sentence"><span class="phrase">有了初值，</span><span class="phrase">就可以把搜索范围缩到它的邻域。</span></span><span class="sentence"><span class="phrase">为每个候选腔长计算一条理论干涉光谱，</span><span class="clause"><span class="phrase">再用加权余弦相似度</span><span class="phrase">比较它与实测光谱的吻合程度。</span></span></span><span class="sentence"><span class="phrase">将相似度按腔长排列，</span><span class="phrase">峰值所在的位置就是最终估计。</span></span></p><figure class="example process" id="examples">
@@ -104,9 +104,9 @@ window.lakeScene=function lakeScene(width=innerWidth,height=innerHeight,density=
    <aside class="cite"><h3>引用信息</h3><p id="citation" lang="en">Guo, H., Wang, Q., Tang, J.-R., Jiang, C.-Q., Li, S., Zhang, L., & Zhang, K.-K. (2023). A high-resolution joint demodulation algorithm for the fiber-optic low-finesse extrinsic Fabry-Perot interferometric sensor. Optical Fiber Technology, 76, 103237. https://doi.org/10.1016/j.yofte.2023.103237</p><button type="button" class="control" data-action="cite" aria-label="复制引用" title="复制引用" ><svg viewBox="0 0 24 24" class="icon i-copy" fill="none" stroke="currentColor" stroke-width="1.75" stroke-linejoin="round" stroke-linecap="round" aria-hidden="true"><rect x="8" y="8" width="13" height="13" rx="2"/><path d="M15 5V4a1 1 0 0 0-1-1H5a2 2 0 0 0-2 2v9a1 1 0 0 0 1 1h1"/></svg>复制引用</button></aside>
    <a class="textlink" href="https://doi.org/10.1016/j.yofte.2023.103237" target="_blank" rel="noopener noreferrer">阅读论文摘要与原文</a>
    </div>
-   <a class="next" href="/projects/robocon/"><picture class="art art-next"><source type="image/avif" srcset="/images/robocon-400.avif 400w" sizes="185px"><img loading="lazy" fetchpriority="low" decoding="async" width="400" height="196" src="/images/robocon-card.webp" alt=""></picture><div><span>下一个项目</span><h2>投壶机器人的移动与瞄准</h2></div></a>
+   <a class="next" href="/projects/robocon/"><picture class="art art-next"><source type="image/avif" srcset="/assets/images/projects/robocon/robocon-400.avif 400w" sizes="185px"><img loading="lazy" fetchpriority="low" decoding="async" width="400" height="196" src="/assets/images/projects/robocon/robocon-card.webp" alt=""></picture><div><span>下一个项目</span><h2>投壶机器人的移动与瞄准</h2></div></a>
   </article></main>
-<footer class="footer" id="contact"><picture class="art art-strip"><source media="(max-width:760px)" type="image/avif" srcset="/images/inlet-760.avif 760w, /images/inlet-1280.avif 1280w, /images/inlet-1710.avif 1710w" sizes="(max-width:432px) 462px, (max-width:612px) 107vw, (max-width:655px) 655px, 100vw"><source type="image/avif" srcset="/images/shore-1440.avif 1440w, /images/shore-2160.avif 2160w, /images/shore-3240.avif 3240w" sizes="max(100vw, 1240px)"><img loading="lazy" fetchpriority="low" decoding="async" width="3240" height="1080" src="/images/shore.webp" alt=""></picture><div class="wrap">
+<footer class="footer" id="contact"><picture class="art art-strip"><source media="(max-width:760px)" type="image/avif" srcset="/assets/images/footer/inlet-760.avif 760w, /assets/images/footer/inlet-1280.avif 1280w, /assets/images/footer/inlet-1710.avif 1710w" sizes="(max-width:432px) 462px, (max-width:612px) 107vw, (max-width:655px) 655px, 100vw"><source type="image/avif" srcset="/assets/images/footer/shore-1440.avif 1440w, /assets/images/footer/shore-2160.avif 2160w, /assets/images/footer/shore-3240.avif 3240w" sizes="max(100vw, 1240px)"><img loading="lazy" fetchpriority="low" decoding="async" width="3240" height="1080" src="/assets/images/footer/shore.webp" alt=""></picture><div class="wrap">
    <div class="inbox"><div>
     <h2>联系<svg class="spark" aria-hidden="true" viewBox="0 0 40 40" fill="none" stroke="currentColor" stroke-linecap="round" stroke-width="4.5"><path d="M6 18 8 5m7 17L27 8m-5 23 13-4"/></svg></h2>
     <p><span class="sentence"><span class="phrase">想聊聊项目里的细节，</span><span class="phrase">或者分享一道有趣的赛题，</span><span class="phrase">欢迎来信。</span></span></p>
@@ -114,6 +114,6 @@ window.lakeScene=function lakeScene(width=innerWidth,height=innerHeight,density=
    </div><div class="social"><a href="https://github.com/haokwok2002" target="_blank" rel="noopener noreferrer"><svg viewBox="0 0 24 24" class="icon i-github" fill="none" stroke="currentColor" stroke-width="1.75" stroke-linejoin="round" stroke-linecap="round" aria-hidden="true"><path stroke="none" fill="currentColor" d="M12 .7a11.6 11.6 0 0 0-3.66 22.6c.59.11.8-.26.8-.56v-2.23c-3.26.7-3.95-1.38-3.95-1.38-.53-1.33-1.3-1.68-1.3-1.68-1.06-.72.08-.71.08-.71 1.17.08 1.79 1.18 1.79 1.18 1.04 1.78 2.73 1.27 3.4.98.1-.75.41-1.27.74-1.56-2.59-.29-5.32-1.3-5.32-5.79 0-1.28.46-2.33 1.2-3.14-.12-.29-.52-1.48.11-3.08 0 0 .99-.31 3.22 1.2a11.1 11.1 0 0 1 5.86 0c2.24-1.51 3.22-1.2 3.22-1.2.65 1.6.24 2.79.12 3.08.75.81 1.2 1.86 1.2 3.14 0 4.51-2.74 5.5-5.34 5.79.42.36.8 1.08.8 2.16v3.23c0 .31.21.68.8.56A11.6 11.6 0 0 0 12 .7Z"/></svg>GitHub</a><a href="https://www.kaggle.com/haokwok2002" target="_blank" rel="noopener noreferrer"><svg viewBox="0 0 24 24" class="icon i-kaggle" fill="none" stroke="currentColor" stroke-width="1.75" stroke-linejoin="round" stroke-linecap="round" aria-hidden="true"><path stroke="none" fill="currentColor" d="M5.4 1h3.8v12.1l6.4-6.5h4.7l-7 7.1 7.4 9.2h-4.9l-5-6.6-1.6 1.6V23H5.4Z"/></svg>Kaggle</a></div></div>
    <div class="closing"><span>© 2026 Hao Guo</span><a href="/#home">返回首页</a></div>
   </div></footer>
-<audio id="audio" loop preload="none" src="/audio/Theme.mp3"></audio>
+<audio id="audio" loop preload="none" src="/assets/audio/Theme.mp3"></audio>
 <div id="notice" role="status"></div>
 </body></html>

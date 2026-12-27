@@ -3,11 +3,10 @@ import assert from 'node:assert/strict';
 import {readFileSync, readdirSync, statSync} from 'node:fs';
 import {join,sep,resolve} from 'node:path';
 import {projects, person, nav, citation} from '../src/content.mjs';
-import {lines} from '../src/typeset.mjs';
 const plain=html=>html.replace(/<[^>]+>/g,'').replaceAll('&lt;','<').replaceAll('&gt;','>').replaceAll('&amp;','&');
 const root=resolve('.');
-const paths=['/index.html','/favicon.svg','/robots.txt','/sitemap.xml'];
-for(const dir of ['assets','audio','images','fonts','en','projects']){
+const paths=['/index.html','/robots.txt','/sitemap.xml'];
+for(const dir of ['assets','en','projects']){
  for(const file of readdirSync(dir,{recursive:true})){
   if(statSync(join(dir,file)).isFile())paths.push('/'+dir+'/'+file.split(sep).join('/'));
  }
@@ -32,6 +31,7 @@ test('14 self-contained bilingual pages and valid accessibility references',()=>
   assert.equal(new URL(head.url).pathname,url);
   assert.ok(read('sitemap.xml').includes('<loc>'+head.url+'</loc>'));
   assert.ok(text.includes('rel="canonical" href="'+head.url+'"'));
+  assert.ok(text.includes('rel="icon" href="/assets/images/site/favicon.svg"'));
   for(const [,attr,dest] of text.matchAll(/\s(href|src)="([^"]+)"/g)){
    const u=new URL(dest,head.url);
    if(u.protocol==='mailto:'){assert.equal(u.pathname,person.email);continue}
@@ -43,6 +43,19 @@ test('14 self-contained bilingual pages and valid accessibility references',()=>
   }
   for(const img of text.matchAll(/<img [^>]+>/g))assert.match(img[0],/alt="/);
   assert.doesNotMatch(text,/<audio[^>]*autoplay/);
+ }
+});
+test('Social preview images resolve locally for every page',()=>{
+ for(const [url,html] of docs){
+  const image=new URL(html.match(/<meta property="og:image" content="([^"]+)"/)[1]);
+  assert.equal(image.origin,'https://haokwok2002.github.io');
+  assert.ok(paths.includes(image.pathname),url+' missing '+image.pathname);
+  const id=url.match(/\/projects\/([^/]+)\//)?.[1];
+  if(id){
+   assert.ok(image.pathname.endsWith('/'+id+'.webp'));
+   const article=JSON.parse(html.match(/<script type="application\/ld\+json">(.*?)<\/script>/)[1]);
+   assert.equal(article.image,image.href);
+  }else assert.equal(image.pathname,'/assets/images/site/west-lake.jpg');
  }
 });
 test('CSS URLs and fonts resolve locally',()=>{
