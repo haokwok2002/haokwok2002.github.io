@@ -1,0 +1,24 @@
+# 个人主页
+
+- 2026-12-27 目录整理仅在本地完成，未提交、推送。用户确认资源按用途归入 `assets/`。图片在 `assets/images/`，按 hero、profile、life、footer 和 projects/项目名分组，字体和音乐在 `assets/fonts/`、`assets/audio/`。页面 URL 不变，原图片、字体、音乐直链会改变。日后发布需一同纳入移动后的新文件和旧路径删除项。
+- GitHub 版入口为 `src/content.mjs`、`src/build.mjs` 和 `src/preview.py`，其余源码按 art、projects、typography 分组。根目录执行 `node src/build.mjs`、`node --test tests/*.test.mjs`、`python src/preview.py`。源码、资源与生成页面一起追加提交。34 项测试通过，本机 14 页、97 个资源和 14 个旧图均可访问。
+- 本地 Sites 导航在 `Sites-Local/README.md`。第 1 至 8 版工作区整体归入 `Sites-Local/archive/`，765 个文件校验通过。第 9 版路径未变，封面导出脚本改读归档中的第 8 版底图，小图在同级 `previews/`。
+- 2026-12-26 用户确认 Sites 第 9 版后，已在 GitHub main 的 23b0275 后追加 e75f8aa，https://haokwok2002.github.io/ 部署成功。33 项测试通过，线上 14 页及本次更新的 19 个资源逐字节核对一致。bg/ 全部 14 个文件内容不变。两站独立维护，不自动同步，樱花旧版保留在 118a833。
+- 2026-12-26 按用户要求先在 ChatGPT Sites 迭代，确认后再同步 GitHub。https://hao-guo.haokwok.chatgpt.site 已公开发布第 9 版（16b747c，前版 e0e8cec）。桌面、手机的日夜封面均重绘肩颈与背包。中英文首屏不写研究方向，经历文案更克制，六个项目摘要讲目的，详情写方法和验证范围。
+- 第 9 版源码在 `Sites-Local/iterations/west-lake-v9/.sites-checkout/`，其上级的 `art/` 与 `export.cjs` 用于导出封面。源码目录中运行 `node src/build.mjs` 和 `node --test tests/*.test.mjs`，本次 33 项通过。
+- 中英文均不使用第一人称，语气自然克制，避免自夸。项目围绕具体问题、做法和结果展开，举例写明来源或假设。沿用原站一屏一区的桌面布局，统一字号，手机和长文自然延展。
+- 第 9 版六个项目均有 `#examples` 入口，中英切换和复制链接保留锚点。取景框支持二维拖动、点按和键盘，另有三段虚构购物记录与三道自拟练习。高炉、光纤流程图配可展开的问题。投壶练习假定三箭全中，命中换壶，A→B→A 共 5 分。
+- 第 8 版已匿名复测 14 个页面与 97 个资源，全部返回 HTTP 200，无登录或跳转，正文与资源同发布版一致。PowerShell 7 复验脚本在 `Sites-Local/archive/resources/art-v6/check-public.ps1`。
+- 首页滚轮与触控板可在半屏停住。扣除固定导航，相邻版块沿滚动方向露出约 75% 时，按最近几帧的实测速度立即滑行，减速到边界，无需松开滚轮，不越界回弹。反向可打断。超长版块内部、项目详情和触屏自由滚动，键盘保留分段翻页。维护位置为 `assets/sections.js` 的 `revealThreshold` 与 `glideFor`。
+- 项目记录 `#work` 的图文和列表均增加留白。1393 × 894 窗口下两排间距 50 像素、列间距 40 像素，手机单列间距 48 像素。样式在 `assets/style.css`。
+- 中英文正文按句排版，中文短语断行提示在 `src/typography/phrases.txt`。阿里妈妈实习、项目卡和详情均只显示月份，时间为 2026.05 — 2026.09。
+- 日常页 `#life` 的台灯始终熄灭。点耳机、书页、相框、咖啡杯或对应文字时，只在选中物件上显示一个局部圆形柔光。光晕位置在 `src/art/desk-light.mjs`。原站音乐现位于 `assets/audio/Theme.mp3`，进站尝试播放，受限时等首次点击、轻触或按键，记住手动暂停。
+- 2026-12-26 已通过 23b0275 从 GitHub main 移除旧简历，`resume/` 仅本地保留，已由 Git、预览和站点构建排除。旧提交仍保留。用户要求完整保留 `bg/` 全部 14 个文件。项目数据注明本地验证、离线评估或闭环仿真的适用范围。
+- 2026-12-23 先用本地 DeepSeek 工具润色中文，审订后再翻译英文。`Sites-Local/archive/review/文案对照.html` 可离线查阅第 3 版、模型初稿和第 4 版。
+- `Sites-Local/` 由根目录 `.gitignore` 整体忽略，仅本地保存。`archive/` 下的 `website/` 是第 8 版站点源文件，`deepseek/` 是编辑工具，`resources/` 存素材，`versions/` 存历史版本，`packages/` 存源码和完整备份。配置凭据不入库、不打包。
+- 在 `Sites-Local/archive/` 下运行 `node build.mjs` 构建并测试，`node preview.cjs` 本机预览。`node verify.mjs` 和 `python archive-source.py --verify` 校验第 8 版快照，含 127 个网站文件、765 个完整工作区文件。第 7 版存于 `versions/v7/`，第 8 版 255 组双语条目在 `deepseek/review/original.json`。Windows 导出 Sites 源码包时用 `git -c core.autocrlf=false -c core.eol=lf archive` 保留 LF。
+- 2026-12-23 全站采用西湖日景实验的分层方案。日景、夜景分别合成 7680 × 4320 母版，塔、船、鸟和反光用 SVG。网站用 AVIF，WebP 备用。横版按宽度选 1920、2560、3840，手机竖版单独绘制并选 720、1080、1440。选图逻辑在 `src/art/images.mjs`。
+- `Sites-Local/archive/resources/art-v6/README.md` 收录日夜景、3840 × 2560 书桌、六组项目插画及页脚的源稿和导出方法。原版真人照片保留。按 `reports/comparison.csv`，1920 日景含线稿由 253.3 降至 217.0 KB，六张常规 400 像素卡片合计由 559.4 降至 85.7 KB。高分档下载量较大。
+- `Sites-Local/archive/experiments/west-lake-day/export/West-Lake-Compare.html` 保留日景离线对照。最初实验在模拟 10 Mbps 下，4K 合成单图与分层资源分别为 611.0 / 614.0 KB，呈现中位数 623.6 / 624.8 毫秒，见实验目录 `audit/median.csv`。
+- 2026-12-26 Sites-Local/ 中三处 work/ 中间目录与一份未完成的测速记录已移到回收站，第 8 版 765 个文件校验通过。
+- GitHub 版最初迁移时 29 项测试通过，线上核对 14 页、97 个资源无差异（音频仅比对长度）。
